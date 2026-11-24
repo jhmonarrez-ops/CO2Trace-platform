@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-tiwyJwPSRXqeYtk2n3hOQjuIsAQlueF3kbPd75xHSI4=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-6BJOc2W1t6kV6ETiFHQcU62KUb/FzUqhBvj/AQGL3mk=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -349,6 +349,11 @@ html.rv-on .evg-rules.in li { opacity: 1; transform: none; }
 .rep-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); font-size: 14px; color: var(--ink); }
 .rep-ex select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: inherit; font-weight: 600; color: var(--ink); }
 .rep-ex .note { color: var(--muted); font-size: 13px; }
+.rep-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); font-size: 14px; color: var(--ink); }
+.rep-brand > b { font-family: var(--f-label); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--kick); font-weight: 600; }
+.rep-brand input[type=text] { min-width: min(220px, 100%); flex: 1 1 160px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: inherit; color: var(--ink); }
+.rep-brand .note { flex: 1 1 100%; color: var(--muted); font-size: 13px; margin: 0; }
+.rep-brand-thumb { height: 28px; width: auto; max-width: 96px; object-fit: contain; border-radius: 4px; }
 .rep-type h3 { margin: 2px 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
 .rep-type p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--slate); }
 .rep-std { font-family: var(--f-label); font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--kick); }
@@ -1915,6 +1920,14 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <span class="rep-n">04</span><h3 data-es="El reporte queda listo">The report is ready</h3><p data-es="Inventario, huella de producto y paquete de evidencia, listos para imprimir o enviar.">Inventory, product footprint and evidence pack, ready to print or send.</p></li>
     </ol>
     <div class="rep-ex" id="repEx"></div>
+    <div class="rep-brand" id="repBrand">
+      <b data-es="Marca del despacho">Practice brand</b>
+      <input id="repBrandName" type="text" maxlength="80" placeholder="Practice name" data-es-placeholder="Nombre del despacho" aria-label="Practice name" data-es-aria-label="Nombre del despacho" autocomplete="organization">
+      <label class="btn ghost" for="repBrandLogo"><span data-es="Logo">Logo</span><input class="vh" id="repBrandLogo" type="file" accept="image/*"></label>
+      <img class="rep-brand-thumb" id="repBrandThumb" alt="" hidden>
+      <button type="button" class="btn ghost" id="repBrandClear" data-es="Borrar">Clear</button>
+      <p class="note" data-es="Opcional · solo en este navegador. Sale en la portada de cada reporte junto a CO2Trace.">Optional · this browser only. Shows on every report cover next to CO2Trace.</p>
+    </div>
     <div class="rep-types" id="repTypes"></div>
     <div class="fw-wrap rv" id="fw">
       <div class="fw-head"><h3 data-es="Exportaciones por marco de reporte">Framework exports</h3><p data-es="Las mismas cifras, ordenadas como las pide cada marco: valor, estado y lo que falta. Ábrelas para imprimir o descarga el CSV para copiar a cada portal.">The same figures, laid out the way each framework asks for them: value, status and what is missing. Open one to print it, or download the CSV to copy into each portal.</p></div>
@@ -3356,6 +3369,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
       if (!b) { b = document.createElement('span'); b.className = 'rep-soon'; li.appendChild(b); }
       b.textContent = L('Coming with accounts', 'Llega con las cuentas');
     });
+    renderBrand();
   }
   (() => {
     const flow = $('repFlow'); if (!flow) return;
@@ -3479,7 +3493,11 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#072AC8;color:#fff;font-size:13px;z-index:2}
   .bar button{font:inherit;padding:8px 14px;border-radius:8px;border:0;background:#fff;color:#072AC8;font-weight:600;cursor:pointer}
   .cover{border-bottom:3px solid #072AC8;padding-bottom:22px;margin-bottom:26px}
-  .brand{font-weight:700;color:#072AC8;letter-spacing:-.02em;font-size:18px}
+  .brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:#072AC8;letter-spacing:-.02em;font-size:18px}
+  .brand-logo{height:36px;width:auto;max-width:140px;object-fit:contain}
+  .brand-practice{font-weight:600}
+  .brand-sep{opacity:.45;font-weight:500;margin:0 2px}
+  .brand-co2{font-weight:700}
   h1{font-size:28px;line-height:1.12;margin:18px 0 6px;letter-spacing:-.03em;color:#072AC8} h2{font-size:17px;margin:32px 0 10px;color:#072AC8;letter-spacing:-.01em;break-after:avoid} h3{font-size:13.5px;margin:18px 0 6px;break-after:avoid}
   h2 small,h3 small{font-weight:400;color:#6b6b6b;font-size:11px;margin-left:6px}
   .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 20px;margin-top:14px;font-size:12px} .meta b{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#6b6b6b;font-weight:600}
@@ -3501,6 +3519,15 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   @media print{body{background:#fff}.doc{box-shadow:none;margin:0;padding:0;max-width:none}.bar{display:none}h2{break-after:avoid}tr{break-inside:avoid}}
   @media (max-width:640px){.doc{margin:0;padding:24px 16px;box-shadow:none}.meta{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}h1{font-size:23px}table{font-size:10.5px}th,td{padding:5px 4px}.gs td:first-child{width:40%}}
 `;
+  // Practice brand on print covers (viewer pref in ui / lca-ui-v1). Empty → CO2Trace only.
+  function brandMark() {
+    const name = String(ui.brandName || '').trim();
+    const logo = ui.brandLogo || '';
+    const img = logo && /^data:image\//.test(logo) ? `<img class="brand-logo" src="${logo}" alt="">` : '';
+    const practice = name ? `<span class="brand-practice">${esc(name)}</span>` : '';
+    if (!img && !practice) return `<span class="brand-co2">CO2Trace</span>`;
+    return `${img}${practice}<span class="brand-sep">·</span><span class="brand-co2">CO2Trace</span>`;
+  }
   function reportHtml(embed) {
     const t = totals(), es = isEs(), T = (en, sp) => (es ? sp : en), g = state.goal, R = REGIONS[state.region], mx = state.region === 'mx';
     const pc = v => pct(v, t.total), per = state.fuQty ? t.total * 1000 / +state.fuQty : 0;
@@ -3570,7 +3597,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
 ${REP_CSS}</style>
 ${embed ? '' : `<div class="bar"><span>${T('Generated by CO2Trace from the ledger and its evidence', 'Generado por CO2Trace con el registro y su evidencia')}</span><button type="button" id="printReport">${T('Print or save as PDF', 'Imprimir o guardar en PDF')}</button></div>`}
 <div class="doc">
-  <div class="cover"><div class="brand">CO2Trace</div>
+  <div class="cover"><div class="brand">${brandMark()}</div>
     <h1>${T('Carbon footprint study report', 'Reporte del estudio de huella de carbono')}</h1>
     <div style="font-size:15px">${esc(state.company || T('Company', 'Empresa'))} · ${esc(state.year || '')} · ${T('climate change only (single-issue study)', 'solo cambio climático (estudio de un solo impacto)')}</div>
     <div class="meta"><div><b>${T('Standards followed', 'Normas seguidas')}</b>ISO 14040 · ISO 14044 · ISO 14067</div><div><b>${T('Accounting framework', 'Marco contable')}</b>${esc(es ? R.es[1] : R.framework)}</div><div><b>${T('Impact method', 'Método de impacto')}</b>IPCC ${esc(state.method)} GWP100</div>
@@ -3741,7 +3768,7 @@ ${embed ? '' : `<div class="bar"><span>${T('Generated by CO2Trace from the ledge
 <style>
 ${REP_CSS}  .gs td:first-child{width:38%} .num{font-variant-numeric:tabular-nums} td.c{text-align:center}
 </style>
-<div class="doc"><div class="cover"><div class="brand">CO2Trace</div><h1>${esc(title)}</h1><div style="font-size:15px">${esc(sub)}</div>
+<div class="doc"><div class="cover"><div class="brand">${brandMark()}</div><h1>${esc(title)}</h1><div style="font-size:15px">${esc(sub)}</div>
   <div class="meta">${meta.map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div>${state.isExample ? `<div class="ex">${L('Worked example: a fictional company with fictional suppliers, built in CO2Trace to show the report. With an account, the same report is built from your own ledger.', 'Ejemplo práctico: una empresa ficticia con proveedores ficticios, armado en CO2Trace para mostrar el reporte. Con una cuenta, el mismo reporte se arma con tu propio registro.')}</div>` : ''}${status}</div>
 ${body}
 <p class="note">${L('Prepared with CO2Trace from the activity ledger and its evidence. Standards are cited by number and clause only; regulatory sections are general information, not legal advice.', 'Preparado con CO2Trace a partir del registro de actividades y su evidencia. Las normas se citan solo por número y cláusula; las secciones regulatorias son información general, no asesoría legal.')}</p></div>`;
@@ -4033,7 +4060,7 @@ ${body}
 ${REP_CSS}  .dp td:first-child{width:11%;color:#6b6b6b;white-space:nowrap} .dp td:nth-child(3){font-variant-numeric:tabular-nums} .dp td:nth-child(5){color:#555;width:26%}
 </style>
 <div class="doc">
-  <div class="cover"><div class="brand">CO2Trace</div>
+  <div class="cover"><div class="brand">${brandMark()}</div>
     <h1>${esc(fw.name)}</h1>
     <div style="font-size:15px">${esc(state.company || L('Company', 'Empresa'))} · ${esc(state.year || '')}</div>
     <div class="meta"><div><b>${L('Accounting framework', 'Marco contable')}</b>GHG Protocol</div><div><b>${L('Impact method', 'Método de impacto')}</b>IPCC ${esc(state.method)} GWP100</div><div><b>${L('Generated', 'Generado')}</b>${esc(new Date().toISOString().slice(0, 10))}</div></div>
@@ -4111,7 +4138,7 @@ ${REP_CSS}  .dp td:first-child{width:11%;color:#6b6b6b;white-space:nowrap} .dp t
 ${REP_CSS}  .gs td:first-child{width:42%}
 </style>
 <div class="doc">
-  <div class="cover"><div class="brand">CO2Trace</div>
+  <div class="cover"><div class="brand">${brandMark()}</div>
     <h1>${L('Supplier emissions data', 'Datos de emisiones del proveedor')}</h1>
     <div style="font-size:15px">${esc(state.company || '')} → ${esc(q.customer)} · ${esc(state.year || '')}</div>
     <div class="kpis" style="margin-top:16px"><div class="k main"><span>${L('Allocated to the customer', 'Asignado al cliente')}</span><b>${fmtT(d.a.total)}</b><i>t CO₂e</i><small>${nf2.format(d.a.share * 100)} % · ${esc(crBasisTxt(q))}</small></div>
@@ -4797,14 +4824,50 @@ ${REP_CSS}  .gs td:first-child{width:42%}
 
   // Chart view choices: a per-viewer convenience kept in this browser
   const UI_STORE = 'lca-ui-v1';
-  const ui = { catView: 'radial', catScope: 'all', ganttScope: 'all', invScope: 'all', sensPct: '10', monthMode: 'abs', tgtOff: [] };
+  const BRAND_LOGO_MAX = 100 * 1024; // data-URL length cap for practice logo
+  const ui = { catView: 'radial', catScope: 'all', ganttScope: 'all', invScope: 'all', sensPct: '10', monthMode: 'abs', tgtOff: [], brandName: '', brandLogo: '' };
   try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_STORE) || '{}')); } catch (e) {}
   if (!['radial', 'treemap'].includes(ui.catView)) ui.catView = 'radial';
   ['catScope', 'ganttScope', 'invScope'].forEach(k => { if (!['all', '1', '2', '3'].includes(String(ui[k]))) ui[k] = 'all'; ui[k] = String(ui[k]); });
   if (!['5', '10', '25'].includes(String(ui.sensPct))) ui.sensPct = '10';
   if (!['abs', 'pct'].includes(ui.monthMode)) ui.monthMode = 'abs';
   if (!Array.isArray(ui.tgtOff)) ui.tgtOff = [];
+  ui.brandName = typeof ui.brandName === 'string' ? ui.brandName.slice(0, 80) : '';
+  if (typeof ui.brandLogo !== 'string' || !/^data:image\//.test(ui.brandLogo) || ui.brandLogo.length > BRAND_LOGO_MAX) ui.brandLogo = '';
   const saveUi = () => { try { localStorage.setItem(UI_STORE, JSON.stringify(ui)); } catch (e) {} };
+  function renderBrand() {
+    const n = $('repBrandName'), thumb = $('repBrandThumb');
+    if (!n) return;
+    if (document.activeElement !== n) n.value = ui.brandName || '';
+    if (thumb) {
+      if (ui.brandLogo) { thumb.src = ui.brandLogo; thumb.hidden = false; }
+      else { thumb.removeAttribute('src'); thumb.hidden = true; }
+    }
+  }
+  (() => {
+    const box = $('repBrand'); if (!box) return;
+    box.addEventListener('input', e => {
+      if (e.target.id !== 'repBrandName') return;
+      ui.brandName = String(e.target.value || '').slice(0, 80); saveUi();
+    });
+    box.addEventListener('change', e => {
+      if (e.target.id !== 'repBrandLogo') return;
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f || !/^image\//.test(f.type || '')) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const url = String(r.result || '');
+        if (!/^data:image\//.test(url) || url.length > BRAND_LOGO_MAX) return;
+        ui.brandLogo = url; saveUi(); renderBrand();
+      };
+      r.readAsDataURL(f);
+    });
+    box.addEventListener('click', e => {
+      if (!e.target.closest('#repBrandClear')) return;
+      ui.brandName = ''; ui.brandLogo = ''; saveUi(); renderBrand();
+    });
+  })();
   const scopesOf = v => (v === 'all' ? [1, 2, 3] : [+v]);
   const scopeName = v => (v === 'all' ? L('all scopes', 'todos los alcances') : SC(v));
   const segHtml = (key, label, opts) => `<div class="seg seg-sm" role="group" aria-label="${label}">${opts.map(([val, txt]) =>

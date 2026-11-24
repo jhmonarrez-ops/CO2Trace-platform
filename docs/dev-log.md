@@ -1,5 +1,8 @@
 # Dev log
 
+## 2026-11-24
+- Practice brand on report covers: `#repBrand` (name + logo) in `ui` / `lca-ui-v1`; `brandMark()` on `reportHtml` / `docPage` / `fwHtml` / `crHtml` covers alongside CO2Trace.
+
 ## 2026-11-20
 - Board-pack uncertainty blurb under `#c-unc`: `uncBlurb` + Copy (`data-unc-copy` → `copyText`).
 - Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — blurb figures match KPIs, Copy toast EN↔ES, ≥44 px, examples locked, no H-scroll, no console errors.
