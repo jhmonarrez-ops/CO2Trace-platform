@@ -20,7 +20,7 @@ Build these in order. Today the runner repeats plan → build → verify up to 6
 - [x] [minor] Print-friendly one-page summary (A4: total, scopes, top lines, evidence %) without the full ISO report.
 - [x] [minor] Base-year vs current % badge on the total KPI tile.
 - [x] [minor] Board-pack uncertainty blurb (plain-language paragraph under `#c-unc` for copy). <!-- 2026-11-20 plan pick -->
-- [ ] [minor] Consultant-branded report cover (optional local name/logo on print cover).
+- [ ] [minor] Consultant-branded report cover (optional local name/logo on print cover). <!-- 2026-11-24 plan pick -->
 - [ ] [minor] One-click customer-request reply pack (sheet + CSV + cover note as browser zip).
 - [ ] [minor] Portal-ready CDP Supply Chain CSV columns from existing `crAlloc()`.
 - [ ] [minor] Materiality filter on the Checks card (hide items under materiality %).
