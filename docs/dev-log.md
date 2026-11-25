@@ -1,5 +1,9 @@
 # Dev log
 
+## 2026-11-25
+- One-click customer-request reply pack: `crNote` + store `zipBlob`/`crPack`; Download pack / Descargar paquete on `#crList` (examples OK).
+- Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — pack button, `.zip` with HTML+CSV+cover note, figures match Open/CSV, EN↔ES, examples locked, no H-scroll, no console errors.
+
 ## 2026-11-24
 - Practice brand on report covers: `#repBrand` (name + logo) in `ui` / `lca-ui-v1`; `brandMark()` on `reportHtml` / `docPage` / `fwHtml` / `crHtml` covers alongside CO2Trace.
 - Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — name+logo on inv/sum/pcf/fw/cr covers, Clear → CO2Trace-only, oversized refused, EN↔ES, examples locked, no H-scroll, no console errors.
