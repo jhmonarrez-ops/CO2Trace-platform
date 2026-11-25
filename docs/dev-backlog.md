@@ -21,7 +21,7 @@ Build these in order. Today the runner repeats plan → build → verify up to 6
 - [x] [minor] Base-year vs current % badge on the total KPI tile.
 - [x] [minor] Board-pack uncertainty blurb (plain-language paragraph under `#c-unc` for copy). <!-- 2026-11-20 plan pick -->
 - [x] [minor] Consultant-branded report cover (optional local name/logo on print cover). <!-- 2026-11-24 plan pick -->
-- [ ] [minor] One-click customer-request reply pack (sheet + CSV + cover note as browser zip).
+- [ ] [minor] One-click customer-request reply pack (sheet + CSV + cover note as browser zip). <!-- 2026-11-25 plan pick -->
 - [ ] [minor] Portal-ready CDP Supply Chain CSV columns from existing `crAlloc()`.
 - [ ] [minor] Materiality filter on the Checks card (hide items under materiality %).
 - [ ] AWAITING APPROVAL (P-20261119-1) [major] Multi-client workspace switcher for consultants (cloud + data shape).
