@@ -1,5 +1,10 @@
 # Dev log
 
+## 2026-11-27
+- MX factor audit (Focus #1): `docs/mexico-factors-audit.md`; `docs/mexico-rene.md` LPG 1.695→1.650; FESEN 2025 still unpublished (COA 2026 = 0.444).
+- `index.html`: RENE/FESEN source URLs + `SRC_ES` / `LIBS.mx` only; no numeric `FACTORS` change; example totals unchanged.
+- Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — totals 25,067 / 24,463, LPG AR5 ~1.650, LIBS.mx FESEN-2025 note in `#libList`, no H-scroll, no console errors. DESNZ refresh left under *Needs your OK*.
+
 ## 2026-11-25
 - One-click customer-request reply pack: `crNote` + store `zipBlob`/`crPack`; Download pack / Descargar paquete on `#crList` (examples OK).
 - Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — pack button, `.zip` with HTML+CSV+cover note, figures match Open/CSV, EN↔ES, examples locked, no H-scroll, no console errors.
