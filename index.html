@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-IF8AGkOYvkJBUtkxSLuVgIusjTDxyVKLVLiaEepvkcA=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-UcZwwtmfDLdCJ/A4iQDRSK0HIlu6CHHzUqbKguDWsLE=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2319,7 +2319,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   const kg = (co2, ch4g, n2og) => ({ CO2: co2, CH4: ch4g / 1000, N2O: n2og / 1000 });
   const lbMWh = (co2, ch4, n2o) => ({ CO2: co2 * 0.45359237 / 1000, CH4: ch4 * 0.45359237 / 1000, N2O: n2o * 0.45359237 / 1000 });
   const EPA = 'US EPA GHG Emission Factors Hub 2025';
-  const RENE = 'Calculadora RENE v9.0 (SEMARNAT, Mar 2025): CONUEE heating value × IPCC 2006 factor';
+  const RENE = 'Calculadora RENE v9.0 (SEMARNAT, Mar 2025): CONUEE HV (lista 2026) × IPCC 2006; https://www.gob.mx/semarnat/acciones-y-programas/registro-nacional-de-emisiones-rene';
   const DESNZ = 'UK DESNZ conversion factors (screening value)';
   const IND = 'Industry-average cradle-to-gate CO₂e (screening value)';
   const FACTORS = [
@@ -2342,11 +2342,11 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     { g: 'Fuels', key: 'lpg', name: 'LPG (propane)', unit: 'L', kind: 'fuel', us: kg(1.51106, 0.071326, 0.013209), mx: kg(1.64827, 0.0261216, 0.00261216), srcUs: EPA + ', Table 1', srcMx: RENE },
     { g: 'Fuels', key: 'diesel_veh', name: 'Diesel, own or leased vehicles', unit: 'L', kind: 'fuel', mobile: true, us: kg(2.69720, 0.10831, 0.021134), mx: kg(2.82674, 0.14878, 0.14878), srcUs: EPA + ', Table 2 (CO₂); CH₄ and N₂O as Table 1', srcMx: RENE + ', transporte terrestre' },
     { g: 'Fuels', key: 'gasoline_veh', name: 'Gasoline, own or leased vehicles', unit: 'L', kind: 'fuel', mobile: true, us: kg(2.31944, 0.100385, 0.021134), mx: kg(2.44662, 0.88262, 0.28244), srcUs: EPA + ', Table 2 (CO₂); CH₄ and N₂O as Table 1', srcMx: RENE + ', transporte terrestre' },
-    { g: 'Electricity', key: 'elec_mx', name: 'Grid electricity, Mexico (FESEN 2024)', unit: 'kWh', kind: 'elec', gas: { CO2e: 0.444 }, src: 'FESEN 2024, 0.444 t CO₂e/MWh (CRE; SEMARNAT notices 28 Feb 2025 and 29 May 2026)' },
+    { g: 'Electricity', key: 'elec_mx', name: 'Grid electricity, Mexico (FESEN 2024)', unit: 'kWh', kind: 'elec', gas: { CO2e: 0.444 }, src: 'FESEN 2024, 0.444 t CO₂e/MWh (CRE; SEMARNAT 28 Feb 2025 https://www.gob.mx/cms/uploads/attachment/file/981194/aviso_fesen_2024.pdf; COA 2026 still 0.444 per 29 May 2026 https://www.gob.mx/cms/uploads/attachment/file/1081506/aviso_factor_de_emision_electrico_coa_2026.pdf; FESEN 2025 not published)' },
     { g: 'Electricity', key: 'elec_us', name: 'Grid electricity, US average (eGRID2023)', unit: 'kWh', kind: 'elec', gas: lbMWh(771.5, 0.057, 0.008), src: 'EPA eGRID2023 US average (' + EPA + ', Table 6)' },
     { g: 'Electricity', key: 'elec_eu', name: 'Grid electricity, EU average', unit: 'kWh', kind: 'elec', gas: { CO2e: 0.25 }, src: 'EU average grid (screening value)' },
     { g: 'Electricity', key: 'elec_ren', name: 'Renewable electricity (with certificates)', unit: 'kWh', kind: 'elec', us: {}, mx: { CO2e: 0.444 },
-      srcUs: 'Market-based: 0 with certificates (GHG Protocol Scope 2 Guidance); location-based uses the US average', srcMx: 'RENE does not recognise certificates: counted at FESEN 0.444; market-based 0 shown as a GHG Protocol memo' },
+      srcUs: 'Market-based: 0 with certificates (GHG Protocol Scope 2 Guidance); location-based uses the US average', srcMx: 'RENE does not recognise certificates: counted at FESEN 0.444 (same notices as elec_mx); market-based 0 shown as a GHG Protocol memo' },
     { g: 'Refrigerant leaks', key: 'r134a', name: 'R-134a leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-134a': 1 }, src: 'Pure HFC-134a × GWP of the selected method' },
     { g: 'Refrigerant leaks', key: 'r410a', name: 'R-410A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-32': 0.5, 'HFC-125': 0.5 }, src: 'Blend 50% HFC-32 / 50% HFC-125 by mass' },
     { g: 'Refrigerant leaks', key: 'r404a', name: 'R-404A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-125': 0.44, 'HFC-143a': 0.52, 'HFC-134a': 0.04 }, src: 'Blend 44% HFC-125 / 52% HFC-143a / 4% HFC-134a by mass' },
@@ -2427,10 +2427,12 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     ['Industry-average cradle-to-gate CO₂e (screening value)', 'CO₂e promedio de la industria, de la cuna a la puerta (valor genérico de referencia)'],
     ['UK DESNZ conversion factors (screening value)', 'Factores de conversión del DESNZ del Reino Unido (valor genérico de referencia)'],
     [', HGV average', ', promedio de camiones pesados'],
-    ['CONUEE heating value × IPCC 2006 factor', 'poder calorífico CONUEE × factor IPCC 2006'], ['(SEMARNAT, Mar 2025)', '(SEMARNAT, mar 2025)'],
-    ['(CRE; SEMARNAT notices 28 Feb 2025 and 29 May 2026)', '(CRE; avisos de SEMARNAT del 28 feb 2025 y 29 may 2026)'],
+    ['CONUEE HV (lista 2026) × IPCC 2006', 'poder calorífico CONUEE (lista 2026) × IPCC 2006'], ['(SEMARNAT, Mar 2025)', '(SEMARNAT, mar 2025)'],
+    ['FESEN 2024, 0.444 t CO₂e/MWh (CRE; SEMARNAT 28 Feb 2025', 'FESEN 2024, 0.444 t CO₂e/MWh (CRE; SEMARNAT 28 feb 2025'],
+    ['COA 2026 still 0.444 per 29 May 2026', 'COA 2026 sigue en 0.444 según 29 may 2026'],
+    ['FESEN 2025 not published)', 'FESEN 2025 aún no publicado)'],
     ['EU average grid (screening value)', 'Red promedio de la UE (valor genérico de referencia)'], ['EPA eGRID2023 US average', 'EPA eGRID2023, promedio de EE. UU.'],
-    ['RENE does not recognise certificates: counted at FESEN 0.444; market-based 0 shown as a GHG Protocol memo', 'El RENE no reconoce certificados: cuenta con el FESEN de 0.444; el 0 basado en mercado se muestra como memoria del GHG Protocol'],
+    ['RENE does not recognise certificates: counted at FESEN 0.444 (same notices as elec_mx); market-based 0 shown as a GHG Protocol memo', 'El RENE no reconoce certificados: cuenta con el FESEN de 0.444 (mismos avisos que elec_mx); el 0 basado en mercado se muestra como memoria del GHG Protocol'],
     ['× GWP of the selected method', '× PCG del método seleccionado'], ['Pure ', ''], [' by mass', ' en masa'], ['Blend ', 'Mezcla '],
     ['HCFC-22: reported under RENE; outside the scopes under the GHG Protocol', 'HCFC-22: se reporta en el RENE; fuera de los alcances en el GHG Protocol'],
     ['Your own factor', 'Tu propio factor'],
@@ -4590,8 +4592,8 @@ ${co}
   // Project setup: goal and scope fields, and the libraries and method in use (SimaPro's Goal and scope / Libraries)
   const LIBS = {
     mx: ['Combustibles: Calculadora RENE v9.0 (SEMARNAT, marzo de 2025): poderes caloríficos de la CONUEE × factores IPCC 2006, con factores separados para vehículos propios o arrendados (fuentes móviles).',
-      'Electricidad: FESEN 2024, 0.444 t CO₂e/MWh (CRE). El aviso de SEMARNAT del 29 de mayo de 2026 lo mantiene para la COA 2026 mientras SENER prepara el factor 2025.',
-      'Poder calorífico: el de la lista de la CONUEE que usa la Calculadora RENE; los factores IPCC 2006 se expresan sobre poder calorífico neto (ISO 14044, 4.3.3.1).',
+      'Electricidad: FESEN 2024, 0.444 t CO₂e/MWh (CRE). El aviso de SEMARNAT del 29 de mayo de 2026 lo mantiene para la COA 2026; el FESEN 2025 (SENER) aún no se publica (revisor 2026-11-27).',
+      'Poder calorífico: lista CONUEE 2026 (gas seco, diésel, gasolinas, gas LP) × factores IPCC 2006 sobre poder calorífico neto (ISO 14044, 4.3.3.1).',
       'Pérdidas de transmisión y distribución: el FESEN se aplica tal como se publica y no se suman pérdidas; en el GHG Protocol van en el alcance 3, categoría 3, que aún no se incluye.',
       'Autotransporte, ferrocarril, carga aérea y viajes en auto: factores de conversión del DESNZ del Reino Unido (valores genéricos de referencia).'],
     us: ['Fuels, truck, rail and air freight, car travel: US EPA GHG Emission Factors Hub 2025 (Tables 1, 2 and 8), per gas.',
