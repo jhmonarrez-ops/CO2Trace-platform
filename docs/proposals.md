@@ -36,6 +36,7 @@ Major changes waiting for or holding Jorge's decision. Format: `## P-YYYYMMDD-n:
 - Decision 2026-11-20: still AWAITING (no approve/reject line in `.dev/approvals.txt`).
 - Decision 2026-11-24: still AWAITING (approvals.txt unchanged; no new approve/reject).
 - Decision 2026-11-25: still AWAITING (approvals.txt has no new approve/reject; only prior P-20261117 lines).
+- Decision 2026-11-27: still AWAITING (approvals.txt unchanged; no new approve/reject).
 
 ## P-20261119-2: Evidence completeness trail for auditors
 - What: an export (HTML/CSV) listing every evidence attach, verify and period check in chronological order for the ledger in view, with line id, document type, reference and cumulative coverage — for an engagement file.
@@ -47,3 +48,4 @@ Major changes waiting for or holding Jorge's decision. Format: `## P-YYYYMMDD-n:
 - Decision 2026-11-20: still AWAITING (no approve/reject line in `.dev/approvals.txt`).
 - Decision 2026-11-24: still AWAITING (approvals.txt unchanged; no new approve/reject).
 - Decision 2026-11-25: still AWAITING (approvals.txt has no new approve/reject; only prior P-20261117 lines).
+- Decision 2026-11-27: still AWAITING (approvals.txt unchanged; no new approve/reject).
