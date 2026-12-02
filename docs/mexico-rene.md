@@ -1,6 +1,6 @@
 # Mexico: GHG reporting under the RENE (reference for CO2Trace)
 
-Gathered 2026-10-07 from primary sources linked on gob.mx/semarnat/acciones-y-programas/registro-nacional-de-emisiones-rene. Copies of the PDFs and of the official calculator are in the session scratchpad, not the repo.
+Gathered 2026-10-07 from primary sources linked on gob.mx/semarnat/acciones-y-programas/registro-nacional-de-emisiones-rene; fuel CO₂e and FESEN status re-checked 2026-11-27 (see `docs/mexico-factors-audit.md`). Copies of the PDFs and of the official calculator are in the session scratchpad, not the repo.
 
 ## Legal basis
 
@@ -66,19 +66,22 @@ Blends are taken by mass fraction. For example, R-410A (50% HFC-32 / 50% HFC-125
 `emissions_gas (t) = volume × heating value (MJ/unit) × EF_gas (t/MJ)` and `t CO2e = CO2 + CH4×28 + N2O×265`.
 Heating values come from the yearly CONUEE fuel list (e.g. diesel 6,065 MJ/bbl, gasoline 5,613 MJ/bbl, natural gas 33,543 kJ/m³ in the calculator's general rows). The CO2 factors are IPCC 2006 defaults (diesel 7.41e-5 t/MJ, gasoline 6.93e-5, natural gas 5.61e-5, LPG 6.31e-5).
 
-| Fuel | Stationary (kg CO2e/unit) | Mobile, road (kg CO2e/unit) | CO2Trace today |
+| Fuel | Stationary (kg CO2e/unit) | Mobile, road (kg CO2e/unit) | CO2Trace `mx` (AR5) |
 |---|---|---|---|
-| Diesel | **2.836 /L** | **2.870 /L** | 2.70 (US EPA) |
-| Gasoline | 2.455 /L | 2.546 /L | 2.32 (US EPA) |
-| Natural gas | 1.884 /m³ | 1.995 /m³ | 2.02 (DESNZ) |
-| LPG | 1.695 /L | 1.695 /L | 1.51 (US EPA) |
+| Diesel | **2.836 /L** | **2.870 /L** | 2.836 / 2.870 (`diesel` / `diesel_veh`) |
+| Gasoline | 2.455 /L | 2.546 /L | 2.455 / 2.546 (`gasoline` / `gasoline_veh`) |
+| Natural gas | 1.884 /m³ | 1.995 /m³ (calculator road row; library has stationary only) | 1.884 (`natgas`) |
+| LPG | **1.650 /L** (CONUEE 4,153 MJ/bbl × IPCC 2006; was mis-stated as 1.695) | same formula when used as mobile | 1.650 (`lpg`) |
 
-Mexican fuels have higher heating values per litre than the US EPA basis, so for Mexican sites the RENE factors should be used.
+**Added 2026-12-02 (`only: 'mx'`, `mx: kg(...)`):** combustóleo (L), coque de petróleo (t), carbón mineral (t), coque de carbón (t), querosenos (L) stationary; turbosina (L, aviation), gas LP vehicular (L), gas natural vehicular (m³), diésel marino (L) mobile; bagazo de caña (t) and leña (t) stationary biomass. Each is net calorific value × the Calculadora v9.0 row (sheet *Ecuaciones y FE*: Ea stationary, Ta aviation, Tc marine, Td road). CONUEE lista 2026 gives the net calorific values (combustóleo 6,656 MJ/bbl, querosenos 5,888, coque de petróleo 34,518 MJ/t, coque de carbón 26,521, bagazo 7,055, leña 14,486); *carbón mineral* 18,900 MJ/t is the Calculadora's own value (the CONUEE list only has carbón térmico / siderúrgico). Biomass: the CO₂ (bagazo 705.5, leña 1,622.43 kg/t) is **biogenic**, held as `bio` on the factor and shown as a memo (`bioT`, inventory, CSV, COA CSV and RENE summary), outside the total; only CH₄ and N₂O are counted. Per-gas values: `docs/mexico-factors-audit.md`.
+
+Mexican fuels have higher heating values per litre than the US EPA basis, so for Mexican sites the RENE factors should be used. Full per-gas audit: `docs/mexico-factors-audit.md`.
 
 ### Electricity
-- **FESEN 2024 = 0.444 t CO2e/MWh** (CRE notice, 28 Feb 2025).
-- SEMARNAT notice of **29 May 2026**: the 2025 factor (now estimated by SENER) was not yet published, so the **COA 2026 cycle used 0.444**.
+- **FESEN 2024 = 0.444 t CO2e/MWh** (CRE notice to SEMARNAT, 28 Feb 2025): [aviso](https://www.gob.mx/cms/uploads/attachment/file/981194/aviso_fesen_2024.pdf).
+- SEMARNAT notice of **29 May 2026**: the **FESEN 2025** factor (SENER) was still not published, so the **COA 2026 cycle must use 0.444**: [aviso](https://www.gob.mx/cms/uploads/attachment/file/1081506/aviso_factor_de_emision_electrico_coa_2026.pdf). Re-checked 2026-11-27: still no 2025 factor on gob.mx.
 - Only the national grid factor is used. RENE has no market-based method for certificates or PPAs.
+- CONUEE fuel list for RENE report year 2025 (lista 2026, 12 Feb 2026): [PDF](https://www.gob.mx/cms/uploads/attachment/file/1071250/lista_de_combustibles_2026.pdf) — gas seco / diésel / gasolinas / gas LP HVs unchanged vs the 2025 list for the fuels in the library.
 
 ### Refrigerants (calculator, equipment manufacturers and users)
 Emissions = refrigerant mass × stage factor (charge / recharge / disposal) × GWP. Example defaults: self-contained A/C charge 1% / recharge 10% / disposal 90%; vehicle A/C 1% / 35% / 75%; supermarket central systems 5% / 25% / 90%; R-134a chillers 1% / 10% / 90%.
@@ -104,4 +107,4 @@ Emissions = refrigerant mass × stage factor (charge / recharge / disposal) × G
 3. **Threshold check:** show whether direct + indirect ≥ 25,000 t CO2e, which means the company must report to RENE.
 4. **COA-ready export:** emissions per gas by activity, fuel volume by type, vehicle count and type for mobile sources, site location, SCIAN code.
 5. **Evidence retention:** the evidence panel already matches the 5-year record-keeping and 3-year verification needs. Add a retention date and a verification-cycle flag.
-6. **Mexican factor set:** add the RENE fuel factors above and keep FESEN by year (0.444 for 2024 and the 2026 COA cycle).
+6. **Mexican factor set:** RENE fuel factors above are in `FACTORS` (`mx` vectors); keep FESEN by year (0.444 for 2024 and the 2026 COA cycle until FESEN 2025 is published).
