@@ -1,5 +1,10 @@
 # Dev log
 
+## 2026-12-02
+- Missing MX fuels (Focus #2): added 11 `only: 'mx'` fuels in `FACTORS` (`combustoleo`, `coque_petroleo`, `carbon_mineral`, `coque_carbon`, `queroseno`, `turbosina`, `gas_lp_veh`, `gas_nat_veh`, `diesel_marino`, `bagazo`, `lena`) from CONUEE lista 2026 + Calculadora RENE v9.0, with Spanish names (`FACTOR_ES`), `NCV_MWH`, `fuelPrice`, vehicular `lpg`/`natgas` check, `bbl`/`kg` import units and `BLL` CFDI code. Gasavión omitted (no primary-source value).
+- Biomass (`bagazo`, `lena`): fossil `mx: kg(0, CH4, N2O)` only in totals; `bioF`/`bioU`/`bioT` supplies factor biogenic CO₂ as memo in `dqHtml` placeholder, `inventoryCard`, `csv`, `reportHtml`, `invHtml`, `discHtml` and `coaCsv`.
+- Verify: `csp.py --check` OK; 4 inline scripts `node --check` OK; `code_map.py` in sync; Playwright 1280+390 US/MX (`/?demo` + workspace) — MX (24,463/8,125/6,614/128.9 t) & US (25,067/8,259/6,415/120.0 t) totals unchanged, 17 MX Fuels vs 6 US Fuels, bagazo/leña bio & COA/reports & CSV/CFDI `BLL` import OK, 0 H-scroll, 0 console errors.
+
 ## 2026-11-27
 - MX factor audit (Focus #1): `docs/mexico-factors-audit.md`; `docs/mexico-rene.md` LPG 1.695→1.650; FESEN 2025 still unpublished (COA 2026 = 0.444).
 - `index.html`: RENE/FESEN source URLs + `SRC_ES` / `LIBS.mx` only; no numeric `FACTORS` change; example totals unchanged.
