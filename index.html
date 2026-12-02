@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-UcZwwtmfDLdCJ/A4iQDRSK0HIlu6CHHzUqbKguDWsLE=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-EFSiBKywq0b6nJrH1j3PBSif/aUayZ0UqnO47MoxKm4=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2342,6 +2342,18 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     { g: 'Fuels', key: 'lpg', name: 'LPG (propane)', unit: 'L', kind: 'fuel', us: kg(1.51106, 0.071326, 0.013209), mx: kg(1.64827, 0.0261216, 0.00261216), srcUs: EPA + ', Table 1', srcMx: RENE },
     { g: 'Fuels', key: 'diesel_veh', name: 'Diesel, own or leased vehicles', unit: 'L', kind: 'fuel', mobile: true, us: kg(2.69720, 0.10831, 0.021134), mx: kg(2.82674, 0.14878, 0.14878), srcUs: EPA + ', Table 2 (CO₂); CH₄ and N₂O as Table 1', srcMx: RENE + ', transporte terrestre' },
     { g: 'Fuels', key: 'gasoline_veh', name: 'Gasoline, own or leased vehicles', unit: 'L', kind: 'fuel', mobile: true, us: kg(2.31944, 0.100385, 0.021134), mx: kg(2.44662, 0.88262, 0.28244), srcUs: EPA + ', Table 2 (CO₂); CH₄ and N₂O as Table 1', srcMx: RENE + ', transporte terrestre' },
+    // México-only fuels (2026-12-02): CONUEE lista 2026 net calorific value × RENE Calculadora v9.0 factors (t/MJ); biomass CO₂ is biogenic (bio, kg per unit), only CH₄ and N₂O count
+    { g: 'Fuels', key: 'combustoleo', name: 'Fuel oil (combustóleo), stationary', unit: 'L', kind: 'fuel', only: 'mx', mx: kg(3.24035, 0.125595, 0.025119), srcMx: RENE + ', fuentes fijas; PCN 6,656 MJ/bbl' },
+    { g: 'Fuels', key: 'coque_petroleo', name: 'Petroleum coke, stationary', unit: 't', kind: 'fuel', only: 'mx', mx: kg(3365.5, 103.554, 20.7108), srcMx: RENE + ', fuentes fijas; PCN 34,518 MJ/t' },
+    { g: 'Fuels', key: 'carbon_mineral', name: 'Coal (carbón mineral), stationary', unit: 't', kind: 'fuel', only: 'mx', mx: kg(1816.29, 18.9, 28.35), srcMx: RENE + ', fuentes fijas; heating value of the Calculadora (18,900 MJ/t), not from the CONUEE list' },
+    { g: 'Fuels', key: 'coque_carbon', name: 'Coal coke, stationary', unit: 't', kind: 'fuel', only: 'mx', mx: kg(2508.89, 26.521, 39.7815), srcMx: RENE + ', fuentes fijas; PCN 26,521 MJ/t' },
+    { g: 'Fuels', key: 'queroseno', name: 'Kerosene (querosenos), stationary', unit: 'L', kind: 'fuel', only: 'mx', mx: kg(2.66277, 0.111103, 0.0222206), srcMx: RENE + ', fuentes fijas; PCN 5,888 MJ/bbl' },
+    { g: 'Fuels', key: 'turbosina', name: 'Jet fuel (turbosina), own or leased aircraft', unit: 'L', kind: 'fuel', mobile: true, only: 'mx', mx: kg(2.64796, 0.111103, 0.0222206), srcMx: RENE + ', transporte aéreo; PCN 5,888 MJ/bbl' },
+    { g: 'Fuels', key: 'gas_lp_veh', name: 'LP gas, own or leased vehicles', unit: 'L', kind: 'fuel', mobile: true, only: 'mx', mx: kg(1.64827, 1.61954, 0.00522432), srcMx: RENE + ', transporte terrestre' },
+    { g: 'Fuels', key: 'gas_nat_veh', name: 'Natural gas, own or leased vehicles', unit: 'm³', kind: 'fuel', mobile: true, only: 'mx', mx: kg(1.88176, 3.08596, 0.100629), srcMx: RENE + ', transporte terrestre (gas seco)' },
+    { g: 'Fuels', key: 'diesel_marino', name: 'Marine diesel, own or leased vessels', unit: 'L', kind: 'fuel', mobile: true, only: 'mx', mx: kg(2.82674, 0, 0), srcMx: RENE + ', transporte marítimo; the Calculadora lists CH₄ and N₂O as 0 for diesel' },
+    { g: 'Fuels', key: 'bagazo', name: 'Sugarcane bagasse (bagazo de caña), stationary', unit: 't', kind: 'fuel', only: 'mx', mx: kg(0, 211.65, 28.22), bio: 705.5, srcMx: RENE + ', fuentes fijas; PCN 7,055 MJ/t · biogenic CO₂ as memo, not in the total' },
+    { g: 'Fuels', key: 'lena', name: 'Firewood (leña), stationary', unit: 't', kind: 'fuel', only: 'mx', mx: kg(0, 434.58, 57.944), bio: 1622.43, srcMx: RENE + ', fuentes fijas; PCN 14,486 MJ/t · biogenic CO₂ as memo, not in the total' },
     { g: 'Electricity', key: 'elec_mx', name: 'Grid electricity, Mexico (FESEN 2024)', unit: 'kWh', kind: 'elec', gas: { CO2e: 0.444 }, src: 'FESEN 2024, 0.444 t CO₂e/MWh (CRE; SEMARNAT 28 Feb 2025 https://www.gob.mx/cms/uploads/attachment/file/981194/aviso_fesen_2024.pdf; COA 2026 still 0.444 per 29 May 2026 https://www.gob.mx/cms/uploads/attachment/file/1081506/aviso_factor_de_emision_electrico_coa_2026.pdf; FESEN 2025 not published)' },
     { g: 'Electricity', key: 'elec_us', name: 'Grid electricity, US average (eGRID2023)', unit: 'kWh', kind: 'elec', gas: lbMWh(771.5, 0.057, 0.008), src: 'EPA eGRID2023 US average (' + EPA + ', Table 6)' },
     { g: 'Electricity', key: 'elec_eu', name: 'Grid electricity, EU average', unit: 'kWh', kind: 'elec', gas: { CO2e: 0.25 }, src: 'EU average grid (screening value)' },
@@ -2419,6 +2431,10 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     car: 'Viajes en auto, promedio', flight: 'Viajes en avión, clase turista', landfill_mixed: 'Relleno sanitario, residuos comerciales mezclados',
     landfill_inert: 'Relleno sanitario, metales y plásticos', recycling: 'Reciclaje (ciclo abierto)', incineration: 'Incineración', water: 'Suministro de agua',
     wastewater: 'Tratamiento de aguas residuales', custom: 'Factor personalizado…',
+    combustoleo: 'Combustóleo, equipos estacionarios', coque_petroleo: 'Coque de petróleo, equipos estacionarios', carbon_mineral: 'Carbón mineral, equipos estacionarios',
+    coque_carbon: 'Coque de carbón, equipos estacionarios', queroseno: 'Querosenos, equipos estacionarios', turbosina: 'Turbosina, aeronaves propias o arrendadas',
+    gas_lp_veh: 'Gas LP, vehículos propios o arrendados', gas_nat_veh: 'Gas natural, vehículos propios o arrendados', diesel_marino: 'Diésel marino, embarcaciones propias o arrendadas',
+    bagazo: 'Bagazo de caña, equipos estacionarios', lena: 'Leña, equipos estacionarios',
   };
   const GROUP_ES = { Materials: 'Materiales', Fuels: 'Combustibles', Electricity: 'Electricidad', 'Refrigerant leaks': 'Fugas de refrigerante', Transport: 'Transporte', 'Waste & water': 'Residuos y agua', Other: 'Otro' };
   Object.values(LIB_SHORT).forEach(n => (GROUP_ES['Database · ' + n] = 'Base de datos · ' + n));
@@ -2436,6 +2452,9 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     ['× GWP of the selected method', '× PCG del método seleccionado'], ['Pure ', ''], [' by mass', ' en masa'], ['Blend ', 'Mezcla '],
     ['HCFC-22: reported under RENE; outside the scopes under the GHG Protocol', 'HCFC-22: se reporta en el RENE; fuera de los alcances en el GHG Protocol'],
     ['Your own factor', 'Tu propio factor'],
+    ['heating value of the Calculadora (18,900 MJ/t), not from the CONUEE list', 'poder calorífico de la Calculadora (18,900 MJ/t), no de la lista CONUEE'],
+    ['the Calculadora lists CH₄ and N₂O as 0 for diesel', 'la Calculadora da 0 de CH₄ y N₂O para el diésel'],
+    [' · biogenic CO₂ as memo, not in the total', ' · CO₂ biogénico como memoria, fuera del total'],
   ];
   // Version 1 stored one CO2e factor per line; these were its library values, used to tell edited factors apart on upgrade
   const V1_EF = { steel: 1.92, steel_eaf: 0.67, alu: 16, alu_rec: 0.6, copper: 3.8, abs: 3.1, pe: 1.9, pet: 2.2, cement: 0.85, concrete: 300, glass: 0.85, cardboard: 0.94, paper: 0.92,
@@ -2969,7 +2988,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   const fmtSize = b => (b >= 1048576 ? nf1.format(b / 1048576) + ' MB' : nf0.format(Math.max(1, b / 1024)) + ' KB');
 
   // ---------- calculation: inventory per gas, then characterisation with the selected method ----------
-  const libGases = key => { const f = F[key]; return f[state.region] || f.gas || {}; };
+  const libGases = key => { const f = F[key]; return f[state.region] || f.gas || f.mx || f.us || {}; };
   const libSrc = key => {
     const f = F[key], src = (state.region === 'us' ? f.srcUs : f.srcMx) || f.src || '';
     return isEs() ? SRC_ES.reduce((t, [a, b]) => t.split(a).join(b), src) : src;
@@ -3027,7 +3046,10 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   const dqClass = s => (s <= 1.75 ? 'ok' : s <= 3 ? 'att' : 'miss');
   const dqWord = s => (s <= 1.75 ? L('Good', 'Buena') : s <= 3 ? L('Fair', 'Regular') : L('Poor', 'Baja'));
   // biogenic CO2 (kg per unit) is a memo item: reported next to the footprint, never added to it (ISO 14067, ISO/TR 14069)
-  const bioT = r => { const b = parseFloat(r.bio); return isFinite(b) && b > 0 ? (qtyOf(r) * b) / 1000 : 0; };
+  // a blank line value takes the library factor's biogenic CO2 (biomass fuels); a typed value, even 0, overrides it
+  const bioF = r => { const f = !isEdited(r) && F[r.key] ? F[r.key].bio : 0; return f > 0 ? f : 0; };
+  const bioU = r => { const raw = r.bio == null ? '' : String(r.bio).trim(); if (raw === '') return bioF(r); const b = parseFloat(raw); return isFinite(b) && b > 0 ? b : 0; };
+  const bioT = r => (qtyOf(r) * bioU(r)) / 1000;
 
   // ---------- Scope 3 screening (GHG Protocol Scope 3 Standard; ISO/TR 14069, 5.2.3) ----------
   const S3_EN = ['Purchased goods and services', 'Capital goods', 'Fuel- and energy-related activities', 'Upstream transportation and distribution', 'Waste generated in operations', 'Business travel', 'Employee commuting', 'Upstream leased assets', 'Downstream transportation and distribution', 'Processing of sold products', 'Use of sold products', 'End-of-life treatment of sold products', 'Downstream leased assets', 'Franchises', 'Investments'];
@@ -3097,7 +3119,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <div class="field"><label for="${r.id}-dq-year">${L('Data year', 'Año del dato')}</label><input id="${r.id}-dq-year" data-dq="year" type="number" min="1990" max="2100" value="${esc(d.year || '')}" placeholder="${esc(a.year || L('Reporting year', 'Año de reporte'))}"></div>
         <div class="field"><label for="${r.id}-dq-geo">${L('Geography of the factor', 'Geografía del factor')}</label>${sel('geo')}</div>
         <div class="field"><label for="${r.id}-dq-tech">${L('Technology match', 'Coincidencia tecnológica')}</label>${sel('tech')}</div>
-        <div class="field"><label for="${r.id}-bio">${L('Biogenic CO₂, kg per unit (memo)', 'CO₂ biogénico, kg por unidad (memoria)')}</label><input id="${r.id}-bio" data-field="bio" type="number" min="0" step="any" value="${esc(r.bio ?? '')}" placeholder="0" title="${L('CO₂ from biomass (wood, biofuels, biogas). Reported separately, never added to the total.', 'CO₂ de biomasa (madera, biocombustibles, biogás). Se reporta por separado, nunca se suma al total.')}"></div>
+        <div class="field"><label for="${r.id}-bio">${L('Biogenic CO₂, kg per unit (memo)', 'CO₂ biogénico, kg por unidad (memoria)')}</label><input id="${r.id}-bio" data-field="bio" type="number" min="0" step="any" value="${esc(r.bio ?? '')}" placeholder="${bioF(r) ? showEf(bioF(r)) : '0'}" title="${L('CO₂ from biomass (wood, biofuels, biogas). Reported separately, never added to the total.', 'CO₂ de biomasa (madera, biocombustibles, biogás). Se reporta por separado, nunca se suma al total.')}"></div>
       </div>
       <p class="note">${L('Score 1 (best) to 5: the average of data type, age against the reporting year, geography and technology. Biogenic CO₂ is shown as a memo item, outside the total.', 'Puntaje de 1 (mejor) a 5: el promedio de tipo de dato, antigüedad frente al año de reporte, geografía y tecnología. El CO₂ biogénico se muestra como partida de memoria, fuera del total.')}</p>
     </div>`;
@@ -3856,6 +3878,7 @@ ${body}
   <h2>2. Emisiones por fuente y gas <small>arts. 13–14 · AR5 · FESEN 0.444</small></h2>
   ${tbl(['Tipo de fuente', 'Actividad', 'Volumen anual', 't CO₂', 't CH₄', 't N₂O', 't CO₂e'], [...fixed, ...mob, ...fug, ...ind], ['Total', '', '', '', '', '', tot])}
   ${mob.length ? '<p class="note">Fuentes móviles: la COA pide además el número y tipo de unidades; captúralos en la descripción de cada línea.</p>' : ''}
+  ${(b => (b > 0 ? `<p class="note">Memoria: CO₂ biogénico de biomasa (bagazo, leña, otras) ${fmtT(b)} t CO₂, fuera del total de la tabla; las columnas t CO₂ de esas líneas quedan en 0 y solo cuentan CH₄ y N₂O.</p>` : ''))(lines.reduce((a, r) => a + bioT(r), 0))}
   <h2>3. Umbral y obligaciones <small>arts. 3, 9, 10, 15–17</small></h2>
   ${kv([['Directas + indirectas (AR5)', `${fmtT(tot)} t CO₂e · ${pct(tot, RENE_T)} del umbral de 25,000`], ['Obligación de reporte', tot >= RENE_T ? 'Sí: reportar en la COA del 1 de marzo al 30 de junio' : 'No: debajo del umbral (pueden aplicar registros estatales)'], ['Dictamen de verificación', tot >= RENE_T ? 'Cada 3 años, por un organismo acreditado por la EMA y aprobado por SEMARNAT, del 1 de julio al 30 de noviembre' : 'No aplica'], ['Conservación de información', '5 años después de presentar la COA'], ['Alcance 3', 'Fuera del RENE; se reporta de forma voluntaria']])}
   <p class="note">Formato de captura: la COA Web de SEMARNAT. Este resumen ordena las cifras como las pide la cédula; revisa el instructivo vigente antes de capturar.</p>`;
@@ -3935,14 +3958,16 @@ ${body}
   // Status: ok = filled, todo = needs an answer, nt = outside CO2Trace (left out of the readiness count), na = not applicable.
   // Refs are disclosure codes or paragraph numbers only; the wording is ours. Questionnaires and rules change: each export says so.
   // Net calorific values (MWh per unit): IPCC 2006 defaults with typical densities. Screening values.
-  const NCV_MWH = { natgas: 0.00955, diesel: 0.01003, gasoline: 0.00917, lpg: 0.0067 };
+  const NCV_MWH = { natgas: 0.00955, diesel: 0.01003, gasoline: 0.00917, lpg: 0.0067,
+    // México-only fuels: CONUEE lista 2026 net calorific value ÷ 3,600 (carbón mineral: Calculadora RENE v9.0); biomass is not converted (renewable vs fossil split not modelled)
+    combustoleo: 0.0116292, coque_petroleo: 9.58833, carbon_mineral: 5.25, coque_carbon: 7.36694, queroseno: 0.0102873, turbosina: 0.0102873, gas_lp_veh: 0.007256, gas_nat_veh: 0.0093175, diesel_marino: 0.0105966 };
   function energy() {
     let elec = 0, ren = 0, fuel = 0; const other = [];
     state.rows.forEach(r => {
       if (!included(r.stage) || outside(r) || !(qtyOf(r) > 0)) return;
       const k = kindOf(r), q = qtyOf(r);
       if (k === 'elec' && +r.scope === 2) { if (r.unit === 'kWh') { elec += q / 1000; if (r.key === 'elec_ren') ren += q / 1000; } else other.push(r); }
-      else if (k === 'fuel' && +r.scope === 1) { const n = NCV_MWH[fuelPrice(r.key)]; if (n && r.unit === F[r.key].unit) fuel += q * n; else other.push(r); }
+      else if (k === 'fuel' && +r.scope === 1) { const n = NCV_MWH[r.key] || NCV_MWH[fuelPrice(r.key)]; if (n && r.unit === F[r.key].unit) fuel += q * n; else other.push(r); }
     });
     return { elec, ren, fuel, total: elec + fuel, other };
   }
@@ -5102,7 +5127,7 @@ ${co}
     ['mat', 'mat', 0.05, 'ISO 20400 · ISO 14067', 'Less material per product and recycled content cut materials 5 % (purchase savings not priced)', 'Menos material por producto y contenido reciclado reducen 5 % los materiales (ahorro de compra sin precio)'],
   ];
   const MS = Object.fromEntries(MEASURES.map(m => [m[0], m]));
-  const fuelPrice = key => (key === 'natgas' ? 'natgas' : /^diesel/.test(key) ? 'diesel' : /^gasoline/.test(key) ? 'gasoline' : key === 'lpg' ? 'lpg' : null);
+  const fuelPrice = key => (key === 'natgas' ? 'natgas' : /^diesel/.test(key) ? 'diesel' : /^gasoline/.test(key) ? 'gasoline' : key === 'lpg' || key === 'gas_lp_veh' ? 'lpg' : key === 'gas_nat_veh' ? 'natgas' : null);
   function savings(t) {
     const by = Object.fromEntries(MEASURES.map(m => [m[0], { t: 0, m: 0 }]));
     const add = (id, tt, mm) => { by[id].t += Math.max(0, tt); by[id].m += mm || 0; };
@@ -5352,6 +5377,8 @@ ${co}
       if (t.byScope[3] > 0) out.push(['info', 'Las líneas de alcance 3 están fuera del RENE. Se mantienen en el resultado de ciclo de vida y en cualquier reporte voluntario del GHG Protocol.']);
       all.filter(r => (r.key === 'diesel' || r.key === 'gasoline') && /truck|vehic|fleet|cami[oó]n|flota|auto|van\b|pickup/i.test(r.note)).forEach(r =>
         out.push(['info', `${lineName(r)} (“${r.note}”) parece un vehículo. Usa el factor de “vehículos propios o arrendados” para que se reporte como fuente móvil.`, r.id]));
+      all.filter(r => (r.key === 'lpg' || r.key === 'natgas') && /vehic|fleet|flota|cami[oó]n|autom[oó]vil|taxi|pickup/i.test(r.note)).forEach(r =>
+        out.push(['warn', `${lineName(r)} (“${r.note}”) parece de uso vehicular. Usa “${F[r.key === 'lpg' ? 'gas_lp_veh' : 'gas_nat_veh'].name}” para que se reporte como fuente móvil con los factores de transporte terrestre del RENE.`, r.id]));
     } else {
       if (t.memo > 0) out.push(['info', `${fmtT(t.memo)} t CO₂e of HCFC-22 is outside the scopes under the GHG Protocol and is left out of the total.`]);
       if (all.some(r => r.key === 'elec_mx' && +r.scope === 2)) out.push(['warn', 'A Scope 2 line uses the Mexican grid factor while operations are set to the United States.']);
@@ -6180,13 +6207,13 @@ ${co}
   const UNIT_ALIAS = { kwh: 'kWh', mwh: 'MWh', gwh: 'GWh', l: 'L', lt: 'L', lts: 'L', litro: 'L', litros: 'L', liter: 'L', liters: 'L', litre: 'L', litres: 'L', gal: 'gal', gallon: 'gal', gallons: 'gal', galon: 'gal', galones: 'gal',
     m3: 'm³', 'metros cubicos': 'm³', 'cubic meters': 'm³', kg: 'kg', kgs: 'kg', kilo: 'kg', kilos: 'kg', kilogramo: 'kg', kilogramos: 'kg', kilogram: 'kg', kilograms: 'kg', t: 't', ton: 't', tons: 't', tonne: 't', tonnes: 't', tonelada: 't', toneladas: 't',
     lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb', km: 'km', kilometros: 'km', kilometers: 'km', mi: 'mi', mile: 'mi', miles: 'mi', millas: 'mi', tkm: 't·km', 't km': 't·km', 'ton km': 't·km', pkm: 'p·km', 'p km': 'p·km', 'passenger km': 'p·km', 'pasajero km': 'p·km',
-    scf: 'scf', ft3: 'scf', 'cubic feet': 'scf', ccf: 'ccf', mcf: 'Mcf', therm: 'therm', therms: 'therm', mmbtu: 'MMBtu' };
+    scf: 'scf', ft3: 'scf', 'cubic feet': 'scf', ccf: 'ccf', mcf: 'Mcf', therm: 'therm', therms: 'therm', mmbtu: 'MMBtu', bbl: 'bbl', barril: 'bbl', barriles: 'bbl', barrel: 'bbl', barrels: 'bbl' };
   const unitIn = u => { const n = normTxt(String(u).replace('³', '3').replace('·', ' ')); return UNIT_ALIAS[n] || UNIT_ALIAS[n.replace(/ /g, '')] || String(u || '').trim(); };
   // to the factor's unit; natural gas energy units at 1,026 Btu per cubic foot (EPA)
-  const UNIT_CONV = { 'MWh>kWh': 1e3, 'GWh>kWh': 1e6, 'gal>L': 3.78541, 't>kg': 1e3, 'lb>kg': 0.453592, 'mi>km': 1.609344, 'scf>m³': 0.0283168, 'ccf>m³': 2.83168, 'Mcf>m³': 28.3168, 'therm>m³': 2.7599, 'MMBtu>m³': 27.599, 't>t·km': NaN };
+  const UNIT_CONV = { 'MWh>kWh': 1e3, 'GWh>kWh': 1e6, 'gal>L': 3.78541, 't>kg': 1e3, 'kg>t': 1e-3, 'bbl>L': 158.9873, 'lb>kg': 0.453592, 'mi>km': 1.609344, 'scf>m³': 0.0283168, 'ccf>m³': 2.83168, 'Mcf>m³': 28.3168, 'therm>m³': 2.7599, 'MMBtu>m³': 27.599, 't>t·km': NaN };
   const convQty = (q, from, to) => (!from || from === to ? q : UNIT_CONV[`${from}>${to}`] ? q * UNIT_CONV[`${from}>${to}`] : NaN);
   // extra words for matching built-in factors from common bill and invoice wording
-  const ACT_SYN = { luz: 'electricity electricidad grid', cfe: 'electricity electricidad grid', electric: 'electricity', power: 'electricity', energia: 'electricity electricidad', gasoil: 'diesel', diesel: 'diesel', gasolina: 'gasoline', petrol: 'gasoline', propano: 'lpg propane', propane: 'lpg propane', lp: 'lpg',
+  const ACT_SYN = { luz: 'electricity electricidad grid', cfe: 'electricity electricidad grid', electric: 'electricity', power: 'electricity', energia: 'electricity electricidad', gasoil: 'diesel', diesel: 'diesel', gasolina: 'gasoline', petrol: 'gasoline', propano: 'lpg propane', propane: 'lpg propane', lp: 'lpg', combustoleo: 'fuel oil combustoleo', turbosina: 'jet fuel turbosina', queroseno: 'kerosene querosenos', querosenos: 'kerosene querosenos', bagazo: 'bagasse bagazo', lena: 'firewood lena', marino: 'marine diesel', coque: 'coke coque',
     flete: 'truck freight road', freight: 'truck freight road', camion: 'truck', trucking: 'truck', tren: 'rail', ferrocarril: 'rail', barco: 'sea ship', maritimo: 'sea ship', aereo: 'air', vuelo: 'flight air', vuelos: 'flight air', avion: 'flight air', auto: 'car', coche: 'car', kilometraje: 'car', mileage: 'car',
     basura: 'landfill waste', residuos: 'landfill waste', relleno: 'landfill', reciclaje: 'recycling', agua: 'water', acero: 'steel', aluminio: 'aluminium aluminum', carton: 'cardboard corrugated', papel: 'paper', vidrio: 'glass', plastico: 'plastic', cobre: 'copper', cemento: 'cement', concreto: 'concrete', refrigerante: 'refrigerant', gas: 'natural gas' };
   // Spanish and accounting words → the English words used by EPA (NAICS titles) and EXIOBASE product names
@@ -6300,7 +6327,7 @@ ${co}
     const dlg = $('impDlg'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   // Mexican e-invoices (CFDI 3.3 / 4.0 XML): one row per concept, with the issuer, date and UUID
-  const CFDI_UNIT = { LTR: 'L', KGM: 'kg', TNE: 't', KWH: 'kWh', MTQ: 'm³', GLI: 'gal', KMT: 'km', MWH: 'MWh' };
+  const CFDI_UNIT = { LTR: 'L', KGM: 'kg', TNE: 't', KWH: 'kWh', MTQ: 'm³', GLI: 'gal', KMT: 'km', MWH: 'MWh', BLL: 'bbl' };
   async function readCfdi(files) {
     const head = ['Fecha', 'Proveedor', 'Concepto', 'Cantidad', 'Unidad', 'Importe', 'UUID'], body = [];
     for (const f of files) {
@@ -7060,9 +7087,9 @@ ${co}
     const g = state.goal, yr = state.year || '';
     const lines = state.rows.filter(r => included(r.stage) && +r.scope < 3 && qtyOf(r) > 0);
     const tipo = r => (+r.scope === 2 ? 'Emisión indirecta (energía eléctrica)' : F[r.key].mobile ? 'Fuente móvil' : F[r.key].kind === 'refrig' ? 'Fuente fija (emisiones fugitivas)' : 'Fuente fija');
-    const sum = {}; let total = 0;
+    const sum = {}; let total = 0, bio = 0;
     const body = lines.map(r => {
-      const gt = gasT(r), e = emisWith(r, 'AR5');
+      const gt = gasT(r), e = emisWith(r, 'AR5'); bio += bioT(r);
       GASES.forEach(k => (sum[k] = (sum[k] || 0) + (gt[k] || 0))); total += e;
       return [tipo(r), F[r.key].name, r.note, r.qty, r.unit, ...GASES.map(k => tNum(gt[k], 6)), e.toFixed(4)];
     });
@@ -7074,6 +7101,7 @@ ${co}
       ...body,
       ['Total', '', '', '', '', ...GASES.map(k => tNum(sum[k], 6)), total.toFixed(4)],
       [], ['Umbral RENE', '25,000 t CO2e', total >= RENE_T ? 'Supera el umbral: reporte obligatorio' : 'Debajo del umbral'],
+      ...(bio > 0 ? [['Memoria: CO2 biogénico (t, biomasa; fuera del total y de las columnas t CO2)', tNum(bio, 3)]] : []),
     ]);
   }
 

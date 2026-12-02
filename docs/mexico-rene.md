@@ -73,6 +73,8 @@ Heating values come from the yearly CONUEE fuel list (e.g. diesel 6,065 MJ/bbl, 
 | Natural gas | 1.884 /m³ | 1.995 /m³ (calculator road row; library has stationary only) | 1.884 (`natgas`) |
 | LPG | **1.650 /L** (CONUEE 4,153 MJ/bbl × IPCC 2006; was mis-stated as 1.695) | same formula when used as mobile | 1.650 (`lpg`) |
 
+**Added 2026-12-02 (`only: 'mx'`, `mx: kg(...)`):** combustóleo (L), coque de petróleo (t), carbón mineral (t), coque de carbón (t), querosenos (L) stationary; turbosina (L, aviation), gas LP vehicular (L), gas natural vehicular (m³), diésel marino (L) mobile; bagazo de caña (t) and leña (t) stationary biomass. Each is net calorific value × the Calculadora v9.0 row (sheet *Ecuaciones y FE*: Ea stationary, Ta aviation, Tc marine, Td road). CONUEE lista 2026 gives the net calorific values (combustóleo 6,656 MJ/bbl, querosenos 5,888, coque de petróleo 34,518 MJ/t, coque de carbón 26,521, bagazo 7,055, leña 14,486); *carbón mineral* 18,900 MJ/t is the Calculadora's own value (the CONUEE list only has carbón térmico / siderúrgico). Biomass: the CO₂ (bagazo 705.5, leña 1,622.43 kg/t) is **biogenic**, held as `bio` on the factor and shown as a memo (`bioT`, inventory, CSV, COA CSV and RENE summary), outside the total; only CH₄ and N₂O are counted. Per-gas values: `docs/mexico-factors-audit.md`.
+
 Mexican fuels have higher heating values per litre than the US EPA basis, so for Mexican sites the RENE factors should be used. Full per-gas audit: `docs/mexico-factors-audit.md`.
 
 ### Electricity

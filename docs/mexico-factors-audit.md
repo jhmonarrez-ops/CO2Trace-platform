@@ -78,6 +78,28 @@ Official = CONUEE HV × IPCC EF above. Code stores `mx: kg(CO2, CH4_g, N2O_g)` (
 
 **Doc note:** `docs/mexico-rene.md` previously listed LPG stationary/mobile as **1.695 kg CO₂e/L**. That figure does not follow CONUEE 4,153 MJ/bbl × IPCC 63,100 kg CO₂/TJ (+ CH₄/N₂O). Correct rounded CO₂e is **1.650**. Code was already correct; the reference doc was updated (no `FACTORS` change).
 
+## Added fuels — 2026-12-02
+
+Sources checked this run: CONUEE lista 2026 (12 Feb 2026, pages 1–2: net calorific values) and Calculadora RENE v9.0 (`calculadora_de_emisiones_para_el_rene_v9_2025.xlsm`, sheets *Combustibles* and *Ecuaciones y FE*: CO₂/CH₄/N₂O in t/MJ). `kg/unit = PCN (MJ/unit) × EF (t/MJ) × 1000`; CH₄ and N₂O are grams in `kg()`.
+
+| key | Calculadora row | PCN | Unit | CO₂ kg | CH₄ g | N₂O g | CO₂e AR5 | Notes |
+|---|---|---|---|---|---|---|---|---|
+| `combustoleo` | Ea20/21 combustóleo | 6,656 MJ/bbl (41.865 MJ/L) | L | 3.24035 | 0.125595 | 0.025119 | 3.2505 | stationary |
+| `coque_petroleo` | Ea23 | 34,518 MJ/t | t | 3365.5 | 103.554 | 20.7108 | 3,373.9 | |
+| `carbon_mineral` | Ea13 | 18,900 MJ/t (Calculadora; not on CONUEE list) | t | 1816.29 | 18.9 | 28.35 | 1,824.3 | CONUEE has carbón térmico / siderúrgico instead |
+| `coque_carbon` | Ea22 | 26,521 MJ/t | t | 2508.89 | 26.521 | 39.7815 | 2,520.2 | |
+| `queroseno` | Ea55 querosenos | 5,888 MJ/bbl (37.034 MJ/L) | L | 2.66277 | 0.111103 | 0.0222206 | 2.6718 | "Diáfano" (35.657 MJ/L) is a separate Calculadora row, not added |
+| `turbosina` (mobile) | Ta1–3 aviación | 5,888 MJ/bbl | L | 2.64796 | 0.111103 | 0.0222206 | 2.6570 | stationary turbosina row (Ea57, 1.06e-4 t/MJ) not used |
+| `gas_lp_veh` (mobile) | Td03/07/11/15 | 4,153 MJ/bbl | L | 1.64827 | 1.61954 | 0.00522432 | 1.6950 | same CO₂ as `lpg` |
+| `gas_nat_veh` (mobile) | Td02/06/10/14 | 33.543 MJ/m³ | m³ | 1.88176 | 3.08596 | 0.100629 | 1.9948 | matches the 1.995 in `mexico-rene.md` |
+| `diesel_marino` (mobile) | Tc1 | 6,065 MJ/bbl | L | 2.82674 | 0 | 0 | 2.8267 | the Calculadora lists CH₄ and N₂O as 0 here |
+| `bagazo` | Ea03 bagazo de caña | 7,055 MJ/t | t | 0 (bio 705.5) | 211.65 | 28.22 | **13.40** (no CO₂) | biogenic CO₂ memo only |
+| `lena` | Ea42 | 14,486 MJ/t | t | 0 (bio 1,622.43) | 434.58 | 57.944 | **27.52** (no CO₂) | biogenic CO₂ memo only |
+
+(Biomass CO₂e in the total is CH₄ × 28 + N₂O × 265 only: bagazo 13.40 kg/t, leña 27.52 kg/t.)
+
+Not added: **gasavión** (aviation gasoline) — no CONUEE row and no Calculadora row found; see *Needs your OK*. Example totals unchanged (no existing factor edited).
+
 ## Electricity
 
 | key | Code | Official | Unit | Source + URL | Match |
@@ -142,4 +164,4 @@ Example totals: **unchanged** (no factor number changed). MX/AR5 Agua Mineral Ce
 
 1. **DESNZ screening refresh** — several mx-only (`truck`, `air`) and shared (`flight`, `landfill_mixed`, `water`, `wastewater`) values differ from DESNZ 2025. Updating shared keys would move US examples. Prefer locking a DESNZ edition year, or leave as screening until a Mexican Scope 3 set exists.
 2. **FESEN by reporting year** — today one factor (0.444). When SENER publishes 2025, decide whether `elec_mx` becomes year-keyed from `state.year` (likely a follow-on major).
-3. **Missing CONUEE fuels** (combustóleo, coque, carbón, turbosina, gas LP vehicular, …) — separate Focus item; out of scope here.
+3. **Gasavión** (aviation gasoline) and any other fuel still missing — no primary-source row in CONUEE lista 2026 or Calculadora v9.0; add only if you point to the SEMARNAT table. Also: the RENE biomass treatment (CO₂ outside the total) follows the Focus brief; confirm against the COA instructions if a verifier asks.
