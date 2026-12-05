@@ -110,7 +110,7 @@ Not added: **gasavión** (aviation gasoline) — no CONUEE row and no Calculador
 
 ## Refrigerants (mass × GWP of selected method)
 
-Pure / blend composition in code; CO₂e depends on method. Official RENE GWPs = Acuerdo DOF 14 Aug 2015 (= IPCC AR5):
+Pure / blend composition in code; CO₂e depends on method. Official RENE GWPs = Acuerdo DOF 14 Aug 2015 (= IPCC AR5). Constituents missing from the Acuerdo use IPCC AR5 via Reglamento art. 8 (`MORE_GWP`).
 
 | key | Composition in code | AR5 kg CO₂e / kg | Acuerdo / RENE | Match |
 |---|---|---|---|---|
@@ -119,8 +119,16 @@ Pure / blend composition in code; CO₂e depends on method. Official RENE GWPs =
 | `r404a` | HFC-125 0.44 + HFC-143a 0.52 + HFC-134a 0.04 | 3,942.8 | blend by mass × AR5 | **yes** |
 | `r32` | HFC-32 1 | 677 | HFC-32 = 677 | **yes** |
 | `r22` | HCFC-22 1 | 1,760 | HCFC-22 = 1,760; reported under RENE; outside GHG Protocol scopes | **yes** |
+| `r407c` | HFC-32 0.23 + HFC-125 0.25 + HFC-134a 0.52 | 1,624.21 | blend by mass × AR5 | **yes** (added 2026-12-05) |
+| `r507a` | HFC-125 0.5 + HFC-143a 0.5 | 3,985 | blend by mass × AR5 | **yes** (added 2026-12-05) |
+| `r422d` | HFC-125 0.651 + HFC-134a 0.315 + HC-600a 0.034 | 2,473.27 | HFC parts Acuerdo; HC-600a = 3 (IPCC AR5, art. 8) | **yes** (added 2026-12-05) |
+| `r448a` | HFC-32 0.26 + HFC-125 0.26 + HFC-134a 0.21 + HFC-1234yf 0.20 + HFC-1234ze(E) 0.07 | 1,273.49 | HFC parts Acuerdo; 1234yf/ze = 1 (IPCC AR5, art. 8) | **yes** (added 2026-12-05) |
+| `r449a` | HFC-32 0.243 + HFC-125 0.247 + HFC-1234yf 0.253 + HFC-134a 0.257 | 1,281.85 | HFC parts Acuerdo; 1234yf = 1 (IPCC AR5, art. 8) | **yes** (added 2026-12-05) |
+| `r513a` | HFC-1234yf 0.56 + HFC-134a 0.44 | 572.56 | 134a Acuerdo; 1234yf = 1 (IPCC AR5, art. 8) | **yes** (added 2026-12-05) |
 
-`GWP.AR5` / `MORE_GWP` AR5 column checked against the Acuerdo table in `docs/mexico-rene.md` (CH₄ 28, N₂O 265, SF₆ 23,500, NF₃ 16,100, CF₄ 6,630, C₂F₆ 11,100, HFC-23 12,400): **match**.
+`GWP.AR5` / `MORE_GWP` AR5 column checked against the Acuerdo table in `docs/mexico-rene.md` (CH₄ 28, N₂O 265, HFC-32 677, HFC-125 3,170, HFC-134a 1,300, HFC-143a 4,800, HCFC-22 1,760, SF₆ 23,500, NF₃ 16,100, CF₄ 6,630, C₂F₆ 11,100, HFC-23 12,400): **match**. Extra blend gases in `MORE_GWP`: HFC-1234yf [0.501, 1, 4], HFC-1234ze(E) [1.37, 1, 7], HC-600a [0, 3, 3] (AR6 / AR5 / AR4) — IPCC, not Acuerdo rows (Reglamento art. 8).
+
+**Black carbon (Acuerdo GWP 900):** listed in RENE gas scope; no primary emission factor pathway in CO2Trace (no Calculadora black-carbon activity row used here). Documented only — see *Needs your OK*.
 
 ## Transport & waste — screening (non-RENE)
 
@@ -165,3 +173,4 @@ Example totals: **unchanged** (no factor number changed). MX/AR5 Agua Mineral Ce
 1. **DESNZ screening refresh** — several mx-only (`truck`, `air`) and shared (`flight`, `landfill_mixed`, `water`, `wastewater`) values differ from DESNZ 2025. Updating shared keys would move US examples. Prefer locking a DESNZ edition year, or leave as screening until a Mexican Scope 3 set exists.
 2. **FESEN by reporting year** — today one factor (0.444). When SENER publishes 2025, decide whether `elec_mx` becomes year-keyed from `state.year` (likely a follow-on major).
 3. **Gasavión** (aviation gasoline) and any other fuel still missing — no primary-source row in CONUEE lista 2026 or Calculadora v9.0; add only if you point to the SEMARNAT table. Also: the RENE biomass treatment (CO₂ outside the total) follows the Focus brief; confirm against the COA instructions if a verifier asks.
+4. **Black carbon (GWP 900)** — in the Acuerdo gas list; no CO2Trace factor emits it. Add only with a primary emission pathway (e.g. SEMARNAT open-burning / diesel BC row) and a decision on whether it sits inside or outside GHG Protocol scopes.

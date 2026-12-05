@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-EFSiBKywq0b6nJrH1j3PBSif/aUayZ0UqnO47MoxKm4=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-39IwYAW0agKLPYX5ldrKNBFi9OxU+qTno29m/D/amDQ=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2294,7 +2294,9 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   // Other Kyoto gases, which appear in database factors (EPA supply chain, USLCI, WEEE LCI): AR6, AR5, AR4
   const MORE_GWP = { SF6: [24300, 23500, 22800], NF3: [17400, 16100, 17200], 'HFC-23': [14600, 12400, 14800], 'HFC-152a': [164, 138, 124],
     'HFC-236fa': [8690, 8060, 9810], CF4: [7380, 6630, 7390], C2F6: [12400, 11100, 12200], C3F8: [9290, 8900, 8830],
-    'c-C4F8': [10200, 9540, 10300], C4F10: [10000, 9200, 8860], C6F14: [8620, 7910, 9300] };
+    'c-C4F8': [10200, 9540, 10300], C4F10: [10000, 9200, 8860], C6F14: [8620, 7910, 9300],
+    // Not in Acuerdo 14 Aug 2015: IPCC AR5/AR6/AR4 via Reglamento art. 8 (blend constituents)
+    'HFC-1234yf': [0.501, 1, 4], 'HFC-1234ze(E)': [1.37, 1, 7], 'HC-600a': [0, 3, 3] };
   Object.entries(MORE_GWP).forEach(([g, v]) => ['AR6', 'AR5', 'AR4'].forEach((m, i) => (GWP[m][g] = v[i])));
   const METHODS_EN = {
     AR6: 'IPCC AR6 GWP100 · GHG Protocol',
@@ -2309,7 +2311,8 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   let METHODS = METHODS_EN;
   const GAS_NAMES = { CO2: 'CO₂ (fossil)', CH4: 'CH₄', N2O: 'N₂O', 'HFC-32': 'HFC-32', 'HFC-125': 'HFC-125', 'HFC-134a': 'HFC-134a', 'HFC-143a': 'HFC-143a', 'HCFC-22': 'HCFC-22 (R-22)', CO2e: 'CO₂e, pre-characterised',
     SF6: 'SF₆', NF3: 'NF₃', 'HFC-23': 'HFC-23', 'HFC-152a': 'HFC-152a', 'HFC-236fa': 'HFC-236fa', CF4: 'CF₄ (PFC-14)', C2F6: 'C₂F₆ (PFC-116)',
-    C3F8: 'C₃F₈ (PFC-218)', 'c-C4F8': 'c-C₄F₈ (PFC-318)', C4F10: 'C₄F₁₀ (PFC-31-10)', C6F14: 'C₆F₁₄ (PFC-51-14)' };
+    C3F8: 'C₃F₈ (PFC-218)', 'c-C4F8': 'c-C₄F₈ (PFC-318)', C4F10: 'C₄F₁₀ (PFC-31-10)', C6F14: 'C₆F₁₄ (PFC-51-14)',
+    'HFC-1234yf': 'HFC-1234yf', 'HFC-1234ze(E)': 'HFC-1234ze(E)', 'HC-600a': 'HC-600a (isobutane)' };
   const REGIONS = {
     us: { name: 'United States', es: ['Estados Unidos', 'GHG Protocol · factores de la EPA'], method: 'AR6', grid: 'elec_us', framework: 'GHG Protocol · US EPA factors' },
     mx: { name: 'México', es: ['México', 'RENE (LGCC) · GHG Protocol'], method: 'AR5', grid: 'elec_mx', framework: 'RENE (LGCC) · GHG Protocol' },
@@ -2364,6 +2367,12 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     { g: 'Refrigerant leaks', key: 'r404a', name: 'R-404A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-125': 0.44, 'HFC-143a': 0.52, 'HFC-134a': 0.04 }, src: 'Blend 44% HFC-125 / 52% HFC-143a / 4% HFC-134a by mass' },
     { g: 'Refrigerant leaks', key: 'r32', name: 'R-32 leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-32': 1 }, src: 'Pure HFC-32 × GWP of the selected method' },
     { g: 'Refrigerant leaks', key: 'r22', name: 'R-22 (HCFC-22) leaked', unit: 'kg', kind: 'refrig', gas: { 'HCFC-22': 1 }, src: 'HCFC-22: reported under RENE; outside the scopes under the GHG Protocol' },
+    { g: 'Refrigerant leaks', key: 'r407c', name: 'R-407C leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-32': 0.23, 'HFC-125': 0.25, 'HFC-134a': 0.52 }, src: 'Blend 23% HFC-32 / 25% HFC-125 / 52% HFC-134a by mass' },
+    { g: 'Refrigerant leaks', key: 'r507a', name: 'R-507A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-125': 0.5, 'HFC-143a': 0.5 }, src: 'Blend 50% HFC-125 / 50% HFC-143a by mass' },
+    { g: 'Refrigerant leaks', key: 'r422d', name: 'R-422D leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-125': 0.651, 'HFC-134a': 0.315, 'HC-600a': 0.034 }, src: 'Blend 65.1% HFC-125 / 31.5% HFC-134a / 3.4% HC-600a by mass' },
+    { g: 'Refrigerant leaks', key: 'r448a', name: 'R-448A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-32': 0.26, 'HFC-125': 0.26, 'HFC-134a': 0.21, 'HFC-1234yf': 0.20, 'HFC-1234ze(E)': 0.07 }, src: 'Blend 26% HFC-32 / 26% HFC-125 / 21% HFC-134a / 20% HFC-1234yf / 7% HFC-1234ze(E) by mass' },
+    { g: 'Refrigerant leaks', key: 'r449a', name: 'R-449A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-32': 0.243, 'HFC-125': 0.247, 'HFC-1234yf': 0.253, 'HFC-134a': 0.257 }, src: 'Blend 24.3% HFC-32 / 24.7% HFC-125 / 25.3% HFC-1234yf / 25.7% HFC-134a by mass' },
+    { g: 'Refrigerant leaks', key: 'r513a', name: 'R-513A leaked', unit: 'kg', kind: 'refrig', gas: { 'HFC-1234yf': 0.56, 'HFC-134a': 0.44 }, src: 'Blend 56% HFC-1234yf / 44% HFC-134a by mass' },
     { g: 'Transport', key: 'truck', name: 'Road freight, truck', unit: 't·km', kind: 'transport', us: kg(0.127400, 0.0010959, 0.0036987), mx: { CO2e: 0.107 }, srcUs: EPA + ', Table 8 (medium and heavy-duty truck)', srcMx: DESNZ + ', HGV average' },
     { g: 'Transport', key: 'rail', name: 'Rail freight', unit: 't·km', kind: 'transport', us: kg(0.014384, 0.0010959, 0.00034247), mx: { CO2e: 0.028 }, srcUs: EPA + ', Table 8', srcMx: DESNZ },
     { g: 'Transport', key: 'sea', name: 'Sea freight, container ship', unit: 't·km', kind: 'transport', gas: { CO2e: 0.016 }, src: DESNZ },
@@ -2427,6 +2436,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     lpg: 'Gas LP (propano)', diesel_veh: 'Diésel, vehículos propios o arrendados', gasoline_veh: 'Gasolina, vehículos propios o arrendados',
     elec_mx: 'Electricidad de la red, México (FESEN 2024)', elec_us: 'Electricidad de la red, promedio de EE. UU. (eGRID2023)', elec_eu: 'Electricidad de la red, promedio de la UE',
     elec_ren: 'Electricidad renovable (con certificados)', r134a: 'Fuga de R-134a', r410a: 'Fuga de R-410A', r404a: 'Fuga de R-404A', r32: 'Fuga de R-32', r22: 'Fuga de R-22 (HCFC-22)',
+    r407c: 'Fuga de R-407C', r507a: 'Fuga de R-507A', r422d: 'Fuga de R-422D', r448a: 'Fuga de R-448A', r449a: 'Fuga de R-449A', r513a: 'Fuga de R-513A',
     truck: 'Autotransporte de carga, camión', rail: 'Transporte ferroviario de carga', sea: 'Transporte marítimo, buque portacontenedores', air: 'Carga aérea',
     car: 'Viajes en auto, promedio', flight: 'Viajes en avión, clase turista', landfill_mixed: 'Relleno sanitario, residuos comerciales mezclados',
     landfill_inert: 'Relleno sanitario, metales y plásticos', recycling: 'Reciclaje (ciclo abierto)', incineration: 'Incineración', water: 'Suministro de agua',
@@ -6215,7 +6225,9 @@ ${co}
   // extra words for matching built-in factors from common bill and invoice wording
   const ACT_SYN = { luz: 'electricity electricidad grid', cfe: 'electricity electricidad grid', electric: 'electricity', power: 'electricity', energia: 'electricity electricidad', gasoil: 'diesel', diesel: 'diesel', gasolina: 'gasoline', petrol: 'gasoline', propano: 'lpg propane', propane: 'lpg propane', lp: 'lpg', combustoleo: 'fuel oil combustoleo', turbosina: 'jet fuel turbosina', queroseno: 'kerosene querosenos', querosenos: 'kerosene querosenos', bagazo: 'bagasse bagazo', lena: 'firewood lena', marino: 'marine diesel', coque: 'coke coque',
     flete: 'truck freight road', freight: 'truck freight road', camion: 'truck', trucking: 'truck', tren: 'rail', ferrocarril: 'rail', barco: 'sea ship', maritimo: 'sea ship', aereo: 'air', vuelo: 'flight air', vuelos: 'flight air', avion: 'flight air', auto: 'car', coche: 'car', kilometraje: 'car', mileage: 'car',
-    basura: 'landfill waste', residuos: 'landfill waste', relleno: 'landfill', reciclaje: 'recycling', agua: 'water', acero: 'steel', aluminio: 'aluminium aluminum', carton: 'cardboard corrugated', papel: 'paper', vidrio: 'glass', plastico: 'plastic', cobre: 'copper', cemento: 'cement', concreto: 'concrete', refrigerante: 'refrigerant', gas: 'natural gas' };
+    basura: 'landfill waste', residuos: 'landfill waste', relleno: 'landfill', reciclaje: 'recycling', agua: 'water', acero: 'steel', aluminio: 'aluminium aluminum', carton: 'cardboard corrugated', papel: 'paper', vidrio: 'glass', plastico: 'plastic', cobre: 'copper', cemento: 'cement', concreto: 'concrete', refrigerante: 'refrigerant', gas: 'natural gas',
+    r407c: 'r407c refrigerant', r507a: 'r507a refrigerant', r422d: 'r422d refrigerant', r448a: 'r448a refrigerant', r449a: 'r449a refrigerant', r513a: 'r513a refrigerant',
+    '407c': 'r407c refrigerant', '507a': 'r507a refrigerant', '422d': 'r422d refrigerant', '448a': 'r448a refrigerant', '449a': 'r449a refrigerant', '513a': 'r513a refrigerant' };
   // Spanish and accounting words → the English words used by EPA (NAICS titles) and EXIOBASE product names
   const SPEND_SYN = { papeleria: 'paper stationery', lamina: 'steel sheet', varilla: 'steel', perfil: 'steel', placa: 'steel sheet', papel: 'paper', oficina: 'paper stationery', toner: 'printing ink', tinta: 'ink printing', computo: 'computer', computadora: 'computer', laptop: 'computer', software: 'software computer', licencia: 'software', licencias: 'software',
     internet: 'telecommunications', telefono: 'telecommunications', telefonia: 'telecommunications', celular: 'telecommunications wireless', limpieza: 'janitorial cleaning soap', cleaning: 'janitorial cleaning soap', mantenimiento: 'repair maintenance', maintenance: 'repair maintenance', reparacion: 'repair', refacciones: 'parts machinery', repuestos: 'parts',
@@ -6456,7 +6468,9 @@ ${co}
   }
   // Documents read by the assistant (signed-in companies): each line it finds becomes a preview row with the document as evidence.
   const AI_KEY = { renewable_electricity: 'elec_ren', natural_gas: 'natgas', diesel: 'diesel', diesel_vehicle: 'diesel_veh', gasoline: 'gasoline', gasoline_vehicle: 'gasoline_veh', lpg: 'lpg',
-    refrigerant_r410a: 'r410a', refrigerant_r134a: 'r134a', refrigerant_r404a: 'r404a', refrigerant_r32: 'r32', refrigerant_r22: 'r22', water: 'water', wastewater: 'wastewater',
+    refrigerant_r410a: 'r410a', refrigerant_r134a: 'r134a', refrigerant_r404a: 'r404a', refrigerant_r32: 'r32', refrigerant_r22: 'r22',
+    refrigerant_r407c: 'r407c', refrigerant_r507a: 'r507a', refrigerant_r422d: 'r422d', refrigerant_r448a: 'r448a', refrigerant_r449a: 'r449a', refrigerant_r513a: 'r513a',
+    water: 'water', wastewater: 'wastewater',
     landfill_waste: 'landfill_mixed', recycling: 'recycling', road_freight: 'truck', rail_freight: 'rail', sea_freight: 'sea', air_freight: 'air', flight: 'flight', car_travel: 'car' };
   const monthOf = ym => { const m = /^(\d{4})-(\d{2})/.exec(ym || ''); return m ? Math.min(11, Math.max(0, +m[2] - 1)) : null; };
   async function aiRows(file, res) {
