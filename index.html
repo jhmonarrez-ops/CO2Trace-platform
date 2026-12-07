@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-39IwYAW0agKLPYX5ldrKNBFi9OxU+qTno29m/D/amDQ=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-1iMNGwLgSUUDjjnMx/i05p8vfRb4i2KzW87vlRGGIlQ=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -3009,10 +3009,36 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   const isEdited = r => r.key === 'custom' || !!r.efEdit;
   const efOf = r => (isEdited(r) ? parseFloat(r.ef) : libEf(r.key));
   const qtyOf = r => { const q = parseFloat(r.qty); return isFinite(q) ? q : 0; };
+  // Calculadora RENE example defaults: charge / recharge / disposal fraction of charge mass by equipment type
+  // (docs/mexico-rene.md). Blank eqType or refStage → qty is already leaked kg (legacy path).
+  const REF_EQ = {
+    ac_sc: { charge: 0.01, recharge: 0.10, disposal: 0.90 },
+    ac_veh: { charge: 0.01, recharge: 0.35, disposal: 0.75 },
+    super: { charge: 0.05, recharge: 0.25, disposal: 0.90 },
+    chill: { charge: 0.01, recharge: 0.10, disposal: 0.90 },
+  };
+  const REF_EQ_LBL = () => ({
+    ac_sc: L('Self-contained A/C', 'Aire acondicionado autónomo'),
+    ac_veh: L('Vehicle A/C', 'Aire acondicionado vehicular'),
+    super: L('Supermarket central system', 'Sistema central de supermercado'),
+    chill: L('R-134a chiller', 'Enfriador R-134a'),
+  });
+  const REF_STAGE_LBL = () => ({
+    charge: L('Charge', 'Carga'),
+    recharge: L('Recharge', 'Recarga'),
+    disposal: L('Disposal', 'Disposición'),
+  });
+  const leakFrac = r => {
+    if ((F[r.key] ? F[r.key].kind : '') !== 'refrig') return 1;
+    const row = REF_EQ[r.eqType], st = r.refStage;
+    return row && st && st in row ? row[st] : 1;
+  };
+  const leakKg = r => qtyOf(r) * leakFrac(r);
   // tonnes of each gas on a line; edited and custom factors are already CO2e
   const gasT = r => {
-    if (isEdited(r)) { const e = parseFloat(r.ef); return isFinite(e) ? { CO2e: (qtyOf(r) * e) / 1000 } : {}; }
-    return Object.fromEntries(Object.entries(libGases(r.key)).map(([g, v]) => [g, (qtyOf(r) * v) / 1000]));
+    const q = leakKg(r);
+    if (isEdited(r)) { const e = parseFloat(r.ef); return isFinite(e) ? { CO2e: (q * e) / 1000 } : {}; }
+    return Object.fromEntries(Object.entries(libGases(r.key)).map(([g, v]) => [g, (q * v) / 1000]));
   };
   const emisWith = (r, method) => Object.entries(gasT(r)).reduce((a, [g, t]) => a + t * GWP[method || state.method][g], 0);
   const emis = r => emisWith(r);
@@ -3114,8 +3140,28 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <input class="vh" id="${r.id}-upload" type="file" multiple data-upload accept=".pdf,image/*,.csv,.xlsx,.xls,.doc,.docx,.txt,.eml,.msg">
         <label class="check${hasFiles ? '' : ' disabled'}"><input id="${r.id}-verified" type="checkbox" data-verify${ev.verified ? ' checked' : ''}${hasFiles ? '' : ' disabled'}> ${L('Reviewed: the documents support the quantity entered', 'Revisado: los documentos respaldan la cantidad registrada')}</label>
       </div>
+      ${refrigHtml(r)}
       ${dqHtml(r)}
     </div></td></tr>`;
+  }
+
+  // Optional Calculadora RENE stage path for refrigerant lines: charge mass × stage % (blank = qty is leaked kg)
+  function refrigHtml(r) {
+    if (kindOf(r) !== 'refrig') return '';
+    const eqL = REF_EQ_LBL(), stL = REF_STAGE_LBL();
+    const staged = !!(r.eqType && r.refStage && REF_EQ[r.eqType] && r.refStage in REF_EQ[r.eqType]);
+    const pct = staged ? Math.round(leakFrac(r) * 100) : null;
+    const note = staged
+      ? L(`Quantity is the charge mass (kg). Leaked = charge × ${pct}% = ${showEf(leakKg(r))} kg (Calculadora RENE default for this equipment and stage).`, `La cantidad es la masa de carga (kg). Fugado = carga × ${pct}% = ${showEf(leakKg(r))} kg (valor por defecto de la Calculadora RENE para este equipo y etapa).`)
+      : L('Leave equipment and stage blank to enter leaked kg directly. Pick both to apply Calculadora RENE charge / recharge / disposal defaults to the charge mass.', 'Deja equipo y etapa en blanco para capturar kg fugados directamente. Elige ambos para aplicar los valores por defecto de carga / recarga / disposición de la Calculadora RENE a la masa de carga.');
+    return `<div class="dq" data-refrig>
+      <div class="dq-head"><b>${L('Refrigerant stage', 'Etapa del refrigerante')}</b> <span class="note">${L('Calculadora RENE', 'Calculadora RENE')}</span></div>
+      <div class="ev-grid">
+        <div class="field"><label for="${r.id}-eqType">${L('Equipment type', 'Tipo de equipo')}</label><select id="${r.id}-eqType" data-field="eqType"><option value="">${L('Leaked kg (no stage)', 'Kg fugados (sin etapa)')}</option>${Object.keys(REF_EQ).map(k => `<option value="${k}"${r.eqType === k ? ' selected' : ''}>${esc(eqL[k])}</option>`).join('')}</select></div>
+        <div class="field"><label for="${r.id}-refStage">${L('Stage', 'Etapa')}</label><select id="${r.id}-refStage" data-field="refStage"><option value="">${L('Leaked kg (no stage)', 'Kg fugados (sin etapa)')}</option>${Object.keys(REF_STAGE_LBL()).map(k => `<option value="${k}"${r.refStage === k ? ' selected' : ''}>${esc(stL[k])}</option>`).join('')}</select></div>
+      </div>
+      <p class="note">${note}</p>
+    </div>`;
   }
 
   // data quality and biogenic CO2 fields inside a line's evidence panel
@@ -5917,8 +5963,12 @@ ${co}
     if (f === 'key') {
       const lib = F[e.target.value];
       r.key = lib.key; r.unit = lib.unit; r.ef = lib.key === 'custom' ? 0 : ''; r.efEdit = lib.key === 'custom'; r.scope = defaultScope(r.stage, lib.key);
+      if (lib.kind !== 'refrig') { delete r.eqType; delete r.refStage; }
       if (!r.evidence.files.length && !r.evidence.ref) r.evidence.doc = defaultDoc(r.key, r.stage);
       rerenderRow(r, r.id + (lib.key === 'custom' ? '-unit' : '-qty'));
+    } else if (f === 'eqType' || f === 'refStage') {
+      if (e.target.value) r[f] = e.target.value; else delete r[f];
+      rerenderRow(r, r.id + '-' + f);
     } else if (f === 'scope') {
       r.scope = +e.target.value;
     } else if (f === 'm0' || f === 'm1') {
@@ -7302,9 +7352,9 @@ ${co}
         en: `<p>Useful units:</p><ul><li><b>t·km</b>: tonnes moved × kilometres. 20 t over 500 km = 10,000 t·km.</li><li><b>p·km</b>: passengers × kilometres travelled.</li><li><b>Gas</b>: 1 therm ≈ 2.7 m³ of natural gas; 1 MMBtu ≈ 27 m³.</li><li><b>Fuel</b>: 1 US gallon = 3.785 L.</li><li><b>Electricity</b>: 1 MWh = 1,000 kWh.</li></ul><p>Convert to the unit shown on the line before you enter the quantity.</p>`,
         es: `<p>Unidades útiles:</p><ul><li><b>t·km</b>: toneladas movidas × kilómetros. 20 t en 500 km = 10,000 t·km.</li><li><b>p·km</b>: pasajeros × kilómetros recorridos.</li><li><b>Gas</b>: 1 GJ ≈ 26 m³ de gas natural; 1 MMBtu ≈ 27 m³.</li><li><b>Combustible</b>: 1 galón EE. UU. = 3.785 L.</li><li><b>Electricidad</b>: 1 MWh = 1,000 kWh.</li></ul><p>Convierte a la unidad que muestra la línea antes de capturar la cantidad.</p>`,
         rel: ['data', 'calc'] },
-      { p: ['refrigerant', 'refrigerants', 'refrigerante', 'refrigerantes', 'leak', 'leaks', 'fuga', 'fugas', 'r 410a', 'r 404a', 'r 134a', 'r 22', 'hfc', 'hfcs'], k: 'refrigerant leak hvac chiller cooling top up recharge refrigerante fuga clima enfriamiento recarga',
-        en: `<p>Refrigerants are powerful greenhouse gases: 1 kg of R-404A leaked is about 4 t CO₂e. Leaks are Scope 1 (fugitive). Measure them as the kg <b>added</b> when units are serviced: what you top up is what leaked. Reduce with regular leak checks and service logs (ISO 5149) and, when replacing equipment, lower-GWP refrigerants.</p>`,
-        es: `<p>Los refrigerantes son gases de efecto invernadero muy potentes: 1 kg de R-404A fugado son unas 4 t CO₂e. Las fugas son alcance 1 (fugitivas). Mídelas como los kg <b>recargados</b> en cada servicio: lo que recargas es lo que se fugó. Redúcelas con revisiones periódicas y bitácoras de servicio (ISO 5149) y, al reemplazar equipos, con refrigerantes de menor PCG.</p>`,
+      { p: ['refrigerant', 'refrigerants', 'refrigerante', 'refrigerantes', 'leak', 'leaks', 'fuga', 'fugas', 'r 410a', 'r 404a', 'r 134a', 'r 22', 'hfc', 'hfcs'], k: 'refrigerant leak hvac chiller cooling top up recharge refrigerante fuga clima enfriamiento recarga carga disposicion',
+        en: `<p>Refrigerants are powerful greenhouse gases: 1 kg of R-404A leaked is about 4 t CO₂e. Leaks are Scope 1 (fugitive). Enter the kg <b>leaked</b> directly, or on a refrigerant line open Evidence and pick an equipment type and stage (charge / recharge / disposal) so quantity is the <b>charge mass</b> and CO2Trace applies Calculadora RENE defaults (e.g. self-contained A/C recharge 10%). Reduce with regular leak checks and service logs (ISO 5149) and, when replacing equipment, lower-GWP refrigerants.</p>`,
+        es: `<p>Los refrigerantes son gases de efecto invernadero muy potentes: 1 kg de R-404A fugado son unas 4 t CO₂e. Las fugas son alcance 1 (fugitivas). Captura los kg <b>fugados</b> directamente, o en una línea de refrigerante abre Evidencia y elige tipo de equipo y etapa (carga / recarga / disposición) para que la cantidad sea la <b>masa de carga</b> y CO2Trace aplique los valores por defecto de la Calculadora RENE (p. ej. aire acondicionado autónomo, recarga 10%). Redúcelas con revisiones periódicas y bitácoras de servicio (ISO 5149) y, al reemplazar equipos, con refrigerantes de menor PCG.</p>`,
         rel: ['s1', 'gwp', 'reduce'] },
       { p: ['renewable', 'renovable', 'renewables', 'renovables', 'rec', 'recs', 'renewable energy certificate', 'certificados', 'cel', 'cels', 'i rec', 'ppa', 'green power', 'energia limpia', 'clean energy', 'solar'], k: 'renewable certificate rec recs cel cels irec ppa solar wind green clean renovable certificado eolica limpia',
         en: `<p>Renewable electricity lowers <b>market-based</b> Scope 2 when it is backed by a contractual instrument: <b>RECs</b> in the US, I-RECs or similar elsewhere, a power purchase agreement (PPA), or a green tariff. Location-based Scope 2 does not change. On-site solar lowers both, because you buy fewer grid kWh. Quality criteria (same market, same year, retired for you) are in the GHG Protocol Scope 2 Guidance.</p>`,

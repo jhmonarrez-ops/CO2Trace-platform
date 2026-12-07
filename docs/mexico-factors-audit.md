@@ -128,6 +128,15 @@ Pure / blend composition in code; CO₂e depends on method. Official RENE GWPs =
 
 `GWP.AR5` / `MORE_GWP` AR5 column checked against the Acuerdo table in `docs/mexico-rene.md` (CH₄ 28, N₂O 265, HFC-32 677, HFC-125 3,170, HFC-134a 1,300, HFC-143a 4,800, HCFC-22 1,760, SF₆ 23,500, NF₃ 16,100, CF₄ 6,630, C₂F₆ 11,100, HFC-23 12,400): **match**. Extra blend gases in `MORE_GWP`: HFC-1234yf [0.501, 1, 4], HFC-1234ze(E) [1.37, 1, 7], HC-600a [0, 3, 3] (AR6 / AR5 / AR4) — IPCC, not Acuerdo rows (Reglamento art. 8).
 
+**Stage factors (2026-12-07, Calculadora RENE example defaults → `REF_EQ` / `leakKg`):** optional; blank `eqType`/`refStage` leaves qty as leaked kg. No change to blend gas vectors.
+
+| `eqType` | Equipment | Charge | Recharge | Disposal | Source |
+|---|---|---|---|---|---|
+| `ac_sc` | Self-contained A/C | 1% | 10% | 90% | Calculadora RENE (as in `docs/mexico-rene.md`) |
+| `ac_veh` | Vehicle A/C | 1% | 35% | 75% | Calculadora RENE |
+| `super` | Supermarket central | 5% | 25% | 90% | Calculadora RENE |
+| `chill` | R-134a chiller | 1% | 10% | 90% | Calculadora RENE |
+
 **Black carbon (Acuerdo GWP 900):** listed in RENE gas scope; no primary emission factor pathway in CO2Trace (no Calculadora black-carbon activity row used here). Documented only — see *Needs your OK*.
 
 ## Transport & waste — screening (non-RENE)
@@ -174,3 +183,4 @@ Example totals: **unchanged** (no factor number changed). MX/AR5 Agua Mineral Ce
 2. **FESEN by reporting year** — today one factor (0.444). When SENER publishes 2025, decide whether `elec_mx` becomes year-keyed from `state.year` (likely a follow-on major).
 3. **Gasavión** (aviation gasoline) and any other fuel still missing — no primary-source row in CONUEE lista 2026 or Calculadora v9.0; add only if you point to the SEMARNAT table. Also: the RENE biomass treatment (CO₂ outside the total) follows the Focus brief; confirm against the COA instructions if a verifier asks.
 4. **Black carbon (GWP 900)** — in the Acuerdo gas list; no CO2Trace factor emits it. Add only with a primary emission pathway (e.g. SEMARNAT open-burning / diesel BC row) and a decision on whether it sits inside or outside GHG Protocol scopes.
+5. **Refrigerant stage %** — coded from `docs/mexico-rene.md` Calculadora RENE example defaults (self-contained A/C, vehicle A/C, supermarket central, R-134a chillers). Cell-level confirmation against `calculadora_de_emisiones_para_el_rene_v9_2025.xlsm` was not re-run this session (calculator lives in the scratchpad, not the repo). Confirm or correct the four rows if a sheet differs.

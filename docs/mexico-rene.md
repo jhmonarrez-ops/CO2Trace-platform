@@ -1,6 +1,6 @@
 # Mexico: GHG reporting under the RENE (reference for CO2Trace)
 
-Gathered 2026-10-07 from primary sources linked on gob.mx/semarnat/acciones-y-programas/registro-nacional-de-emisiones-rene; fuel CO₂e and FESEN status re-checked 2026-11-27 (see `docs/mexico-factors-audit.md`). Copies of the PDFs and of the official calculator are in the session scratchpad, not the repo.
+Gathered 2026-10-07 from primary sources linked on gob.mx/semarnat/acciones-y-programas/registro-nacional-de-emisiones-rene; fuel CO₂e and FESEN status re-checked 2026-11-27; refrigerant stage defaults wired 2026-12-07 (see `docs/mexico-factors-audit.md`). Copies of the PDFs and of the official calculator are in the session scratchpad, not the repo.
 
 ## Legal basis
 
@@ -87,11 +87,9 @@ Mexican fuels have higher heating values per litre than the US EPA basis, so for
 - CONUEE fuel list for RENE report year 2025 (lista 2026, 12 Feb 2026): [PDF](https://www.gob.mx/cms/uploads/attachment/file/1071250/lista_de_combustibles_2026.pdf) — gas seco / diésel / gasolinas / gas LP HVs unchanged vs the 2025 list for the fuels in the library.
 
 ### Refrigerants (calculator, equipment manufacturers and users)
-Emissions = refrigerant mass × stage factor (charge / recharge / disposal) × GWP. Example defaults: self-contained A/C charge 1% / recharge 10% / disposal 90%; vehicle A/C 1% / 35% / 75%; supermarket central systems 5% / 25% / 90%; R-134a chillers 1% / 10% / 90%.
+Emissions = refrigerant mass × stage factor (charge / recharge / disposal) × GWP. Example defaults (Calculadora RENE): self-contained A/C charge 1% / recharge 10% / disposal 90%; vehicle A/C 1% / 35% / 75%; supermarket central systems 5% / 25% / 90%; R-134a chillers 1% / 10% / 90%.
 
-**Library (2026-12-05):** leak factors are mass × blend gases × selected GWP. Built-in keys: R-134a, R-410A, R-404A, R-32, R-22 (unchanged), plus R-407C, R-507A, R-422D, R-448A, R-449A, R-513A (ASHRAE mass fractions). Stage factors (charge / recharge / disposal %) are a separate Focus item — today the visitor enters leaked kg directly.
-
-**Library blends (mass × GWP of the selected method; audited 2026-12-05):** R-134a, R-410A, R-404A, R-32, R-22 (existing); plus R-407C, R-507A, R-422D, R-448A, R-449A, R-513A. Stage factors (charge / recharge / disposal %) are a separate Focus item — today the activity quantity is already the leaked mass. Per-gas audit: `docs/mexico-factors-audit.md`.
+**Library (2026-12-05 blends; 2026-12-07 stage path):** leak factors are mass × blend gases × selected GWP. Built-in keys: R-134a, R-410A, R-404A, R-32, R-22, plus R-407C, R-507A, R-422D, R-448A, R-449A, R-513A (ASHRAE mass fractions). Optional row fields `eqType` + `refStage` apply the Calculadora defaults above to the charge mass (`leakKg`); blank stage keeps qty as already-leaked kg. Gas vectors in `FACTORS` are unchanged. Per-gas and stage audit: `docs/mexico-factors-audit.md`.
 
 ## Reporting and verification
 
