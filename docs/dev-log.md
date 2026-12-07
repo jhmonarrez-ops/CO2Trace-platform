@@ -1,5 +1,10 @@
 # Dev log
 
+## 2026-12-07
+- Focus #3 part 2: optional Calculadora RENE refrigerant stage path (`eqType`/`refStage`, `leakKg`); blank = kg leaked; UI in evidence; examples unchanged.
+- Verify fix: ledger `input` handler ignores `eqType`/`refStage` (those selects sit in the evidence row without `[data-em]`).
+- Verify: CSP OK; scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — totals 25,067 / 24,463, locked EN/ES stage controls, own-data smoke qty×%×factor, no H-scroll, no console errors. Xlsm cell check stays under audit *Needs your OK*.
+
 ## 2026-12-02
 - Missing MX fuels (Focus #2): added 11 `only: 'mx'` fuels in `FACTORS` (`combustoleo`, `coque_petroleo`, `carbon_mineral`, `coque_carbon`, `queroseno`, `turbosina`, `gas_lp_veh`, `gas_nat_veh`, `diesel_marino`, `bagazo`, `lena`) from CONUEE lista 2026 + Calculadora RENE v9.0, with Spanish names (`FACTOR_ES`), `NCV_MWH`, `fuelPrice`, vehicular `lpg`/`natgas` check, `bbl`/`kg` import units and `BLL` CFDI code. Gasavión omitted (no primary-source value).
 - Biomass (`bagazo`, `lena`): fossil `mx: kg(0, CH4, N2O)` only in totals; `bioF`/`bioU`/`bioT` supplies factor biogenic CO₂ as memo in `dqHtml` placeholder, `inventoryCard`, `csv`, `reportHtml`, `invHtml`, `discHtml` and `coaCsv`.
