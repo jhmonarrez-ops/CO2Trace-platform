@@ -111,5 +111,5 @@ Emissions = refrigerant mass × stage factor (charge / recharge / disposal) × G
 2. **Per-gas storage:** RENE requires t CO2, t CH4, t N2O (and t of each HFC). Each line should carry per-gas factors, with CO2e computed from the selected GWP set.
 3. **Threshold check:** show whether direct + indirect ≥ 25,000 t CO2e, which means the company must report to RENE.
 4. **COA-ready export:** emissions per gas by activity, fuel volume by type, vehicle count and type for mobile sources, site location, SCIAN code.
-5. **Evidence retention:** the evidence panel already matches the 5-year record-keeping and 3-year verification needs. Add a retention date and a verification-cycle flag.
+5. **Evidence retention:** `#c-comp` (`complianceCard`) shows **Conservar hasta** (reporting year + 5 after the COA year) and **Próximo ciclo de Dictamen** (1 Jul–30 Nov on a 3-year cadence). `checks()` also flags blank RFC / SCIAN / site near or over the threshold, empty notes on mobile Scope 1 lines, and third-party transport coded as Scope 1.
 6. **Mexican factor set:** RENE fuel factors above are in `FACTORS` (`mx` vectors); keep FESEN by year (0.444 for 2024 and the 2026 COA cycle until FESEN 2025 is published).
