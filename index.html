@@ -2,7 +2,7 @@
 <html lang="en" class="no-plans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-C6c3vxXFgTUwKfidrwgin4/cn3iFGmmD6IVL/fOLveQ=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-cwuiLOthwlSbKK0+8pwtlsC0NY0tSP9h1oNlqLtpT+U=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CO2Trace</title>
@@ -614,6 +614,14 @@ html.viewing:not(.ledger-open) .side { position: static; max-height: none; overf
 .stack { display: flex; height: 22px; border-radius: 3px; overflow: hidden; background: var(--surface-2); gap: 2px; }
 .stack div { background: var(--c); min-width: 0; }
 .card.full { grid-column: 1 / -1; }
+html:not(.bldg) [data-bldg-only] { display: none; }
+.dm-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 18px; align-items: start; margin-bottom: 12px; }
+.dm-plot, .macc-plot { color: var(--ink); }
+.dm-tbl td { vertical-align: top; }
+.dm-h { margin: 20px 0 8px; } .dm-h small { font-weight: 400; color: var(--muted, inherit); }
+.cr-form .wide { grid-column: span 2; }
+.dm-set, [data-dm-form], [data-site-form], .luc-form { margin: 10px 0; }
+@media (max-width: 760px) { .dm-grid { grid-template-columns: minmax(0, 1fr); } .cr-form .wide { grid-column: auto; } }
 .donut-wrap { display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 18px; align-items: center; }
 .donut-wrap svg { width: 100%; max-width: 140px; height: auto; display: block; }
 .donut-legend { display: grid; gap: 10px; font-size: 13px; }
@@ -1713,6 +1721,13 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <div class="field"><label for="g-priorTotal" data-es="Total del año anterior (t CO₂e)">Prior-year total (t CO₂e)</label><input id="g-priorTotal" data-goal="priorTotal" type="number" min="0" step="any"></div>
         <div class="field"><label for="g-recalc" data-es="Umbral de recálculo (% del año base)">Recalculation threshold (% of base year)</label><input id="g-recalc" data-goal="recalc" type="number" min="0" max="100" step="any"></div>
         <div class="field wide"><label for="g-recalcPolicy" data-es="Política de recálculo">Recalculation policy</label><input id="g-recalcPolicy" data-goal="recalcPolicy" type="text" placeholder="e.g. recalculate the base year for acquisitions, divestments, method or factor changes above the threshold" data-es-placeholder="p. ej., recalcular el año base por adquisiciones, desinversiones o cambios de método o de factores por encima del umbral"></div>
+        <div class="pg-head" data-es="Edificaciones&lt;small&gt;EN 15978 · ISO 21930&lt;/small&gt;">Buildings<small>EN 15978 · ISO 21930</small></div>
+        <div class="field"><label for="g-bldg" data-es="Huella por proyecto de edificación">Building project footprint</label><select id="g-bldg" data-goal="bldg"><option value="" data-es="No">No</option><option value="yes" data-es="Sí: módulos A1–C4 y kg CO₂e/m²">Yes: modules A1–C4 and kg CO₂e/m²</option></select></div>
+        <div class="field" data-bldg-only><label for="g-bProto" data-es="Proyecto o prototipo">Project or prototype</label><input id="g-bProto" data-goal="bProto" type="text"></div>
+        <div class="field" data-bldg-only><label for="g-bArea" data-es="Superficie construida (m²)">Gross floor area (m²)</label><input id="g-bArea" data-goal="bArea" type="number" min="0" step="any"></div>
+        <div class="field" data-bldg-only><label for="g-bUnits" data-es="Viviendas">Homes</label><input id="g-bUnits" data-goal="bUnits" type="number" min="0" step="1"></div>
+        <div class="field" data-bldg-only><label for="g-bRsp" data-es="Periodo de estudio de referencia (años)">Reference study period (years)</label><input id="g-bRsp" data-goal="bRsp" type="number" min="1" max="200" step="1" placeholder="e.g. 50" data-es-placeholder="p. ej., 50"></div>
+        <div class="field" data-bldg-only><label for="g-bModD" data-es="Módulo D, aparte (t CO₂e)">Module D, reported apart (t CO₂e)</label><input id="g-bModD" data-goal="bModD" type="number" step="any" placeholder="benefits beyond the system" data-es-placeholder="beneficios fuera del sistema"></div>
         <div class="pg-head" data-es="Datos para divulgación&lt;small&gt;CDP · NIIF S2 · ESRS E1&lt;/small&gt;">Disclosure data<small>CDP · IFRS S2 · ESRS E1 · SB 253</small></div>
         <div class="field"><label for="g-consol" data-es="Enfoque de consolidación">Consolidation approach</label><select id="g-consol" data-goal="consol"><option value="operational" data-es="Control operacional">Operational control</option><option value="financial" data-es="Control financiero">Financial control</option><option value="equity" data-es="Participación accionaria">Equity share</option></select></div>
         <div class="field"><label for="g-revenue" data-es="Ingresos netos del año (MXN)">Net revenue for the year (USD)</label><input id="g-revenue" data-goal="revenue" type="number" min="0" step="any" placeholder="for intensity per revenue" data-es-placeholder="para la intensidad por ingresos"></div>
@@ -1791,6 +1806,10 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <button type="submit" class="btn primary" data-es="Agregar solicitud">Add request</button>
         <p class="note" id="crMsg" aria-live="polite"></p>
       </form>
+    </div>
+    <div class="fw-wrap rv" id="dm">
+      <div class="fw-head"><h3 data-es="Doble materialidad y riesgo climático">Double materiality and climate risk</h3><p data-es="Qué impactos causa la empresa en las personas y el ambiente, y qué riesgos y oportunidades le traen a ella: con umbrales aprobados, evidencia de partes interesadas, escenarios climáticos y la huella como medida del impacto climático.">Which impacts the company has on people and the environment, and which risks and opportunities those topics bring to the company: with approved thresholds, stakeholder evidence, climate scenarios and the footprint as the measure of the climate impact.</p></div>
+      <div id="dmBody"></div>
     </div>
     <div class="rep-cta rv">
       <button type="button" class="btn primary" id="makeReport" data-es="Generar el reporte ahora&lt;span class=&quot;arr&quot; aria-hidden=&quot;true&quot;&gt;▶&lt;/span&gt;">Generate the report now<span class="arr" aria-hidden="true">▶</span></button>
@@ -2109,6 +2128,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     { g: 'Waste & water', key: 'incineration', name: 'Incineration', unit: 'kg', kind: 'waste', gas: { CO2e: 0.021 }, src: DESNZ },
     { g: 'Waste & water', key: 'water', name: 'Water supply', unit: 'm³', kind: 'waste', gas: { CO2e: 0.15 }, src: DESNZ },
     { g: 'Waste & water', key: 'wastewater', name: 'Wastewater treatment', unit: 'm³', kind: 'waste', gas: { CO2e: 0.27 }, src: DESNZ },
+    { g: 'Land use', key: 'luc', name: 'Land clearing, carbon stock lost', unit: 't C', kind: 'custom', gas: { CO2: 1000 * 44 / 12 }, src: 'IPCC 2006 stock-difference method: 44/12 t CO₂ per t C lost; stocks from the site survey or national forest inventory' },
     { g: 'Other', key: 'custom', name: 'Custom factor…', unit: 'unit', kind: 'custom', gas: {}, src: 'Your own factor' },
   ];
   // EPA eGRID2023 subregions (lb CO2, CH4, N2O per MWh, total output), offered when operations are in the US
@@ -2126,6 +2146,377 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     FACTORS.splice(at, 0, { g: 'Electricity · eGRID2023 subregions', key: 'egrid_' + code, name: `${code} · ${name}`, unit: 'kWh', kind: 'elec', only: 'us', gas: lbMWh(co2, ch4, n2o), src: `EPA eGRID2023 ${code} (${EPA}, Table 6)` });
   });
   const F = Object.fromEntries(FACTORS.map(f => [f.key, f]));
+
+  // ---------- Buildings and value-chain risk (2026-12-14): EN 15978 modules, land-use change, double materiality, ----------
+  // ---------- climate scenarios, abatement cost curve. Plain data and functions only: everything runs at call time. ----------
+  // Building life cycle (EN 15978, on when goal.bldg === 'yes'): every included line falls in one module, from its group and
+  // factor unless the line sets r.mod ('x' = outside the building life cycle, e.g. business travel). Module D (benefits beyond
+  // the system boundary) is a goal field (goal.bModD, t CO2e), reported apart and never subtracted.
+  const MODS = ['A1-3', 'A4', 'A5', 'B1-5', 'B6', 'B7', 'C1-4'];
+  const MOD_N = { 'A1-3': ['Product stage', 'Etapa de producto'], A4: ['Transport to site', 'Transporte a obra'], A5: ['Construction and installation', 'Construcción e instalación'],
+    'B1-5': ['Use, maintenance and replacement', 'Uso, mantenimiento y sustitución'], B6: ['Operational energy', 'Energía en operación'], B7: ['Operational water', 'Agua en operación'],
+    'C1-4': ['End of life', 'Fin de vida'], x: ['Outside the building life cycle', 'Fuera del ciclo de vida del edificio'] };
+  // module → Scope 3 category it reconciles with in the corporate inventory, so a project footprint never counts twice
+  const MOD_S3 = { 'A1-3': 1, A4: 4, B6: 11, 'C1-4': 12 };
+  const bldgOn = () => !!(state && state.goal && state.goal.bldg === 'yes');
+  function modAuto(r) {
+    const k = F[r.key] ? F[r.key].kind : 'custom';
+    if (r.key === 'luc') return 'x';
+    if (r.stage === 'materials') return 'A1-3';
+    if (r.stage === 'distribution') return ['car', 'flight'].includes(r.key) ? 'x' : 'A4';
+    if (r.stage === 'manufacturing') return 'A5';
+    if (r.stage === 'use') return /^(water|wastewater)$/.test(r.key) ? 'B7' : k === 'mat' ? 'B1-5' : 'B6';
+    if (r.stage === 'eol') return 'C1-4';
+    return 'x';
+  }
+  const modOf = r => (r.mod && MOD_N[r.mod] ? r.mod : modAuto(r));
+  const modName = m => (isEs() ? MOD_N[m][1] : MOD_N[m][0]);
+  function bldgT(t) {
+    const g = state.goal, by = Object.fromEntries([...MODS, 'x'].map(m => [m, 0])), lines = {};
+    t.lines.forEach(r => { const m = modOf(r); by[m] += emis(r); (lines[m] = lines[m] || []).push(r); });
+    const area = parseFloat(g.bArea) || 0, units = parseFloat(g.bUnits) || 0, rsp = parseFloat(g.bRsp) || 0, d = parseFloat(g.bModD) || 0;
+    const up = by['A1-3'] + by.A4 + by.A5, emb = up + by['B1-5'] + by['C1-4'], op = by.B6 + by.B7, whole = emb + op;
+    // lines of a module that sit in Scope 3 under another category than the one the module reconciles with
+    const rec = Object.entries(MOD_S3).map(([m, c]) => {
+      const ls = (lines[m] || []).filter(r => +r.scope === 3);
+      return { m, c, mod: by[m], s3: ls.reduce((a, r) => a + emis(r), 0), off: ls.filter(r => s3Cat(r) !== c).reduce((a, r) => a + emis(r), 0), cat: t.byS3[c] || 0 };
+    });
+    const hot = t.lines.filter(r => modOf(r) !== 'x').sort((a, b) => emis(b) - emis(a)).slice(0, 6);
+    return { by, lines, area, units, rsp, d, up, emb, op, whole, rec, hot,
+      perM2: v => (area > 0 ? (v * 1000) / area : null), perU: v => (units > 0 ? v / units : null) };
+  }
+  const kgm2 = v => (v === null ? '–' : (v >= 100 ? nf0.format(v) : nf1.format(v)));
+
+  // Land-use change (GHG Protocol Land Sector and Removals Standard; IPCC 2006 AFOLU stock-difference method): for each site,
+  // hectares × (carbon stock before − after, t C/ha) × 44/12. A loss becomes a Scope 1 line with the 'luc' factor (1 t C = 44/12
+  // t CO2); a gain is a removal, reported apart and never netted. Stocks come from the site survey or national data (in México,
+  // the CONAFOR Inventario Nacional Forestal y de Suelos); CO2Trace ships no default stocks.
+  const C_TO_CO2 = 44 / 12;
+  function lucCalc(s) { const ha = +s.ha || 0, dc = ha * ((+s.before || 0) - (+s.after || 0)); return { tc: Math.max(0, dc), co2: Math.max(0, dc) * C_TO_CO2, rem: Math.max(0, -dc) * C_TO_CO2 }; }
+  function lucT() {
+    const sites = state.luc || [];
+    const o = sites.reduce((a, s) => { const c = lucCalc(s); a.co2 += c.co2; a.rem += c.rem; a.tc += c.tc; a.ha += +s.ha || 0; return a; }, { co2: 0, rem: 0, tc: 0, ha: 0 });
+    const auto = state.rows.filter(r => r.auto === 'luc');
+    return Object.assign(o, { sites, auto, autoT: auto.reduce((a, r) => a + emis(r), 0), noSrc: sites.filter(s => !String(s.src || '').trim()) });
+  }
+  function lucRows() {
+    return (state.luc || []).map(s => [s, lucCalc(s)]).filter(([, c]) => c.tc > 0).map(([s, c]) => {
+      const ln = row('manufacturing', 'luc', String(+c.tc.toPrecision(10)), L(`Land clearing · ${s.site || ''} (${s.veg || ''}, ${s.ha} ha)`, `Desmonte · ${s.site || ''} (${s.veg || ''}, ${s.ha} ha)`), '', { doc: 'estimate', ref: s.src || '' });
+      ln.scope = 1; ln.auto = 'luc'; ln.mod = 'x'; ln.dq = { type: 'estimate', geo: 'same', tech: 'similar' };
+      return ln;
+    });
+  }
+
+  // Double materiality (ESRS 1 ch. 3 and the 2026 revised ESRS; GRI 3): impacts, risks and opportunities (IROs) per topic.
+  // Impact materiality: severity = mean of scale, scope and irremediable character (negative) or scale and scope (positive),
+  // 1–5; potential impacts weigh in likelihood as √(severity × likelihood), except potential human-rights impacts, where
+  // severity alone counts. Financial materiality: √(magnitude × likelihood), 1–5. A topic is material when any IRO reaches the
+  // threshold. Thresholds are written and approved before scoring (dm.thrDate).
+  const DM_TOPICS = () => [['E1', L('Climate change', 'Cambio climático')], ['E2', L('Pollution', 'Contaminación')], ['E3', L('Water and marine resources', 'Agua y recursos marinos')],
+    ['E4', L('Biodiversity and ecosystems', 'Biodiversidad y ecosistemas')], ['E5', L('Resource use and circular economy', 'Uso de recursos y economía circular')],
+    ['S1', L('Own workforce', 'Fuerza laboral propia')], ['S2', L('Workers in the value chain', 'Trabajadores de la cadena de valor')], ['S3', L('Affected communities', 'Comunidades afectadas')],
+    ['S4', L('Consumers and end-users', 'Consumidores y usuarios finales')], ['G1', L('Business conduct', 'Conducta empresarial')], ['X', L('Entity-specific topic', 'Tema propio de la empresa')]];
+  const dmTopic = id => (DM_TOPICS().find(x => x[0] === id) || ['X', id])[1];
+  const DM_KIND = () => ({ neg: L('Negative impact', 'Impacto negativo'), pos: L('Positive impact', 'Impacto positivo'), risk: L('Financial risk', 'Riesgo financiero'), opp: L('Financial opportunity', 'Oportunidad financiera') });
+  const DM_HZ = () => ({ short: L('Short term (up to 1 year)', 'Corto plazo (hasta 1 año)'), medium: L('Medium term (1–5 years)', 'Mediano plazo (1–5 años)'), long: L('Long term (over 5 years)', 'Largo plazo (más de 5 años)') });
+  const n15 = v => Math.min(5, Math.max(0, +v || 0));
+  function dmScore(it) {
+    let I = 0, Fz = 0;
+    if (it.kind === 'neg' || it.kind === 'pos') {
+      const parts = it.kind === 'neg' ? [it.scale, it.scope, it.irrem] : [it.scale, it.scope];
+      const sev = parts.reduce((a, v) => a + n15(v), 0) / parts.length;
+      I = it.actual === 'actual' || (it.hr && it.kind === 'neg') ? sev : Math.sqrt(sev * n15(it.lik));
+    }
+    if (n15(it.fin) > 0) Fz = Math.sqrt(n15(it.fin) * n15(it.flik));
+    return { I, F: Fz };
+  }
+  function dmT() {
+    const d = state.dm || {}, items = d.items || [], thrI = parseFloat(d.thrI) || 3, thrF = parseFloat(d.thrF) || 3;
+    const scored = items.map(it => Object.assign({ it }, dmScore(it)));
+    const topics = DM_TOPICS().map(([id, name]) => {
+      const its = scored.filter(s => s.it.topic === id); if (!its.length) return null;
+      const I = Math.max(...its.map(s => s.I)), Fz = Math.max(...its.map(s => s.F)), mi = I >= thrI, mf = Fz >= thrF;
+      return { id, name, n: its.length, I, F: Fz, mi, mf, mat: mi || mf };
+    }).filter(Boolean);
+    return { d, items, scored, topics, thrI, thrF, mat: topics.filter(x => x.mat), approved: !!String(d.approved || '').trim(), thrSet: !!String(d.thrDate || '').trim() };
+  }
+
+  // Climate scenarios (IFRS S2 paragraph 22; ESRS E1 IRO-1): physical hazards per site rated 0–3 under a 1.5 °C scenario and a
+  // high-emissions scenario, and transition exposure = carbon price in each scenario × Scope 1 + 2 (location-based). Prices
+  // and ratings are the company's own inputs (for example from NGFS scenarios and national hazard atlases); none are shipped.
+  const HZ = () => [['cyc', L('Tropical cyclones', 'Ciclones tropicales')], ['flood', L('Flooding', 'Inundación')], ['heat', L('Extreme heat', 'Calor extremo')], ['water', L('Water stress', 'Estrés hídrico')]];
+  const LVL = () => [L('None', 'Nulo'), L('Low', 'Bajo'), L('Medium', 'Medio'), L('High', 'Alto')];
+  function climT(t) {
+    const c = state.clim || {}, s12 = t.byScope[1] + t.s2lb, rev = parseFloat(state.goal.revenue) || 0;
+    const sc = [['p15', L('1.5 °C, orderly transition', '1.5 °C, transición ordenada'), parseFloat(c.price15) || 0], ['hi', L('High emissions, current policies', 'Altas emisiones, políticas actuales'), parseFloat(c.priceHi) || 0]]
+      .map(([id, name, p]) => ({ id, name, p, s12: s12 * p, all: t.total * p, pctRev: rev ? (s12 * p) / rev : null }));
+    const sites = (c.sites || []).map(s => ({ s, hi: Math.max(0, ...HZ().map(([k]) => +((s.h || {})[k] || [0, 0])[1] || 0)), p15: Math.max(0, ...HZ().map(([k]) => +((s.h || {})[k] || [0, 0])[0] || 0)) }));
+    return { c, sc, sites, s12, year: c.year || '2030', set: sc.some(x => x.p > 0) || sites.length > 0 };
+  }
+
+  // Marginal abatement cost curve: the savings-plan measures (annual money saved) plus, for buildings, lower-clinker cement and
+  // concrete (−25 %), recycled-content steel (EAF factor instead of primary) and efficient design (−20 % operational energy, the
+  // EDGE minimum) on what the plan leaves. Cost per tonne = (investment ÷ life − money saved a year) ÷ t abated a year; negative
+  // saves money. Investments are the company's inputs (goal.macc[id] = { capex, life }). Screening estimate.
+  const BLD_MEASURES = [['clinker', 'Lower-clinker cement and optimised concrete mixes cut cement and concrete 25 %', 'Cemento con menos clínker y mezclas optimizadas reducen 25 % el cemento y el concreto', 'EN 15978 · SBTi Buildings'],
+    ['rsteel', 'Steel with recycled content (electric arc furnace) instead of primary steel', 'Acero con contenido reciclado (horno de arco eléctrico) en lugar de acero primario', 'ISO 20400 · EN 15804'],
+    ['design', 'Bioclimatic, efficient homes use 20 % less operational energy (EDGE minimum)', 'Viviendas bioclimáticas y eficientes usan 20 % menos energía en operación (mínimo de EDGE)', 'EDGE · ISO 52000']];
+  function maccData(t) {
+    const sv = savings(t), out = [], g = state.goal.macc || {}, b = bldgOn();
+    MEASURES.forEach(([id, , , iso, en, es]) => { if (b && id === 'mat') return; const v = sv.by[id]; if (v.t > 1e-6) out.push({ id, name: L(en, es), iso, t: v.t, m: v.m }); });
+    if (b) {
+      const add = { clinker: 0, rsteel: 0, design: 0 };
+      t.lines.forEach(r => {
+        const m = modOf(r), e = emis(r), k = kindOf(r);
+        if (m === 'A1-3' && /^(cement|concrete)$/.test(r.key)) add.clinker += e * 0.25;
+        if (m === 'A1-3' && r.key === 'steel' && !isEdited(r)) add.rsteel += e * (1 - libEf('steel_eaf') / libEf('steel'));
+        // after energy management (−10 %) and renewables (20 % of the rest), which the plan already counts
+        if (m === 'B6' && k === 'elec' && r.unit === 'kWh' && r.key !== 'elec_ren') add.design += e * 0.9 * 0.8 * 0.2;
+        if (m === 'B6' && k === 'fuel') add.design += e * 0.9 * 0.2;
+      });
+      BLD_MEASURES.forEach(([id, en, es, iso]) => { if (add[id] > 1e-6) out.push({ id, name: L(en, es), iso, t: add[id], m: 0 }); });
+    }
+    out.forEach(x => {
+      const c = g[x.id] || {}, capex = parseFloat(c.capex), life = parseFloat(c.life) || 10;
+      x.capex = capex > 0 ? capex : null; x.life = life; x.annual = (x.capex ? x.capex / life : 0) - x.m;
+      x.priced = !!x.capex || x.m > 0; x.cpt = x.priced ? x.annual / x.t : null;
+    });
+    const priced = out.filter(x => x.priced).sort((a, b) => a.cpt - b.cpt);
+    return { all: out, priced, unpriced: out.filter(x => !x.priced), t: out.reduce((a, x) => a + x.t, 0), tp: priced.reduce((a, x) => a + x.t, 0) };
+  }
+  // the curve: bar width = t abated a year, height = cost per tonne; static SVG (report) or with tips (dashboard)
+  function maccSvg(mc, page) {
+    const W = 640, H = 230, P = { l: 84, r: 10, t: 14, b: 30 }, xs = mc.tp || 1, vals = mc.priced.map(x => x.cpt);
+    if (!mc.priced.length) return '';
+    // one extreme measure would flatten the rest: the axis stops at 4 × the median cost and longer bars are cut, with their value
+    const ab = vals.map(Math.abs).sort((a, b) => a - b), cap = Math.max(1, 4 * (ab[Math.floor(ab.length / 2)] || 1));
+    let lo = Math.max(-cap, Math.min(0, ...vals)), hi = Math.min(cap, Math.max(0, ...vals)); if (hi === lo) hi = lo + 1;
+    const pad = (hi - lo) * 0.08; lo -= lo < 0 ? pad : 0; hi += hi > 0 ? pad : 0;
+    const X = v => P.l + (v / xs) * (W - P.l - P.r), Y = v => P.t + ((hi - v) / (hi - lo)) * (H - P.t - P.b);
+    let cx = 0;
+    const bars = mc.priced.map(x => {
+      const v = Math.max(lo, Math.min(hi, x.cpt)), cutB = v !== x.cpt, x0 = X(cx), x1 = X(cx + x.t), y0 = Y(Math.max(0, v)), y1 = Y(Math.min(0, v)); cx += x.t;
+      const fill = x.cpt < 0 ? (page ? 'var(--ok)' : '#1BAF7A') : (page ? 'var(--s1)' : RC.s[1]);
+      const tipA = page ? tip(x.name, `${fmtT(x.t)} t CO₂e ${L('a year', 'al año')} · ${money(x.cpt, false)} / t`) : '';
+      return `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${Math.max(1, x1 - x0 - 1).toFixed(1)}" height="${Math.max(1, y1 - y0).toFixed(1)}" fill="${fill}" rx="2"${tipA}></rect>${cutB && x1 - x0 > 56 ? `<text x="${((x0 + x1) / 2).toFixed(1)}" y="${(v < 0 ? y1 + 11 : y0 - 4).toFixed(1)}" font-size="9" text-anchor="middle" fill="${page ? 'currentColor' : RC.ink}">${esc(money(x.cpt))}</text>` : ''}`;
+    }).join('');
+    const ink = page ? 'currentColor' : RC.ink, mute = page ? 'currentColor' : RC.mute;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(L('Marginal abatement cost curve', 'Curva de costo marginal de abatimiento'))}" style="max-width:${W}px">
+      <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="${mute}" stroke-opacity=".5"></line>
+      ${bars}
+      <text x="${P.l - 6}" y="${Y(hi) + 10}" font-size="10" text-anchor="end" fill="${mute}">${esc(money(hi))}</text>
+      <text x="${P.l - 6}" y="${Y(0) + 4}" font-size="10" text-anchor="end" fill="${mute}">0</text>
+      ${lo < 0 ? `<text x="${P.l - 6}" y="${Y(lo)}" font-size="10" text-anchor="end" fill="${mute}">${esc(money(lo))}</text>` : ''}
+      <text x="${W - P.r}" y="${H - 8}" font-size="10" text-anchor="end" fill="${ink}">${esc(L(`${fmtT(xs)} t CO₂e a year abated`, `${fmtT(xs)} t CO₂e al año abatidas`))}</text>
+      <text x="${P.l}" y="${H - 8}" font-size="10" fill="${mute}">${esc(L(`${PRICE_DEF[state.region].cur} per t CO₂e`, `${PRICE_DEF[state.region].cur} por t CO₂e`))}</text>
+    </svg>`;
+  }
+  // double materiality matrix: impact (y) vs financial (x), 0–5, with the thresholds
+  function dmSvg(m, page) {
+    const W = 360, H = 300, P = { l: 40, r: 12, t: 12, b: 36 }, X = v => P.l + (v / 5) * (W - P.l - P.r), Y = v => P.t + ((5 - v) / 5) * (H - P.t - P.b);
+    const mute = page ? 'currentColor' : RC.mute, on = page ? 'var(--brand)' : RC.s[1], off = page ? 'var(--muted, #8a8a8a)' : '#9a9a9a';
+    const dots = m.topics.map(x => `<g${page ? tip(`${x.id} · ${x.name}`, `${L('Impact', 'Impacto')} ${nf1.format(x.I)} · ${L('Financial', 'Financiera')} ${nf1.format(x.F)} · ${x.mat ? L('material', 'material') : L('not material', 'no material')}`) : ''}>
+      <circle cx="${X(x.F).toFixed(1)}" cy="${Y(x.I).toFixed(1)}" r="${6 + Math.min(6, x.n * 1.5)}" fill="${x.mat ? on : off}" fill-opacity=".85"></circle>
+      <text x="${(X(x.F) + 9 + Math.min(6, x.n * 1.5)).toFixed(1)}" y="${(Y(x.I) + 3.5).toFixed(1)}" font-size="10" fill="${page ? 'currentColor' : RC.ink}">${esc(x.id)}</text></g>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(L('Double materiality matrix', 'Matriz de doble materialidad'))}" style="max-width:${W}px">
+      <rect x="${X(m.thrF)}" y="${P.t}" width="${X(5) - X(m.thrF)}" height="${H - P.t - P.b}" fill="${on}" fill-opacity=".06"></rect>
+      <rect x="${P.l}" y="${P.t}" width="${X(5) - P.l}" height="${Y(m.thrI) - P.t}" fill="${on}" fill-opacity=".06"></rect>
+      <rect x="${P.l}" y="${P.t}" width="${W - P.l - P.r}" height="${H - P.t - P.b}" fill="none" stroke="${mute}" stroke-opacity=".35"></rect>
+      <line x1="${X(m.thrF)}" x2="${X(m.thrF)}" y1="${P.t}" y2="${H - P.b}" stroke="${mute}" stroke-opacity=".6" stroke-dasharray="3 3"></line>
+      <line x1="${P.l}" x2="${W - P.r}" y1="${Y(m.thrI)}" y2="${Y(m.thrI)}" stroke="${mute}" stroke-opacity=".6" stroke-dasharray="3 3"></line>
+      ${[0, 1, 2, 3, 4, 5].map(v => `<text x="${X(v)}" y="${H - P.b + 14}" font-size="10" text-anchor="middle" fill="${mute}">${v}</text><text x="${P.l - 8}" y="${Y(v) + 3}" font-size="10" text-anchor="end" fill="${mute}">${v}</text>`).join('')}
+      <text x="${(P.l + W - P.r) / 2}" y="${H - 4}" font-size="10.5" text-anchor="middle" fill="${mute}">${esc(L('Financial materiality', 'Materialidad financiera'))}</text>
+      <text transform="translate(11 ${(P.t + H - P.b) / 2}) rotate(-90)" font-size="10.5" text-anchor="middle" fill="${mute}">${esc(L('Impact materiality', 'Materialidad de impacto'))}</text>
+      ${dots}
+    </svg>`;
+  }
+
+
+  // Re-rendering a card (the dashboard or the materiality panel re-render on every change) must not wipe what the visitor is
+  // typing in its forms, nor drop the focus: values of the add forms and the focused field are carried over by a stable key.
+  const FORM_ATTRS = ['data-luc-form', 'data-dm-form', 'data-site-form'];
+  const formKey = el => {
+      const f = el.closest('form'), fa = f && FORM_ATTRS.find(a => f.hasAttribute(a));
+      if (fa && el.name) return `[${fa}] [name="${el.name}"]`;
+      for (const a of ['data-macc', 'data-dm-set', 'data-clim']) if (el.hasAttribute(a)) return `[${a}="${el.getAttribute(a)}"]` + (a === 'data-macc' ? `[data-macc-k="${el.dataset.maccK}"]` : '');
+      return null;
+    };
+  // a click on a field in a card can blur a Goal and scope field first, whose change re-renders the card under the pointer:
+  // the field pressed is remembered so it gets the focus back
+  let downKey = null;
+  document.addEventListener('pointerdown', e => { const t = e.target; downKey = t.closest && t.closest('#charts, #dmBody') && t.matches('input, select, textarea') ? formKey(t) : null; }, true);
+  function keepForms(root, fn) {
+    if (!root) return fn();
+    const key = formKey;
+    const saved = [...root.querySelectorAll(FORM_ATTRS.map(a => `[${a}] [name]`).join(','))].map(el => [key(el), el.type === 'checkbox' ? el.checked : el.value]);
+    const a = document.activeElement, ak = a && root.contains(a) ? key(a) : downKey;
+    fn();
+    saved.forEach(([k, v]) => { const el = k && root.querySelector(k); if (el) { if (el.type === 'checkbox') el.checked = v; else el.value = v; } });
+    if (ak) { const el = root.querySelector(ak); if (el) el.focus({ preventScroll: true }); }
+  }
+  // ---------- dashboard cards ----------
+  function bldgCard(t) {
+    if (!bldgOn()) return '';
+    const b = bldgT(t), max = Math.max(1e-9, ...MODS.map(m => b.by[m]));
+    const tile = (k, v, u) => `<div><span>${k}</span><b>${v}</b>${u ? `<small> ${u}</small>` : ''}</div>`;
+    return `<div class="card full" id="c-bldg">
+      <div class="card-head"><h3>${L('Building life cycle', 'Ciclo de vida del edificio')}</h3><span class="pill">EN 15978 · ISO 21930</span></div>
+      <p class="cap">${L(`Every line in one life-cycle module (A1–C4), from its group and factor or as set in its evidence panel. ${esc(state.goal.bProto || '')}${b.area ? ` · ${nf0.format(b.area)} m²` : ''}${b.units ? ` · ${nf0.format(b.units)} homes` : ''}${b.rsp ? ` · ${b.rsp}-year reference study period` : ''}.`, `Cada línea en un módulo del ciclo de vida (A1–C4), según su grupo y factor o como se fije en su panel de evidencia. ${esc(state.goal.bProto || '')}${b.area ? ` · ${nf0.format(b.area)} m²` : ''}${b.units ? ` · ${nf0.format(b.units)} viviendas` : ''}${b.rsp ? ` · periodo de estudio de referencia de ${b.rsp} años` : ''}.`)}</p>
+      <div class="tj-kpis">
+        ${tile(L('Upfront carbon A1–A5', 'Carbono incorporado inicial A1–A5'), kgm2(b.perM2(b.up)), 'kg CO₂e/m²')}
+        ${tile(L('Whole life A1–C4', 'Ciclo de vida completo A1–C4'), kgm2(b.perM2(b.whole)), 'kg CO₂e/m²')}
+        ${tile(L('Per home, whole life', 'Por vivienda, ciclo completo'), b.perU(b.whole) === null ? '–' : fmtT(b.perU(b.whole)), 't CO₂e')}
+        ${tile(L('Operational share B6–B7', 'Parte operativa B6–B7'), pct(b.op, b.whole), '')}
+      </div>
+      ${!b.area ? `<p class="note">${L('Enter the gross floor area under Goal and scope to get kg CO₂e/m².', 'Captura la superficie construida en Objetivo y alcance para obtener kg CO₂e/m².')} <button type="button" class="linkish" data-open-setup="g-bArea">${L('Open', 'Abrir')}</button></p>` : ''}
+      <div class="table-scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>${L('Module', 'Módulo')}</th><th>${L('Stage', 'Etapa')}</th><th></th><th class="r">t CO₂e</th><th class="r">kg/m²</th><th class="r">${L('Share', 'Parte')}</th></tr></thead><tbody>
+        ${MODS.map(m => `<tr><td><b>${m.replace('-', '–')}</b></td><td>${esc(modName(m))}</td><td style="width:28%"><div class="meter" style="--c: var(--s1)"><i style="width:${((b.by[m] / max) * 100).toFixed(1)}%"></i></div></td><td class="r num">${fmtT(b.by[m])}</td><td class="r num">${kgm2(b.perM2(b.by[m]))}</td><td class="r num">${pct(b.by[m], b.whole)}</td></tr>`).join('')}
+        <tr><td><b>D</b></td><td>${L('Beyond the system boundary (reported apart, never subtracted)', 'Más allá del límite del sistema (aparte, nunca se resta)')}</td><td></td><td class="r num">${b.d ? fmtT(b.d) : '–'}</td><td class="r num">${b.d ? kgm2(b.perM2(b.d)) : '–'}</td><td></td></tr>
+        ${b.by.x > 0 ? `<tr><td>–</td><td>${esc(modName('x'))}</td><td></td><td class="r num">${fmtT(b.by.x)}</td><td></td><td></td></tr>` : ''}
+      </tbody></table></div>
+      <div class="label" style="margin:12px 0 6px">${L('Reconciliation with the corporate inventory', 'Conciliación con el inventario corporativo')}</div>
+      <ul class="gaps">${b.rec.map(x => `<li>${x.m.replace('-', '–')} → ${L('Scope 3, category', 'Alcance 3, categoría')} ${x.c} <span>${fmtT(x.s3)} ${L('of', 'de')} ${fmtT(x.cat)} t${x.off > 0.0005 ? ` · <b>${fmtT(x.off)} t ${L('counted in another category', 'contadas en otra categoría')}</b>` : ''}</span></li>`).join('')}</ul>
+      <div class="label" style="margin:12px 0 6px">${L('Hotspots', 'Puntos críticos')}</div>
+      <ul class="gaps">${b.hot.map(r => `<li>${esc(lineName(r))}${r.note && r.key !== 'custom' ? ' · ' + esc(r.note) : ''} <span>${modOf(r).replace('-', '–')} · ${pct(emis(r), b.whole)} · ${kgm2(b.perM2(emis(r)))} kg/m²</span> <button type="button" class="linkish" data-goto="${r.id}">${L('Open line', 'Abrir línea')}</button></li>`).join('')}</ul>
+      <p class="note">${L('Upfront carbon (A1–A5) is reported on its own, as building target criteria ask. One ledger is one project or one housing prototype: scale a prototype by the number of homes built.', 'El carbono incorporado inicial (A1–A5) se reporta por separado, como piden los criterios de metas para edificaciones. Un registro es un proyecto o un prototipo de vivienda: escala el prototipo por el número de viviendas construidas.')}</p>
+    </div>`;
+  }
+  function lucCard(t) {
+    const u = lucT(); if (!u.sites.length && !bldgOn()) return '';
+    const own = !state.isExample, same = u.auto.length && Math.abs(u.autoT - u.co2) < Math.max(0.001, u.co2 * 1e-6);
+    return `<div class="card full" id="c-land">
+      <div class="card-head"><h3>${L('Land-use change and removals', 'Cambio de uso de suelo y remociones')}</h3>${u.sites.length ? `<span class="pill">${fmtT(u.co2)} t CO₂ · ${pct(u.co2, t.total)}</span>` : ''}</div>
+      <p class="cap">${L('Carbon lost when a site is cleared: hectares × (stock before − stock after, t C/ha) × 44/12 (IPCC 2006 stock-difference method; GHG Protocol Land Sector and Removals Standard). Gains are removals, reported apart and never netted.', 'Carbono que se pierde al desmontar un sitio: hectáreas × (existencias antes − existencias después, t C/ha) × 44/12 (método de diferencia de existencias del IPCC 2006; Estándar de Sector Tierra y Remociones del GHG Protocol). Las ganancias son remociones, se reportan aparte y nunca se restan.')}</p>
+      ${u.sites.length ? `<div class="table-scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>${L('Site', 'Sitio')}</th><th>${L('Vegetation', 'Vegetación')}</th><th class="r">ha</th><th class="r">${L('Before', 'Antes')}</th><th class="r">${L('After', 'Después')}</th><th class="r">t CO₂</th><th>${L('Source of the stocks', 'Fuente de las existencias')}</th>${own ? '<th></th>' : ''}</tr></thead><tbody>
+        ${u.sites.map((s, i) => { const c = lucCalc(s); return `<tr><td>${esc(s.site)}</td><td>${esc(s.veg)}</td><td class="r num">${nf1.format(+s.ha || 0)}</td><td class="r num">${nf1.format(+s.before || 0)}</td><td class="r num">${nf1.format(+s.after || 0)}</td><td class="r num">${c.rem > 0 ? '−' + fmtT(c.rem) + ' *' : fmtT(c.co2)}</td><td>${s.src ? esc(s.src) : `<span class="miss">${L('Missing', 'Falta')}</span>`}</td>${own ? `<td><button type="button" class="linkish" data-luc-rm="${i}">${L('Remove', 'Quitar')}</button></td>` : ''}</tr>`; }).join('')}
+      </tbody></table></div>
+      ${u.rem > 0 ? `<p class="note">* ${L(`Removals: ${fmtT(u.rem)} t CO₂, a memo item outside the total. Count them as the vegetation grows and only while they are monitored.`, `Remociones: ${fmtT(u.rem)} t CO₂, partida de memoria fuera del total. Cuéntalas conforme crece la vegetación y solo mientras se monitoreen.`)}</p>` : ''}` : `<p class="note">${L('No sites yet.', 'Aún no hay sitios.')}</p>`}
+      ${own ? `<form class="cr-form luc-form" data-luc-form novalidate>
+        <label><span>${L('Site', 'Sitio')}</span><input name="site" type="text" required></label>
+        <label><span>${L('Vegetation type', 'Tipo de vegetación')}</span><input name="veg" type="text"></label>
+        <label><span>${L('Area cleared (ha)', 'Superficie desmontada (ha)')}</span><input name="ha" type="number" min="0" step="any" required></label>
+        <label><span>${L('Stock before (t C/ha)', 'Existencias antes (t C/ha)')}</span><input name="before" type="number" min="0" step="any" required></label>
+        <label><span>${L('Stock after (t C/ha)', 'Existencias después (t C/ha)')}</span><input name="after" type="number" min="0" step="any" value="0"></label>
+        <label><span>${L('Source (e.g. INFyS, site survey)', 'Fuente (p. ej., INFyS, levantamiento)')}</span><input name="src" type="text"></label>
+        <button type="submit" class="btn">${L('Add site', 'Agregar sitio')}</button></form>
+        ${u.co2 > 0 || u.auto.length ? `<p><button type="button" class="btn" data-luc-add>${u.auto.length ? (same ? L('Lines are up to date', 'Líneas al día') : L('Update the land-use lines', 'Actualizar las líneas de uso de suelo')) : L('Add as Scope 1 lines', 'Agregar como líneas de alcance 1')}</button></p>` : ''}`
+        : `<p class="note">${L('Examples are fixed. The stocks in this example are illustrative; use measured or national values for a real site.', 'Los ejemplos son fijos. Las existencias de este ejemplo son ilustrativas; para un sitio real usa valores medidos o nacionales.')}</p>`}
+    </div>`;
+  }
+  function maccCard(t) {
+    const mc = maccData(t); if (!mc.all.length) return '';
+    const own = !state.isExample, g = state.goal.macc || {};
+    return `<div class="card full" id="c-macc">
+      <div class="card-head"><h3>${L('Abatement cost curve', 'Curva de costo de abatimiento')}</h3><span class="pill">${fmtT(mc.t)} t CO₂e ${L('a year', 'al año')}</span></div>
+      <p class="cap">${L('Each bar is a measure: its width is the tonnes it cuts a year, its height what each tonne costs (investment spread over its life, minus the money it saves). Bars below zero pay for themselves.', 'Cada barra es una medida: su ancho son las toneladas que reduce al año y su altura lo que cuesta cada tonelada (la inversión repartida en su vida útil, menos el dinero que ahorra). Las barras bajo cero se pagan solas.')}</p>
+      <div class="macc-plot">${maccSvg(mc, true)}</div>
+      <div class="table-scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>${L('Measure', 'Medida')}</th><th class="r">t CO₂e/${L('yr', 'año')}</th><th class="r">${L('Saves a year', 'Ahorro al año')}</th><th class="r">${L('Investment', 'Inversión')}</th><th class="r">${L('Life (yrs)', 'Vida (años)')}</th><th class="r">${L('Cost per t', 'Costo por t')}</th></tr></thead><tbody>
+        ${[...mc.priced, ...mc.unpriced].map(x => `<tr><td>${esc(x.name)}<div class="note">${esc(x.iso)}</div></td><td class="r num">${fmtT(x.t)}</td><td class="r num">${x.m ? money(x.m) : '–'}</td>
+          <td class="r">${own ? `<input type="number" min="0" step="any" data-macc="${x.id}" data-macc-k="capex" value="${esc((g[x.id] || {}).capex || '')}" style="width:9em" aria-label="${esc(L('Investment', 'Inversión'))}">` : x.capex ? money(x.capex) : '–'}</td>
+          <td class="r">${own ? `<input type="number" min="1" step="1" data-macc="${x.id}" data-macc-k="life" value="${esc((g[x.id] || {}).life || '')}" placeholder="10" style="width:5em" aria-label="${esc(L('Life in years', 'Vida en años'))}">` : nf0.format(x.life)}</td>
+          <td class="r num">${x.cpt === null ? `<span class="miss">${L('enter the investment', 'captura la inversión')}</span>` : money(x.cpt, false)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="note">${L('Screening estimate. Without an investment a measure is costed only by what it saves. Offsets are not abatement and are never on this curve.', 'Estimación preliminar. Sin inversión, una medida se costea solo por lo que ahorra. Las compensaciones no son abatimiento y nunca están en esta curva.')}</p>
+    </div>`;
+  }
+
+  // ---------- double materiality and climate scenarios (#dm in Reports) ----------
+  function renderDm() {
+    const el = $('dmBody'); if (!el) return;
+    const t = totals(), m = dmT(), c = climT(t), own = !state.isExample, K = DM_KIND(), lv = LVL();
+    const fmt = v => (v ? nf1.format(v) : '–');
+    const s12 = t.byScope[1] + t.s2lb;
+    const html = `
+      <div class="dm-grid">
+        <div class="dm-plot">${m.topics.length ? dmSvg(m, true) : `<p class="note">${L('No impacts, risks or opportunities yet.', 'Aún no hay impactos, riesgos ni oportunidades.')}</p>`}</div>
+        <div>
+          <div class="tj-kpis">
+            <div><span>${L('Material topics', 'Temas materiales')}</span><b>${m.mat.length} / ${m.topics.length}</b></div>
+            <div><span>${L('Impacts, risks and opportunities', 'Impactos, riesgos y oportunidades')}</span><b>${m.items.length}</b></div>
+            <div><span>${L('Thresholds (impact / financial)', 'Umbrales (impacto / financiera)')}</span><b>${nf1.format(m.thrI)} / ${nf1.format(m.thrF)}</b></div>
+            <div><span>${L('Climate impact, sized by the footprint', 'Impacto climático, dimensionado por la huella')}</span><b>${fmtT(t.total)} t</b></div>
+          </div>
+          <ul class="gaps">${m.topics.map(x => `<li><b>${esc(x.id)}</b> ${esc(x.name)} <span>${L('impact', 'impacto')} ${fmt(x.I)} · ${L('financial', 'financiera')} ${fmt(x.F)} · ${x.mat ? `<b>${x.mi && x.mf ? L('material on both', 'material en ambas') : x.mi ? L('impact-material', 'material por impacto') : L('financially material', 'material financieramente')}</b>` : L('not material', 'no material')}</span></li>`).join('')}</ul>
+          <p class="note">${m.thrSet ? L(`Thresholds approved ${esc(m.d.thrDate)}.`, `Umbrales aprobados el ${esc(m.d.thrDate)}.`) : L('Write and approve the thresholds before scoring.', 'Escribe y aprueba los umbrales antes de calificar.')} ${m.approved ? L(`Assessment approved by ${esc(m.d.approved)}.`, `Evaluación aprobada por ${esc(m.d.approved)}.`) : L('Not yet approved by management.', 'Aún sin aprobación de la dirección.')}</p>
+        </div>
+      </div>
+      ${own ? `<div class="cr-form dm-set"><label><span>${L('Impact threshold (1–5)', 'Umbral de impacto (1–5)')}</span><input data-dm-set="thrI" type="number" min="1" max="5" step="0.1" value="${esc(m.d.thrI || '3')}"></label>
+        <label><span>${L('Financial threshold (1–5)', 'Umbral financiero (1–5)')}</span><input data-dm-set="thrF" type="number" min="1" max="5" step="0.1" value="${esc(m.d.thrF || '3')}"></label>
+        <label><span>${L('Thresholds approved on', 'Umbrales aprobados el')}</span><input data-dm-set="thrDate" type="date" value="${esc(m.d.thrDate || '')}"></label>
+        <label><span>${L('Approved by (management)', 'Aprobó (dirección)')}</span><input data-dm-set="approved" type="text" value="${esc(m.d.approved || '')}"></label></div>` : ''}
+      <div class="table-scroll"><table class="dm-tbl" style="font-size:12.5px"><thead><tr><th>${L('Topic', 'Tema')}</th><th>${L('Impact, risk or opportunity', 'Impacto, riesgo u oportunidad')}</th><th>${L('Type', 'Tipo')}</th><th>${L('Horizon', 'Horizonte')}</th><th class="r">${L('Impact', 'Impacto')}</th><th class="r">${L('Financial', 'Financiera')}</th><th>${L('Stakeholder evidence', 'Evidencia de partes interesadas')}</th>${own ? '<th></th>' : ''}</tr></thead><tbody>
+        ${m.scored.map(({ it, I, F: Fz }, i) => `<tr><td><b>${esc(it.topic)}</b></td><td>${esc(it.desc)}${it.hr ? ` <span class="pill">${L('human rights', 'derechos humanos')}</span>` : ''}</td><td>${esc(K[it.kind] || '')}${it.kind === 'neg' || it.kind === 'pos' ? ` · ${it.actual === 'actual' ? L('actual', 'real') : L('potential', 'potencial')}` : ''}</td><td>${esc(DM_HZ()[it.hz] || '')}</td><td class="r num">${fmt(I)}</td><td class="r num">${fmt(Fz)}</td><td>${it.src ? esc(it.src) : `<span class="miss">${L('Missing', 'Falta')}</span>`}</td>${own ? `<td><button type="button" class="linkish" data-dm-rm="${i}">${L('Remove', 'Quitar')}</button></td>` : ''}</tr>`).join('')}
+      </tbody></table></div>
+      ${own ? `<form class="cr-form" data-dm-form novalidate>
+        <label><span>${L('Topic', 'Tema')}</span><select name="topic">${DM_TOPICS().map(([id, n]) => `<option value="${id}">${id} · ${esc(n)}</option>`).join('')}</select></label>
+        <label class="wide"><span>${L('Description', 'Descripción')}</span><input name="desc" type="text" required></label>
+        <label><span>${L('Type', 'Tipo')}</span><select name="kind">${Object.entries(K).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
+        <label><span>${L('Actual or potential', 'Real o potencial')}</span><select name="actual"><option value="potential">${L('Potential', 'Potencial')}</option><option value="actual">${L('Actual', 'Real')}</option></select></label>
+        <label><span>${L('Horizon', 'Horizonte')}</span><select name="hz">${Object.entries(DM_HZ()).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></label>
+        ${[['scale', L('Scale (1–5)', 'Escala (1–5)')], ['scope', L('Scope, how widespread (1–5)', 'Alcance, qué tan extendido (1–5)')], ['irrem', L('Irremediable (1–5)', 'Irremediable (1–5)')], ['lik', L('Likelihood (1–5)', 'Probabilidad (1–5)')], ['fin', L('Financial magnitude (1–5)', 'Magnitud financiera (1–5)')], ['flik', L('Financial likelihood (1–5)', 'Probabilidad financiera (1–5)')]].map(([k, n]) => `<label><span>${n}</span><input name="${k}" type="number" min="0" max="5" step="1"></label>`).join('')}
+        <label class="cr-chk"><input name="hr" type="checkbox"><span>${L('Human-rights impact', 'Impacto en derechos humanos')}</span></label>
+        <label class="wide"><span>${L('Stakeholder evidence (who was consulted, how)', 'Evidencia de partes interesadas (a quién se consultó y cómo)')}</span><input name="src" type="text"></label>
+        <button type="submit" class="btn primary">${L('Add', 'Agregar')}</button></form>` : ''}
+      <h4 class="dm-h">${L('Climate scenarios', 'Escenarios climáticos')} <small>IFRS S2, 22 · ESRS E1</small></h4>
+      <div class="table-scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>${L('Scenario', 'Escenario')}</th><th class="r">${L(`Carbon price ${c.year}`, `Precio al carbono ${c.year}`)}</th><th class="r">${L('Cost on Scopes 1 + 2', 'Costo sobre alcances 1 + 2')}</th><th class="r">${L('Share of revenue', 'Parte de los ingresos')}</th><th class="r">${L('If passed through on the whole footprint', 'Si se traslada a toda la huella')}</th></tr></thead><tbody>
+        ${c.sc.map(x => `<tr><td>${esc(x.name)}</td><td class="r">${own ? `<input type="number" min="0" step="any" data-clim="${x.id === 'p15' ? 'price15' : 'priceHi'}" value="${esc(x.p || '')}" style="width:8em" aria-label="${esc(L('Carbon price per t CO2e', 'Precio al carbono por t CO2e'))}">` : x.p ? money(x.p, false) : '–'}</td><td class="r num">${x.p ? money(x.s12) : '–'}</td><td class="r num">${x.pctRev === null ? '–' : pct(x.pctRev, 1)}</td><td class="r num">${x.p ? money(x.all) : '–'}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="note">${L(`Scopes 1 + 2 (location-based): ${fmtT(s12)} t CO₂e. Enter the price each scenario reaches (for example NGFS scenarios, or a state carbon tax).`, `Alcances 1 + 2 (ubicación): ${fmtT(s12)} t CO₂e. Captura el precio que alcanza cada escenario (por ejemplo, escenarios NGFS o un impuesto estatal al carbono).`)}</p>
+      ${c.sites.length ? `<div class="table-scroll"><table style="min-width:0;font-size:12.5px"><thead><tr><th>${L('Site', 'Sitio')}</th>${HZ().map(([, n]) => `<th>${esc(n)}<div class="note">1.5 °C · ${L('high', 'altas')}</div></th>`).join('')}${own ? '<th></th>' : ''}</tr></thead><tbody>
+        ${c.sites.map(({ s }, i) => `<tr><td>${esc(s.name)}</td>${HZ().map(([k]) => { const v = (s.h || {})[k] || [0, 0]; return `<td>${esc(lv[+v[0] || 0])} · <b>${esc(lv[+v[1] || 0])}</b></td>`; }).join('')}${own ? `<td><button type="button" class="linkish" data-site-rm="${i}">${L('Remove', 'Quitar')}</button></td>` : ''}</tr>`).join('')}
+      </tbody></table></div>` : `<p class="note">${L('No sites rated for physical risk yet.', 'Aún no hay sitios calificados por riesgo físico.')}</p>`}
+      ${own ? `<form class="cr-form" data-site-form novalidate><label><span>${L('Site', 'Sitio')}</span><input name="name" type="text" required></label>
+        ${HZ().map(([k, n]) => ['0', '1'].map(j => `<label><span>${esc(n)} · ${j === '0' ? '1.5 °C' : L('high emissions', 'altas emisiones')}</span><select name="${k}${j}">${lv.map((x, v) => `<option value="${v}">${esc(x)}</option>`).join('')}</select></label>`).join('')).join('')}
+        <button type="submit" class="btn">${L('Add site', 'Agregar sitio')}</button></form>` : ''}
+      <div class="fw-act"><button type="button" class="btn" data-dm-open>${L('Open the assessment', 'Abrir la evaluación')}</button><button type="button" class="btn ghost" data-dm-csv>CSV</button></div>`;
+    keepForms(el, () => (el.innerHTML = html));
+  }
+  function dmRows() {
+    const m = dmT(), K = DM_KIND();
+    return m.scored.map(({ it, I, F: Fz }) => [it.topic, dmTopic(it.topic), it.desc, K[it.kind] || '', it.kind === 'neg' || it.kind === 'pos' ? (it.actual === 'actual' ? L('Actual', 'Real') : L('Potential', 'Potencial')) : '', DM_HZ()[it.hz] || '',
+      it.scale || '', it.scope || '', it.irrem || '', it.lik || '', it.fin || '', it.flik || '', I ? nf1.format(I) : '', Fz ? nf1.format(Fz) : '', it.hr ? L('yes', 'sí') : '', it.src || '']);
+  }
+  function dmCsv() {
+    const head = [L('Topic', 'Tema'), L('Topic name', 'Nombre del tema'), L('Description', 'Descripción'), L('Type', 'Tipo'), L('Actual or potential', 'Real o potencial'), L('Horizon', 'Horizonte'), L('Scale', 'Escala'), L('Scope', 'Alcance'), L('Irremediable', 'Irremediable'), L('Likelihood', 'Probabilidad'), L('Financial magnitude', 'Magnitud financiera'), L('Financial likelihood', 'Probabilidad financiera'), L('Impact score', 'Puntaje de impacto'), L('Financial score', 'Puntaje financiero'), L('Human rights', 'Derechos humanos'), L('Stakeholder evidence', 'Evidencia de partes interesadas')];
+    return '﻿' + [head, ...dmRows()].map(r => r.map(csvQ).join(',')).join('\r\n');
+  }
+  function dmHtml() {
+    const t = totals(), m = dmT(), c = climT(t), lv = LVL(), tr = target(t, []), mc = maccData(t);
+    const body = `<h2>1. ${L('Method and thresholds', 'Método y umbrales')} <small>ESRS 1, 3 · GRI 3</small></h2>
+  ${kv([[L('Approach', 'Enfoque'), L('Double materiality: impact materiality (severity and likelihood of impacts on people and the environment) and financial materiality (magnitude and likelihood of effects on the company)', 'Doble materialidad: materialidad de impacto (severidad y probabilidad de los impactos en las personas y el ambiente) y materialidad financiera (magnitud y probabilidad de los efectos en la empresa)')],
+    [L('Severity', 'Severidad'), L('Mean of scale, scope and irremediable character, 1–5; potential impacts weigh in likelihood; potential human-rights impacts are scored on severity alone', 'Promedio de escala, alcance y carácter irremediable, 1–5; los impactos potenciales consideran la probabilidad; en derechos humanos potenciales solo cuenta la severidad')],
+    [L('Impact threshold', 'Umbral de impacto'), nf1.format(m.thrI)], [L('Financial threshold', 'Umbral financiero'), nf1.format(m.thrF)], [L('Thresholds approved on', 'Umbrales aprobados el'), m.d.thrDate || ''], [L('Approved by', 'Aprobó'), m.d.approved || '']])}
+  <h2>2. ${L('Matrix', 'Matriz')}</h2>
+  <div class="chart">${m.topics.length ? dmSvg(m, false) : ''}</div>
+  ${tbl([L('Topic', 'Tema'), L('IROs', 'IRO'), L('Impact', 'Impacto'), L('Financial', 'Financiera'), L('Result', 'Resultado')], m.topics.map(x => [`${x.id} · ${x.name}`, String(x.n), x.I ? nf1.format(x.I) : '–', x.F ? nf1.format(x.F) : '–', x.mat ? (x.mi && x.mf ? L('Material on both', 'Material en ambas') : x.mi ? L('Impact-material', 'Material por impacto') : L('Financially material', 'Material financieramente')) : L('Not material', 'No material')]))}
+  <h2>3. ${L('Impacts, risks and opportunities', 'Impactos, riesgos y oportunidades')}</h2>
+  ${tbl([L('Topic', 'Tema'), L('Description', 'Descripción'), L('Type', 'Tipo'), L('Actual or potential', 'Real o potencial'), L('Horizon', 'Horizonte'), L('Impact', 'Impacto'), L('Financial', 'Financiera'), L('Stakeholder evidence', 'Evidencia de partes interesadas')], dmRows().map(r => [r[0], r[2], r[3], r[4], r[5], r[12] || '–', r[13] || '–', r[15] || '–']))}
+  <h2>4. ${L('Link to the carbon footprint', 'Vínculo con la huella de carbono')} <small>ESRS E1 · IFRS S2</small></h2>
+  ${kv([[L('Gross emissions', 'Emisiones brutas'), `${fmtT(t.total)} t CO₂e`], [L('Scopes 1 + 2 (location-based)', 'Alcances 1 + 2 (ubicación)'), `${fmtT(c.s12)} t CO₂e`], [L('Scope 3', 'Alcance 3'), `${fmtT(t.byScope[3])} t CO₂e`],
+    ...(bldgOn() ? (() => { const b = bldgT(t); return [[L('Upfront carbon A1–A5', 'Carbono incorporado inicial A1–A5'), `${kgm2(b.perM2(b.up))} kg CO₂e/m²`], [L('Whole life per home', 'Ciclo completo por vivienda'), b.perU(b.whole) === null ? '' : `${fmtT(b.perU(b.whole))} t CO₂e`]]; })() : []),
+    [L('Reduction target', 'Meta de reducción'), tr ? `${tgtName(tr)}: −${nf1.format(tr.cut)} % ${L('by', 'para')} ${tr.ty}` : ''], [L('Abatement identified', 'Abatimiento identificado'), mc.t ? `${fmtT(mc.t)} t CO₂e ${L('a year', 'al año')}` : '']])}
+  <h2>5. ${L('Climate scenarios', 'Escenarios climáticos')} <small>IFRS S2, 22</small></h2>
+  ${tbl([L('Scenario', 'Escenario'), L(`Carbon price ${c.year}`, `Precio al carbono ${c.year}`), L('Cost on Scopes 1 + 2', 'Costo sobre alcances 1 + 2'), L('Share of revenue', 'Parte de los ingresos'), L('Whole footprint', 'Toda la huella')], c.sc.map(x => [x.name, x.p ? money(x.p, false) : '–', x.p ? money(x.s12) : '–', x.pctRev === null ? '–' : pct(x.pctRev, 1), x.p ? money(x.all) : '–']))}
+  ${c.sites.length ? tbl([L('Site', 'Sitio'), ...HZ().map(([, n]) => `${n} (1.5 °C / ${L('high', 'altas')})`)], c.sites.map(({ s }) => [s.name, ...HZ().map(([k]) => { const v = (s.h || {})[k] || [0, 0]; return `${lv[+v[0] || 0]} / ${lv[+v[1] || 0]}`; })])) : ''}
+  <h2>6. ${L('Integration and update', 'Integración y actualización')}</h2>
+  ${kv([[L('Corporate risk register', 'Matriz de riesgos corporativa'), L('Add the material risks and their owners to the corporate risk register.', 'Agrega los riesgos materiales y sus responsables a la matriz de riesgos corporativa.')], [L('Update', 'Actualización'), L('Review when the business or its context changes significantly, and at least once a year.', 'Revisar cuando el negocio o su entorno cambien de forma significativa y al menos una vez al año.')]])}`;
+    return docPage(L('Double materiality and climate risk', 'Doble materialidad y riesgo climático'), `${state.company || ''} · ${state.year || ''}`, [[L('Framework', 'Marco'), 'ESRS 1 · ESRS E1 · GRI 3 · IFRS S2'], [L('Material topics', 'Temas materiales'), `${m.mat.length} / ${m.topics.length}`], [L('Approved', 'Aprobada'), m.approved ? m.d.approved : L('No', 'No')]], m.approved ? '' : L('Draft: not yet approved by management', 'Borrador: aún sin aprobación de la dirección'), body);
+  }
+  // project sheet (EN 15978): modules, intensities, hotspots, reconciliation
+  function bldgHtml() {
+    const t = totals(), b = bldgT(t), g = state.goal;
+    const body = `<h2>1. ${L('Object of assessment', 'Objeto de evaluación')} <small>EN 15978, 7</small></h2>
+  ${kv([[L('Project or prototype', 'Proyecto o prototipo'), g.bProto || ''], [L('Gross floor area', 'Superficie construida'), b.area ? `${nf0.format(b.area)} m²` : ''], [L('Homes', 'Viviendas'), b.units ? nf0.format(b.units) : ''], [L('Reference study period', 'Periodo de estudio de referencia'), b.rsp ? L(`${b.rsp} years`, `${b.rsp} años`) : ''], [L('Functional unit', 'Unidad funcional'), L('kg CO₂e per m² of gross floor area and t CO₂e per home', 'kg CO₂e por m² construido y t CO₂e por vivienda')], [L('GWP values', 'PCG'), `IPCC ${state.method} GWP100`]])}
+  <h2>2. ${L('Results by module', 'Resultados por módulo')} <small>EN 15978, 12</small></h2>
+  ${tbl([L('Module', 'Módulo'), L('Stage', 'Etapa'), 't CO₂e', 'kg CO₂e/m²', L('Share', 'Parte')], MODS.map(m => [m.replace('-', '–'), modName(m), b.by[m], kgm2(b.perM2(b.by[m])), pct(b.by[m], b.whole)]), [L('A1–C4', 'A1–C4'), L('Whole life', 'Ciclo completo'), b.whole, kgm2(b.perM2(b.whole)), '100 %'])}
+  ${kv([[L('Upfront carbon A1–A5 (reported on its own)', 'Carbono incorporado inicial A1–A5 (por separado)'), `${fmtT(b.up)} t CO₂e · ${kgm2(b.perM2(b.up))} kg CO₂e/m²`], [L('Embodied A1–A5, B1–B5, C1–C4', 'Incorporado A1–A5, B1–B5, C1–C4'), `${fmtT(b.emb)} t CO₂e`], [L('Operational B6–B7', 'Operativo B6–B7'), `${fmtT(b.op)} t CO₂e`], [L('Per home, whole life', 'Por vivienda, ciclo completo'), b.perU(b.whole) === null ? '' : `${fmtT(b.perU(b.whole))} t CO₂e`], [L('Module D (reported apart, not subtracted)', 'Módulo D (aparte, sin restar)'), b.d ? `${fmtT(b.d)} t CO₂e` : L('Not assessed', 'No evaluado')]])}
+  <h2>3. ${L('Hotspots', 'Puntos críticos')}</h2>
+  ${tbl([L('Line', 'Línea'), L('Module', 'Módulo'), 't CO₂e', 'kg CO₂e/m²', L('Share', 'Parte')], b.hot.map(r => [lineName(r) + (r.note && r.key !== 'custom' ? ' · ' + r.note : ''), modOf(r).replace('-', '–'), emis(r), kgm2(b.perM2(emis(r))), pct(emis(r), b.whole)]))}
+  <h2>4. ${L('Reconciliation with the corporate inventory', 'Conciliación con el inventario corporativo')}</h2>
+  ${tbl([L('Module', 'Módulo'), L('Scope 3 category', 'Categoría del alcance 3'), L('Module lines in Scope 3', 'Líneas del módulo en alcance 3'), L('Category total', 'Total de la categoría'), L('In another category', 'En otra categoría')], b.rec.map(x => [x.m.replace('-', '–'), String(x.c), x.s3, x.cat, x.off]))}
+  <p class="note">${L('A1–A3 corresponds to category 1, A4 to 4, B6 to 11 and C1–C4 to 12. Use the project figures inside those categories; never add them on top.', 'A1–A3 corresponde a la categoría 1, A4 a la 4, B6 a la 11 y C1–C4 a la 12. Usa las cifras del proyecto dentro de esas categorías; nunca las sumes encima.')}</p>`;
+    return docPage(L('Building life-cycle footprint', 'Huella del ciclo de vida del edificio'), `${g.bProto || state.company || ''} · ${state.year || ''}`, [[L('Standard', 'Norma'), 'EN 15978 · ISO 21930 · ISO 14040/14044'], [L('Upfront A1–A5', 'Inicial A1–A5'), `${kgm2(b.perM2(b.up))} kg CO₂e/m²`], [L('Whole life', 'Ciclo completo'), `${kgm2(b.perM2(b.whole))} kg CO₂e/m²`]], b.area ? '' : L('Draft: gross floor area missing', 'Borrador: falta la superficie construida'), body);
+  }
 
   // Database factors (data/libraries/*.json, built from the publishers' downloads by tools/libraries/build.py).
   // A line that uses one keeps a copy in state.lib, so the ledger still works offline and keeps the value it was calculated with.
@@ -2163,9 +2554,9 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     truck: 'Autotransporte de carga, camión', rail: 'Transporte ferroviario de carga', sea: 'Transporte marítimo, buque portacontenedores', air: 'Carga aérea',
     car: 'Viajes en auto, promedio', flight: 'Viajes en avión, clase turista', landfill_mixed: 'Relleno sanitario, residuos comerciales mezclados',
     landfill_inert: 'Relleno sanitario, metales y plásticos', recycling: 'Reciclaje (ciclo abierto)', incineration: 'Incineración', water: 'Suministro de agua',
-    wastewater: 'Tratamiento de aguas residuales', custom: 'Factor personalizado…',
+    wastewater: 'Tratamiento de aguas residuales', luc: 'Desmonte, pérdida de existencias de carbono', custom: 'Factor personalizado…',
   };
-  const GROUP_ES = { Materials: 'Materiales', Fuels: 'Combustibles', Electricity: 'Electricidad', 'Refrigerant leaks': 'Fugas de refrigerante', Transport: 'Transporte', 'Waste & water': 'Residuos y agua', Other: 'Otro' };
+  const GROUP_ES = { Materials: 'Materiales', Fuels: 'Combustibles', Electricity: 'Electricidad', 'Refrigerant leaks': 'Fugas de refrigerante', Transport: 'Transporte', 'Waste & water': 'Residuos y agua', 'Land use': 'Uso de suelo', Other: 'Otro' };
   Object.values(LIB_SHORT).forEach(n => (GROUP_ES['Database · ' + n] = 'Base de datos · ' + n));
   // Factor sources stay as cited, with the descriptive parts in Spanish
   const SRC_ES = [
@@ -2179,6 +2570,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     ['× GWP of the selected method', '× PCG del método seleccionado'], ['Pure ', ''], [' by mass', ' en masa'], ['Blend ', 'Mezcla '],
     ['HCFC-22: reported under RENE; outside the scopes under the GHG Protocol', 'HCFC-22: se reporta en el RENE; fuera de los alcances en el GHG Protocol'],
     ['Your own factor', 'Tu propio factor'],
+    ['IPCC 2006 stock-difference method: 44/12 t CO₂ per t C lost; stocks from the site survey or national forest inventory', 'Método de diferencia de existencias del IPCC 2006: 44/12 t CO₂ por t C perdida; existencias del levantamiento del sitio o del inventario forestal nacional'],
   ];
   // Version 1 stored one CO2e factor per line; these were its library values, used to tell edited factors apart on upgrade
   const V1_EF = { steel: 1.92, steel_eaf: 0.67, alu: 16, alu_rec: 0.6, copper: 3.8, abs: 3.1, pe: 1.9, pet: 2.2, cement: 0.85, concrete: 300, glass: 0.85, cardboard: 0.94, paper: 0.92,
@@ -2251,6 +2643,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
   function defaultScope(stage, key) {
     const k = F[key] ? F[key].kind : 'custom';
     if (F[key] && F[key].mobile) return 1;
+    if (key === 'luc') return 1;
     if (stage === 'manufacturing') {
       if (k === 'fuel' || k === 'refrig') return 1;
       if (k === 'elec') return 2;
@@ -2275,6 +2668,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     baseYear: '', baseTotal: '', priorTotal: '', recalc: '5', recalcPolicy: '', s3: {}, prices: {},
     consol: 'operational', revenue: '', tgtType: '', tgtScope: 's12', tgtYear: '', tgtPct: '', baseS12: '', growth: '0', nzYear: '',
     rfc: '', scian: '', site: '', usStates: '', ca: '', rev1b: '',
+    bldg: '', bProto: '', bArea: '', bUnits: '', bRsp: '', bModD: '', macc: {},
   });
   // the default activity for a new line: manufacturing starts on the grid of the country selected
   const stageDefault = (s, region) => (s.id === 'manufacturing' ? REGIONS[region].grid : s.def);
@@ -2515,6 +2909,80 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
       ],
     }),
     },
+    // A housing developer (2026-12-14): 400 two- or three-bedroom homes built and sold in 2025, so the building cards, land-use
+    // change, double materiality, climate scenarios and the abatement curve have a worked example. Stocks, prices and hazard
+    // ratings are illustrative. One builder for both countries (us is read from T).
+    vivienda: { ev: { ok: [0, 2, 9, 11], miss: [4, 13, 17] }, emp: 260, size: 'large', ind: ['Housing development', 'Desarrollo de vivienda'], build: (T, X, P) => {
+      const us = T(1, 0) === 1, grid = us ? 'egrid_AZNM' : 'elec_mx', m2 = us ? 130 : 52, n = 400;
+      const co = T('Mesa Verde Homes', 'Desarrollos Habitacionales Loma Clara') + X, proto = T('Cedar plan, 3 bedrooms, 130 m²', 'Prototipo Encino, 2 recámaras, 52 m²');
+      const site = T('Mesa Verde subdivision, El Paso, Texas', 'Fraccionamiento Loma Clara, Apodaca, Nuevo León');
+      const k = us ? 2.5 : 1; // the US home is larger: more material and energy per home
+      const luc = [{ site: T('Phase 3 lots', 'Lotes de la etapa 3'), veg: T('Desert scrub', 'Matorral submontano'), ha: '12', before: '11', after: '2', src: T('Illustrative stock for the example; use the site survey', 'Existencia ilustrativa del ejemplo; usar el levantamiento del sitio') }];
+      const lucRow = row('manufacturing', 'luc', String(12 * (11 - 2)), T(`Land clearing · ${luc[0].site} (${luc[0].veg}, 12 ha)`, `Desmonte · ${luc[0].site} (${luc[0].veg}, 12 ha)`), '', { doc: 'estimate', ref: luc[0].src });
+      Object.assign(lucRow, { scope: 1, auto: 'luc', mod: 'x', dq: { type: 'estimate', geo: 'same', tech: 'similar' } });
+      const it = (topic, kind, desc, o) => Object.assign({ topic, kind, desc, actual: 'potential', hz: 'medium', scale: '', scope: '', irrem: '', lik: '', fin: '', flik: '', hr: false, src: '' }, o);
+      const SRC = { com: T('Two community meetings and 120 household surveys, Oct 2025', 'Dos reuniones vecinales y 120 encuestas a hogares, oct 2025'), wk: T('Site worker interviews and contractor audits', 'Entrevistas a trabajadores de obra y auditorías a contratistas'),
+        buy: T('Buyer satisfaction survey, 300 replies', 'Encuesta de satisfacción a compradores, 300 respuestas'), fin: T('Workshop with the lender’s E&S team', 'Taller con el equipo ambiental y social del financiador'), mgmt: T('Management workshop', 'Taller con la dirección') };
+      return {
+        company: co, fuName: T('one home', 'una vivienda'), fuQty: n,
+        goal: {
+          reason: T('The lender asked for a corporate inventory, a footprint per housing prototype and a double materiality assessment', 'El financiador pidió el inventario corporativo, la huella por prototipo de vivienda y la evaluación de doble materialidad'),
+          app: T('Corporate GHG inventory 2025 and life-cycle footprint of the homes built', 'Inventario corporativo de GEI 2025 y huella del ciclo de vida de las viviendas construidas'),
+          audience: T('Lender, buyers and management', 'Financiador, compradores y dirección'),
+          commissioner: co, practitioner: T('ESG team, with an external consultant', 'Equipo ASG, con un consultor externo') + X,
+          refFlow: T(`${n} homes of ${m2} m², ${proto}`, `${n} viviendas de ${m2} m², ${proto}`),
+          exclusions: T('Concrete blocks are counted through their cement. Finishes, paint and fixtures: under 3 % of the product stage in a screening estimate.', 'El block se cuenta por su cemento. Acabados, pintura y muebles de baño: menos del 3 % de la etapa de producto en una estimación preliminar.'),
+          assumptions: T('Use stage over a 50-year reference study period: grid electricity and LPG per home from utility data, today’s grid factor held flat. End of life: demolition waste trucked 30 km to an inert landfill.', 'Etapa de uso con un periodo de estudio de referencia de 50 años: electricidad y gas LP por vivienda según datos de consumo, con el factor de red actual constante. Fin de vida: residuos de demolición en camión a 30 km a un relleno de inertes.'),
+          bldg: 'yes', bProto: proto, bArea: String(n * m2), bUnits: String(n), bRsp: '50', bModD: '',
+          macc: { clinker: { capex: us ? '120000' : '2400000', life: '10' }, rsteel: { capex: us ? '60000' : '1100000', life: '10' }, design: { capex: us ? '900000' : '16000000', life: '25' }, solar: { capex: us ? '180000' : '3200000', life: '25' } },
+          ...(us ? { site, usStates: 'TX', ca: 'no', rev1b: 'no' } : { rfc: 'DHL000000XX0' + X, scian: '236111' + X, site }),
+        },
+        rows: [
+          row('materials', 'concrete', String(Math.round(18 * k * n)), T('Ready-mix for slabs and foundations', 'Concreto premezclado para losas y cimentación'), T('Ready-mix supplier', 'Concretera regional') + X, { ref: T('INV-2025', 'FAC-2025'), period: P }),
+          row('materials', 'cement', String(Math.round(2000 * k * n)), T('Cement for blocks, mortar and plaster', 'Cemento para block, mortero y aplanados'), T('Cement distributor', 'Distribuidora de cemento') + X),
+          row('materials', 'steel_eaf', String(Math.round(900 * k * n)), T('Rebar', 'Varilla'), T('Steel yard', 'Aceros del Norte') + X),
+          row('materials', 'steel', String(Math.round(300 * k * n)), T('Wire mesh and door frames', 'Malla electrosoldada y marcos'), T('Steel yard', 'Aceros del Norte') + X),
+          row('materials', 'alu', String(Math.round(40 * k * n)), T('Window frames', 'Cancelería'), T('Window maker', 'Cancelería Regia') + X),
+          row('materials', 'glass', String(Math.round(120 * k * n)), T('Window glass', 'Vidrio de ventanas'), T('Window maker', 'Cancelería Regia') + X),
+          row('materials', 'pe', String(Math.round(60 * k * n)), T('Water and drain pipes', 'Tubería hidráulica y sanitaria'), T('Plumbing supplier', 'Hidrosanitarios del Norte') + X),
+          row('distribution', 'truck', String(Math.round(2800 * k * n)), T('Material deliveries to site', 'Entregas de materiales a obra'), T('Suppliers’ trucks', 'Camiones de proveedores') + X),
+          row('distribution', 'car', '150000', T('Sales and supervision trips', 'Viajes de ventas y supervisión'), T('Staff mileage', 'Kilometraje del personal') + X),
+          row('manufacturing', 'diesel', String(Math.round(180000 * k)), T('Excavators, loaders and generators on site', 'Retroexcavadoras, cargadores y plantas de luz en obra'), T('Fuel supplier', 'Proveedor de diésel') + X, { ref: T('INV-2025', 'FAC-2025'), period: P }),
+          row('manufacturing', 'gasoline_veh', '40000', T('Supervision pickups', 'Camionetas de supervisión'), T('Fuel station', 'Gasolinera') + X),
+          row('manufacturing', grid, String(Math.round(350000 * k)), T('Site power and sales offices', 'Energía de obra y oficinas de ventas'), T('Electric utility', 'Suministrador eléctrico (CFE)') + X, { ref: T('Account 0000-EXAMPLE', 'No. de servicio 0000-EJEMPLO'), period: P }),
+          months(row('manufacturing', 'r410a', '6', T('Office mini-split top-ups', 'Recargas de minisplits de oficina'), T('HVAC contractor', 'Clima Técnica') + X), 4, 6),
+          row('manufacturing', 'landfill_inert', String(Math.round(2500 * k * n)), T('Construction waste to inert landfill', 'Residuos de construcción a relleno de inertes'), T('Waste hauler', 'Transportista de residuos') + X),
+          row('manufacturing', 'landfill_mixed', String(Math.round(375 * k * n)), T('Mixed site waste', 'Residuos mezclados de obra'), T('Waste hauler', 'Transportista de residuos') + X),
+          lucRow,
+          row('use', grid, String(Math.round(1800 * k * 50 * n)), T('Homes’ electricity over 50 years', 'Electricidad de las viviendas en 50 años'), T('Utility data per home', 'Consumo típico por vivienda') + X),
+          row('use', 'lpg', String(Math.round(150 * 50 * n)), T('Cooking and water heating over 50 years', 'Cocina y calentador de agua en 50 años'), T('Utility data per home', 'Consumo típico por vivienda') + X),
+          row('use', 'water', String(Math.round(120 * k * 50 * n)), T('Homes’ water over 50 years', 'Agua de las viviendas en 50 años'), T('Water utility', 'Organismo operador de agua') + X),
+          row('use', 'pe', String(Math.round(30 * n)), T('Replaced tanks and water heaters', 'Tinacos y calentadores de reemplazo'), T('Plumbing supplier', 'Hidrosanitarios del Norte') + X),
+          row('eol', 'truck', String(Math.round(75 * k * 30 * n)), T('Demolition waste to landfill, 30 km', 'Residuos de demolición al relleno, 30 km'), T('Waste hauler', 'Transportista de residuos') + X),
+          row('eol', 'landfill_inert', String(Math.round(75000 * k * n)), T('Demolition waste, inert landfill', 'Residuos de demolición, relleno de inertes'), T('Inert landfill', 'Relleno de inertes') + X),
+        ],
+        luc,
+        dm: { thrI: '3', thrF: '3', thrDate: '2025-09-15', approved: T('Executive committee, 2026-01-28', 'Comité de dirección, 28 ene 2026'), items: [
+          it('E1', 'neg', T('Emissions from cement, steel and the homes’ energy use', 'Emisiones del cemento, el acero y la energía de las viviendas'), { actual: 'actual', hz: 'long', scale: '4', scope: '4', irrem: '4', src: SRC.mgmt }),
+          it('E1', 'risk', T('A carbon price raises the cost of cement and steel', 'Un precio al carbono encarece el cemento y el acero'), { hz: 'medium', fin: '4', flik: '3', src: SRC.fin }),
+          it('E1', 'risk', T('Heat and water stress cut demand for homes without efficient design', 'El calor y el estrés hídrico reducen la demanda de viviendas sin diseño eficiente'), { hz: 'long', fin: '3', flik: '3', src: SRC.buy }),
+          it('E1', 'opp', T('Green mortgages and EDGE-certified homes sell faster', 'Hipotecas verdes y viviendas con certificación EDGE se venden más rápido'), { hz: 'short', fin: '3', flik: '4', src: SRC.fin }),
+          it('E3', 'neg', T('Water demand of new homes in a water-stressed basin', 'Demanda de agua de las viviendas nuevas en una cuenca con estrés hídrico'), { hz: 'long', scale: '4', scope: '3', irrem: '3', lik: '4', src: SRC.com }),
+          it('E4', 'neg', T('Clearing native scrub for new phases', 'Desmonte de matorral nativo para nuevas etapas'), { actual: 'actual', hz: 'short', scale: '3', scope: '2', irrem: '4', src: SRC.com }),
+          it('E5', 'neg', T('Construction and demolition waste sent to landfill', 'Residuos de construcción y demolición enviados a relleno'), { actual: 'actual', hz: 'short', scale: '2', scope: '2', irrem: '2', src: SRC.mgmt }),
+          it('S1', 'neg', T('Serious injuries on site', 'Accidentes graves en obra'), { hz: 'short', scale: '5', scope: '2', irrem: '5', lik: '2', hr: true, fin: '3', flik: '2', src: SRC.wk }),
+          it('S2', 'neg', T('Subcontracted workers without social security', 'Trabajadores subcontratados sin seguridad social'), { hz: 'short', scale: '4', scope: '3', irrem: '3', lik: '3', hr: true, src: SRC.wk }),
+          it('S3', 'neg', T('Traffic, dust and noise for neighbours during works', 'Tráfico, polvo y ruido para los vecinos durante la obra'), { actual: 'actual', hz: 'short', scale: '2', scope: '2', irrem: '1', src: SRC.com }),
+          it('S4', 'neg', T('Defects and structural safety of the homes sold', 'Defectos y seguridad estructural de las viviendas vendidas'), { hz: 'medium', scale: '4', scope: '2', irrem: '3', lik: '2', fin: '3', flik: '2', src: SRC.buy }),
+          it('S4', 'pos', T('Affordable homes with services for working families', 'Vivienda accesible con servicios para familias trabajadoras'), { actual: 'actual', hz: 'long', scale: '4', scope: '4', src: SRC.buy }),
+          it('G1', 'risk', T('Permits and land-use authorisations', 'Permisos y autorizaciones de cambio de uso de suelo'), { hz: 'short', fin: '3', flik: '2', src: SRC.mgmt }),
+        ] },
+        clim: { year: '2030', price15: us ? '140' : '2500', priceHi: us ? '5' : '60', sites: [
+          { name: site, h: { cyc: us ? [0, 0] : [1, 2], flood: [1, 2], heat: [2, 3], water: [2, 3] } },
+          { name: T('Sunland Park phase, New Mexico', 'Etapa Escobedo, Nuevo León'), h: { cyc: us ? [0, 0] : [1, 2], flood: [2, 3], heat: [2, 3], water: [2, 3] } },
+        ] },
+      };
+    } },
   };
   // file names and reference prefixes of the sample documents, by evidence document type
   const SAMPLE_NAMES = {
@@ -2544,13 +3012,14 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
       v: 2, company: b.company, year: 2025, fuName: b.fuName, fuQty: b.fuQty, boundary: 'gate', study: curStudy(), isExample: true, example: EXAMPLES[id] ? id : EX_IDS[0],
       region, method: REGIONS[region].method,
       goal: Object.assign(blankGoal(), { allocation: 'cutoff', cutoff: T('Inputs under 1% of product mass and of total emissions may be left out', 'Se pueden excluir insumos menores al 1% de la masa del producto y de las emisiones totales') }, exGoal(T, id, b.rows), b.goal),
-      rows: b.rows,
+      rows: b.rows, luc: b.luc || [], dm: b.dm || null, clim: b.clim || null,
       requests: CR_EX[id] ? [{ id: 'qex', customer: T(CR_EX[id][0], CR_EX[id][1]) + X, product: T(CR_EX[id][2], CR_EX[id][3]), basis: 'units', val: String(Math.round((+b.fuQty || 0) * 0.18)), due: '2026-11-30', s3: true, sent: false }] : [],
     };
   }
   // one fictional customer request per example: [customer en, es, product en, es]; 18 % of the units go to that customer
   const CR_EX = { agua: ['Lone Star Grocers', 'Supermercados Cadena Norte', 'Sparkling water, cases of 24 bottles', 'Agua mineral, cajas de 24 botellas'], autopartes: ['Great Lakes Assembly', 'Ensambladora del Bajío', 'Stamped steel brackets', 'Soportes de acero estampado'],
-    citricos: ['Sierra Juice Co.', 'Jugos Sierra Alta', 'Fresh oranges for juice', 'Naranja fresca para jugo'], imprenta: ['Desert Mutual Insurance', 'Corporativo Cumbres', 'Printed brochures', 'Folletos impresos'] };
+    citricos: ['Sierra Juice Co.', 'Jugos Sierra Alta', 'Fresh oranges for juice', 'Naranja fresca para jugo'], imprenta: ['Desert Mutual Insurance', 'Corporativo Cumbres', 'Printed brochures', 'Folletos impresos'],
+    vivienda: ['Westside Housing Fund', 'Fondo Regional de Vivienda', 'Homes, Cedar plan', 'Viviendas, prototipo Encino'] };
   // Base year and Scope 3 screening for the examples, so their goal and scope reads complete. Base and prior totals
   // are filled from the ledger once it is loaded (exampleBase()); categories with lines count as included on their own.
   function exGoal(T, id, rows) {
@@ -2569,9 +3038,10 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
       15: ['na', T('No investments in other companies', 'Sin inversiones en otras empresas')],
     };
     if (!has(/^(flight|car)$/)) why[6] = ['out', T('Screening estimate under 1% of the total', 'Estimación preliminar menor al 1% del total')];
+    if (id === 'vivienda') { delete why[11]; delete why[12]; why[2] = ['out', T('Site machinery is leased; equipment bought in 2025 is under 1% of the total', 'La maquinaria de obra es arrendada; el equipo comprado en 2025 es menos del 1% del total')]; }
     if (!has(/^(landfill|recycling|incineration|water|wastewater)/)) why[5] = ['out', T('Screening estimate under 1% of the total', 'Estimación preliminar menor al 1% del total')];
     return {
-      revenue: T(...({ agua: ['68000000', '1200000000'], autopartes: ['135000000', '2400000000'], citricos: ['17000000', '310000000'], imprenta: ['1000000', '18000000'] })[id] || ['', '']), consol: 'operational',
+      revenue: T(...({ agua: ['68000000', '1200000000'], autopartes: ['135000000', '2400000000'], citricos: ['17000000', '310000000'], imprenta: ['1000000', '18000000'], vivienda: ['104000000', '480000000'] })[id] || ['', '']), consol: 'operational',
       baseYear: '2023', recalc: '5', tgtType: 'sbti15', tgtScope: 's12', tgtYear: '2030', growth: '2', nzYear: '2050',
       recalcPolicy: T('Recalculate the 2023 base year for acquisitions, divestments, outsourcing, or method and factor changes that move it by more than 5%', 'Recalcular el año base 2023 por adquisiciones, desinversiones, subcontratación o cambios de método o factores que lo muevan más de 5%'),
       s3: Object.fromEntries(Object.entries(why).map(([k, [d, w]]) => [k, { d, why: w }])),
@@ -2840,6 +3310,7 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
         <div class="field"><label for="${r.id}-dq-year">${L('Data year', 'Año del dato')}</label><input id="${r.id}-dq-year" data-dq="year" type="number" min="1990" max="2100" value="${esc(d.year || '')}" placeholder="${esc(a.year || L('Reporting year', 'Año de reporte'))}"></div>
         <div class="field"><label for="${r.id}-dq-geo">${L('Geography of the factor', 'Geografía del factor')}</label>${sel('geo')}</div>
         <div class="field"><label for="${r.id}-dq-tech">${L('Technology match', 'Coincidencia tecnológica')}</label>${sel('tech')}</div>
+        ${bldgOn() ? `<div class="field"><label for="${r.id}-mod">${L('Building module (EN 15978)', 'Módulo del edificio (EN 15978)')}</label><select id="${r.id}-mod" data-field="mod"><option value="">${L('Automatic', 'Automático')}: ${esc(modAuto(r))}</option>${[...MODS, 'x'].map(m => `<option value="${m}"${r.mod === m ? ' selected' : ''}>${m === 'x' ? '–' : m.replace('-', '–')} · ${esc(modName(m))}</option>`).join('')}</select></div>` : ''}
         <div class="field"><label for="${r.id}-bio">${L('Biogenic CO₂, kg per unit (memo)', 'CO₂ biogénico, kg por unidad (memoria)')}</label><input id="${r.id}-bio" data-field="bio" type="number" min="0" step="any" value="${esc(r.bio ?? '')}" placeholder="0" title="${L('CO₂ from biomass (wood, biofuels, biogas). Reported separately, never added to the total.', 'CO₂ de biomasa (madera, biocombustibles, biogás). Se reporta por separado, nunca se suma al total.')}"></div>
       </div>
       <p class="note">${L('Score 1 (best) to 5: the average of data type, age against the reporting year, geography and technology. Biogenic CO₂ is shown as a memo item, outside the total.', 'Puntaje de 1 (mejor) a 5: el promedio de tipo de dato, antigüedad frente al año de reporte, geografía y tecnología. El CO₂ biogénico se muestra como partida de memoria, fuera del total.')}</p>
@@ -2972,6 +3443,8 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
     return guideCache[k];
   }
   const ICONS = {
+    bldg: '<path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/>',
+    dm: '<path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="2"/><circle cx="15" cy="8" r="2.5"/><circle cx="16.5" cy="15" r="1.5"/>',
     elec_bill: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     gas_bill: '<path d="M12 3c.6 3 4.8 5 4.8 10a4.8 4.8 0 0 1-9.6 0c0-2.6 1.6-3.8 2-6.4 1 .9 1.8 2.1 2.2 3.6.9-2.2.9-4.6.6-7.2z"/>',
     fuel_card: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M6.5 8h5M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
@@ -3099,13 +3572,15 @@ html.rv-on .m-eq.in > * { opacity: 1; transform: none; }
       ['pcf', L('Product carbon footprint study', 'Estudio de huella de carbono de producto'), 'ISO 14067 · ISO 14044', L('kg CO₂e per functional unit by life-cycle stage, with the full ISO 14044 study report.', 'kg CO₂e por unidad funcional por etapa del ciclo de vida, con el reporte completo del estudio ISO 14044.')],
       ['disc', mx ? 'Resumen RENE para la COA' : 'Disclosure summary', mx ? 'LGCC · Reglamento del RENE' : 'California SB 253 · EPA GHGRP', mx ? 'Directas e indirectas por fuente, con AR5 y FESEN, listas para capturar en la COA.' : 'What each rule asks of you, with your figures filled in.'],
       ['pack', L('Evidence pack', 'Paquete de evidencia'), L('For your verifier · ISO 14064-3', 'Para tu verificador · ISO 14064-3'), L('Every document behind every number, with reference, period and review status.', 'Cada documento detrás de cada cifra, con referencia, periodo y estado de revisión.')],
+      ['bldg', L('Building life-cycle footprint', 'Huella del ciclo de vida del edificio'), 'EN 15978 · ISO 21930', L('Modules A1–C4 per m² and per home, upfront carbon on its own, hotspots and the reconciliation with Scope 3.', 'Módulos A1–C4 por m² y por vivienda, carbono incorporado inicial por separado, puntos críticos y conciliación con el alcance 3.')],
+      ['dm', L('Double materiality and climate risk', 'Doble materialidad y riesgo climático'), 'ESRS 1 · ESRS E1 · IFRS S2', L('Impacts, risks and opportunities, the matrix, climate scenarios and the link to the footprint.', 'Impactos, riesgos y oportunidades, la matriz, escenarios climáticos y el vínculo con la huella.')],
     ];
     // every report is a working example: built from the example company in view (with an account, from the visitor's ledger)
     $('repEx').innerHTML = state.isExample ? `<label for="repExSel">${L('Every report and export below is built from', 'Cada reporte y exportación de abajo se arma con')}</label>
       <select id="repExSel">${EX_IDS.map(id => `<option value="${id}"${id === state.example ? ' selected' : ''}>${esc(bare(exSummary(id).st.company))}</option>`).join('')}</select>
       <span class="note">${L('a fictional example. Change the company to see its reports.', 'un ejemplo ficticio. Cambia la empresa para ver sus reportes.')}</span>` : `<span class="note">${L('Built from your ledger.', 'Se arman con tu registro.')}</span>`;
     renderFw(); renderCust();
-    $('repTypes').innerHTML = types.filter(([ic]) => !(ic === 'pcf' && isCorp())).map(([ic, t, std, d], i) => `<article class="rep-type rv in" style="--i: ${i}"><span class="evg-ico">${svgI(ic)}</span><div><span class="rep-std">${esc(std)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div><button type="button" class="btn" data-rep="${ic}">${L('Open the report', 'Abrir el reporte')}</button></article>`).join('');
+    $('repTypes').innerHTML = types.filter(([ic]) => !(ic === 'pcf' && isCorp()) && !(ic === 'bldg' && !bldgOn())).map(([ic, t, std, d], i) => `<article class="rep-type rv in" style="--i: ${i}"><span class="evg-ico">${svgI(ic)}</span><div><span class="rep-std">${esc(std)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div><button type="button" class="btn" data-rep="${ic}">${L('Open the report', 'Abrir el reporte')}</button></article>`).join('');
     // the two automatic steps are not live yet
     $('repFlow').querySelectorAll('li[data-k="0"], li[data-k="1"]').forEach(li => {
       let b = li.querySelector('.rep-soon');
@@ -3621,7 +4096,7 @@ ${body}
   ${kv([[L('Prepared by', 'Preparó'), g.practitioner], [L('Reviewed by', 'Revisó'), ''], [L('Date', 'Fecha'), '']])}`;
     return docPage(L('Evidence pack for the verifier', 'Paquete de evidencia para el verificador'), `${state.company || ''} · ${state.year || ''}`, [[L('Standard', 'Norma'), 'ISO 14064-3:2019'], [L('Lines', 'Líneas'), String(lines.length)], [L('Documented', 'Documentado'), pct(t.byEv.ok + t.byEv.att, t.total)]], '', body);
   }
-  const REP_DOCS = { inv: invHtml, pcf: () => reportHtml(true), disc: discHtml, pack: packHtml };
+  const REP_DOCS = { inv: invHtml, pcf: () => reportHtml(true), disc: discHtml, pack: packHtml, bldg: bldgHtml, dm: dmHtml };
 
   // ---------- framework exports: CDP, California SB 253, CSRD ESRS E1, IFRS S2 ----------
   // Each framework is a list of datapoints [ref, datapoint, value, status, note] filled from totals() and the goal fields.
@@ -3644,6 +4119,8 @@ ${body}
     ['sb253', 'SB 253', 'California SB 253', 'Scopes 1, 2 and 3 under the GHG Protocol, with assurance', 'us'],
     ['esrs', 'ESRS E1', L('CSRD · ESRS E1 Climate change', 'CSRD · ESRS E1 Cambio climático'), L('Targets, energy mix, gross emissions and intensity', 'Metas, mezcla energética, emisiones brutas e intensidad')],
     ['issb', 'IFRS S2', L('IFRS S2 Climate-related disclosures', 'NIIF S2 Información relacionada con el clima'), L('Greenhouse gas metrics and targets', 'Métricas de gases de efecto invernadero y metas')],
+    ['nis', 'NIS B-1', 'CINIF · NIS A-1 y B-1', 'Indicadores básicos de emisiones, energía e intensidad; doble materialidad y escenarios', 'mx'],
+    ['ps3', L('IDB Invest PS3', 'BID Invest ND-3'), L('IDB Invest / IFC Performance Standards 1 and 3', 'BID Invest / IFC · Normas de Desempeño 1 y 3'), L('Direct and indirect emissions against 25,000 t, reduction options, risks and stakeholders', 'Emisiones directas e indirectas frente a 25,000 t, opciones de reducción, riesgos y partes interesadas')],
   ];
   const fwList = () => FW().filter(f => !f[4] || f[4] === state.region);
   function fwData(id) {
@@ -3744,6 +4221,37 @@ ${body}
           ...tgtRows('33–36'),
           ['36', L('Gross or net target; planned use of carbon credits', 'Meta bruta o neta; uso previsto de créditos de carbono'), tr ? L('Gross target; no credits planned', 'Meta bruta; sin créditos previstos') : '', tr ? 'ok' : 'todo', ''] ] },
       ], foot: us ? L('IFRS S2 applies where a jurisdiction adopts it.', '') : 'En México, las emisoras listadas reportan con las Normas de Información de Sostenibilidad (NIS) del CINIF, que siguen la NIIF S1 y la NIIF S2; revisa las reglas vigentes de la CNBV.' },
+      nis: (() => { const m = dmT(), c = climT(t); return { secs: [
+        { h: 'Indicadores básicos de sostenibilidad: emisiones de GEI (NIS B-1)', rows: [
+          ['IBSO', 'Emisiones brutas de alcance 1', tt(t.byScope[1]), 'ok', ''],
+          ['IBSO', 'Emisiones brutas de alcance 2, basado en ubicación', tt(t.s2lb), 'ok', 'Con el FESEN vigente'],
+          ['IBSO', 'Emisiones brutas de alcance 2, basado en mercado', tt(t.s2mb), 'ok', 'Partida de memoria si no hay instrumentos contractuales'],
+          ['IBSO', 'Emisiones brutas de alcance 3', tt(t.byScope[3]), Array.from({ length: 15 }, (_, k) => k + 1).every(i => s3State(i, t)) ? 'ok' : 'todo', 'Con la evaluación de relevancia de las 15 categorías'],
+          ['IBSO', 'Intensidad de emisiones por ingresos', perRev(s12lb + t.byScope[3]), has(rev), ''],
+          ['IBSO', 'Potenciales de calentamiento', `IPCC ${state.method} PCG100`, state.method === 'AR6' ? 'ok' : 'todo', state.method === 'AR6' ? 'El RENE sigue en AR5: es un cálculo aparte' : 'Las NIS siguen la NIIF S2: usa AR6 y calcula el RENE aparte con AR5'],
+          ...enRows('IBSO') ] },
+        { h: 'Doble materialidad y riesgos climáticos (NIS A-1)', rows: [
+          ['A-1', 'Temas materiales identificados', m.topics.length ? `${m.mat.length} de ${m.topics.length}: ${m.mat.map(x => x.id).join(', ')}` : '', has(m.topics.length), ''],
+          ['A-1', 'Umbrales escritos y aprobados antes de calificar', m.d.thrDate || '', has(m.thrSet), ''],
+          ['A-1', 'Aprobación de la dirección', m.d.approved || '', has(m.approved), ''],
+          ['A-1', 'Análisis de escenarios climáticos (1.5 °C y altas emisiones)', c.sc.filter(x => x.p > 0).length === 2 ? c.sc.map(x => `${x.name}: ${money(x.s12)}`).join(' · ') : '', has(c.sc.filter(x => x.p > 0).length === 2), ''],
+          ['A-1', 'Riesgos físicos por sitio', c.sites.length ? `${c.sites.length} sitio(s) calificados` : '', has(c.sites.length), ''] ] },
+        { h: 'Metas', rows: tgtRows('B-1') },
+      ], foot: 'Basado en las NIS A-1 y B-1 del CINIF (publicadas en 2024). Revisa en el sitio del CINIF el texto vigente y la numeración exacta de cada IBSO antes de copiar las cifras.' }; })(),
+      ps3: (() => { const m = dmT(), c = climT(t), sv = savings(t), s12 = t.byScope[1] + t.s2lb, over = s12 > 25000; return { secs: [
+        { h: L('Performance Standard 3: greenhouse gas emissions', 'Norma de Desempeño 3: emisiones de gases de efecto invernadero'), rows: [
+          ['PS3', L('Direct emissions from facilities owned or controlled', 'Emisiones directas de instalaciones propias o controladas'), tt(t.byScope[1]), 'ok', ''],
+          ['PS3', L('Indirect emissions from off-site energy', 'Emisiones indirectas de la energía generada fuera del sitio'), tt(t.s2lb), 'ok', L('Location-based', 'Basado en ubicación')],
+          ['PS3', L('Direct + indirect against the 25,000 t CO₂e a year threshold', 'Directas + indirectas frente al umbral de 25,000 t CO₂e al año'), tt(s12), 'ok', over ? L('Above the threshold: quantify every year', 'Por encima del umbral: cuantificar cada año') : L('Below the threshold; still report what the lender asks', 'Por debajo del umbral; reporta lo que pida el financiador')],
+          ['PS3', L('Quantification method', 'Método de cuantificación'), `GHG Protocol · ISO 14064-1 · IPCC ${state.method}`, 'ok', ''],
+          ['PS3', L('Technically and financially feasible options to reduce emissions', 'Opciones técnica y financieramente viables para reducir emisiones'), sv.t > 0 ? `${tt(sv.t)} ${L('a year', 'al año')} · ${money(sv.m)} ${L('saved a year', 'de ahorro al año')}` : '', has(sv.t > 0), L('Savings plan and abatement cost curve', 'Plan de ahorro y curva de costo de abatimiento')],
+          ...enRows('PS3') ] },
+        { h: L('Performance Standard 1: risks and impacts', 'Norma de Desempeño 1: riesgos e impactos'), rows: [
+          ['PS1', L('Environmental and social risks and impacts identified', 'Riesgos e impactos ambientales y sociales identificados'), m.items.length ? `${m.items.length} · ${m.mat.length} ${L('material topics', 'temas materiales')}` : '', has(m.items.length), ''],
+          ['PS1', L('Stakeholder engagement, with evidence', 'Participación de partes interesadas, con evidencia'), m.items.length ? `${m.items.filter(x => String(x.src || '').trim()).length} / ${m.items.length}` : '', has(m.items.length && m.items.every(x => String(x.src || '').trim())), ''],
+          ['PS1', L('Climate physical risk by site', 'Riesgo físico climático por sitio'), c.sites.length ? `${c.sites.length}` : '', has(c.sites.length), ''],
+          ['PS1', L('Management approval', 'Aprobación de la dirección'), m.d.approved || '', has(m.approved), ''] ] },
+      ], foot: L('IFC Performance Standards (2012), applied by IDB Invest. Check the loan agreement and the environmental and social action plan for the exact reporting duties.', 'Normas de Desempeño de la IFC (2012), que aplica BID Invest. Revisa el contrato de crédito y el plan de acción ambiental y social para las obligaciones exactas de reporte.') }; })(),
     }[id];
     const f = FW().find(x => x[0] === id), all = D.secs.flatMap(x => x.rows), ok = all.filter(r => r[3] === 'ok').length, todo = all.filter(r => r[3] === 'todo').length;
     return Object.assign(D, { id, short: f[1], name: f[2], about: f[3], ok, todo, ready: ok + todo ? ok / (ok + todo) : 0 });
@@ -4331,7 +4839,8 @@ ${REP_CSS}  .gs td:first-child{width:42%}
     renderKpis(t);
     renderCharts(t);
     renderS3(t);
-    renderFw(); renderCust();
+    renderFw(); renderCust(); renderDm();
+    document.documentElement.classList.toggle('bldg', bldgOn());
   }
 
   const SN = s => (state.region === 'mx'
@@ -4882,6 +5391,17 @@ ${REP_CSS}  .gs td:first-child{width:42%}
       if (t.memo > 0) out.push(['info', `${fmtT(t.memo)} t CO₂e of HCFC-22 is outside the scopes under the GHG Protocol and is left out of the total.`]);
       if (all.some(r => r.key === 'elec_mx' && +r.scope === 2)) out.push(['warn', 'A Scope 2 line uses the Mexican grid factor while operations are set to the United States.']);
     }
+    // buildings, land-use change and double materiality (2026-12-14)
+    if (bldgOn()) {
+      if (!(parseFloat(g.bArea) > 0)) out.push(['warn', L('Building footprint: enter the gross floor area (m²) under Goal and scope; kg CO₂e/m² needs it (EN 15978).', 'Huella del edificio: captura la superficie construida (m²) en Objetivo y alcance; los kg CO₂e/m² la necesitan (EN 15978).')]);
+      if (!(parseFloat(g.bRsp) > 0)) out.push(['info', L('Building footprint: state the reference study period used for modules B and C (EN 15978).', 'Huella del edificio: indica el periodo de estudio de referencia de los módulos B y C (EN 15978).')]);
+      bldgT(t).rec.filter(x => x.off > 0.0005).forEach(x => out.push(['warn', L(`${fmtT(x.off)} t CO₂e of module ${x.m.replace('-', '–')} sit in another Scope 3 category than ${x.c}; the project and the corporate inventory would not reconcile.`, `${fmtT(x.off)} t CO₂e del módulo ${x.m.replace('-', '–')} están en otra categoría del alcance 3 que la ${x.c}; el proyecto y el inventario corporativo no concilian.`)]));
+    }
+    lucT().noSrc.forEach(x => out.push(['warn', L(`Land-use change at ${x.site}: record where the carbon stocks come from (site survey or national inventory).`, `Cambio de uso de suelo en ${x.site}: anota de dónde salen las existencias de carbono (levantamiento o inventario nacional).`)]));
+    const dmc = dmT();
+    if (dmc.items.length && !dmc.thrSet) out.push(['info', L('Double materiality: write and approve the thresholds before scoring (ESRS 1).', 'Doble materialidad: escribe y aprueba los umbrales antes de calificar (ESRS 1).')]);
+    if (dmc.items.length && !dmc.approved) out.push(['info', L('Double materiality: management has not approved the assessment yet.', 'Doble materialidad: la dirección aún no aprueba la evaluación.')]);
+    if (dmc.items.some(x => !String(x.src || '').trim())) out.push(['info', L('Double materiality: some impacts, risks or opportunities have no stakeholder evidence.', 'Doble materialidad: algunos impactos, riesgos u oportunidades no tienen evidencia de partes interesadas.')]);
     return out;
   }
   function checksCard(t) {
@@ -5353,7 +5873,7 @@ ${REP_CSS}  .gs td:first-child{width:42%}
     </div>`;
 
     if (typeof hideTip === 'function') hideTip();
-    $('charts').innerHTML = complianceCard(t) + donutCard(t) + catCard + checksCard(t) + inventoryCard(t) + catViewCard(t, catOrder) + csCard + supCard + monthCard(t) + evCard + dqCard(t) + stageCard + hotCard + baseCard(t) + tgtCard(t) + s3Card(t) + sensCard(t) + uncCard(t);
+    keepForms($('charts'), () => ($('charts').innerHTML = complianceCard(t) + donutCard(t) + catCard + checksCard(t) + inventoryCard(t) + catViewCard(t, catOrder) + csCard + supCard + monthCard(t) + evCard + dqCard(t) + stageCard + hotCard + baseCard(t) + tgtCard(t) + s3Card(t) + sensCard(t) + uncCard(t) + bldgCard(t) + lucCard(t) + maccCard(t)));
     animateCharts();
     drawTreemap();
   }
@@ -5370,8 +5890,8 @@ ${REP_CSS}  .gs td:first-child{width:42%}
     if (ef === 'ref' || ef === 'period') { r.evidence[ef] = e.target.value; touched(); return; }
     // data quality and biogenic CO2 sit in the evidence panel: refresh the score badge, not the line
     const dk = e.target.dataset.dq;
-    if (dk || e.target.dataset.field === 'bio') {
-      if (dk) r.dq = Object.assign({}, r.dq, { [dk]: e.target.value }); else r.bio = e.target.value;
+    if (dk || e.target.dataset.field === 'bio' || e.target.dataset.field === 'mod') {
+      if (dk) r.dq = Object.assign({}, r.dq, { [dk]: e.target.value }); else if (e.target.dataset.field === 'mod') r.mod = e.target.value; else r.bio = e.target.value;
       const b = tr.querySelector('[data-dq-score]'), s = dqScore(r);
       if (b) { b.className = 'dq-score ' + dqClass(s); b.textContent = `${dqWord(s)} · ${nf1.format(s)}`; }
       updateTotals(); touched(); return;
@@ -6197,6 +6717,63 @@ ${REP_CSS}  .gs td:first-child{width:42%}
     if (tr) { goTo(tr, 'center'); document.getElementById(r.id + '-doc').focus({ preventScroll: true }); }
   });
 
+  // land-use change sites and abatement investments (dashboard), own data only
+  $('charts').addEventListener('click', e => {
+    if (state.isExample) return;
+    const rm = e.target.closest('[data-luc-rm]');
+    if (rm) { state.luc = (state.luc || []).filter((_, i) => i !== +rm.dataset.lucRm); touched(); updateTotals(); return; }
+    if (e.target.closest('[data-luc-add]')) {
+      state.rows = state.rows.filter(r => r.auto !== 'luc');
+      const fresh = lucRows(); state.rows.push(...fresh);
+      renderStages(); touched(); updateTotals();
+      toast(L(`Land-use change: ${fresh.length} Scope 1 line${fresh.length === 1 ? '' : 's'}`, `Cambio de uso de suelo: ${fresh.length} línea${fresh.length === 1 ? '' : 's'} de alcance 1`));
+    }
+  });
+  $('charts').addEventListener('submit', e => {
+    const f = e.target.closest('[data-luc-form]'); if (!f) return;
+    e.preventDefault(); if (state.isExample) return;
+    const d = Object.fromEntries(new FormData(f));
+    if (!String(d.site || '').trim() || !(+d.ha > 0)) { toast(L('Enter the site and the hectares cleared', 'Captura el sitio y las hectáreas desmontadas')); return; }
+    f.reset();
+    state.luc = [...(state.luc || []), { site: d.site.trim(), veg: (d.veg || '').trim(), ha: d.ha, before: d.before || '0', after: d.after || '0', src: (d.src || '').trim() }];
+    touched(); updateTotals();
+  });
+  $('charts').addEventListener('change', e => {
+    const m = e.target.closest('[data-macc]'); if (!m || state.isExample) return;
+    const g = state.goal; g.macc = Object.assign({}, g.macc); g.macc[m.dataset.macc] = Object.assign({}, g.macc[m.dataset.macc], { [m.dataset.maccK]: e.target.value });
+    touched(); updateTotals();
+  });
+  // double materiality and climate scenarios (#dm in Reports)
+  $('dmBody').addEventListener('click', e => {
+    if (e.target.closest('[data-dm-open]')) { openReport({ html: dmHtml, title: () => `${bare(state.company || 'CO2Trace')} · ${L('Double materiality', 'Doble materialidad')} ${state.year || ''}` }); return; }
+    if (e.target.closest('[data-dm-csv]')) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([dmCsv()], { type: 'text/csv' }));
+      a.href = u; a.download = `${bare(state.company || 'co2trace').replace(/[^\w-]+/g, '_')}_double_materiality_${state.year || ''}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return; }
+    if (state.isExample) return;
+    const rm = e.target.closest('[data-dm-rm]'), sr = e.target.closest('[data-site-rm]');
+    if (rm) { state.dm.items = state.dm.items.filter((_, i) => i !== +rm.dataset.dmRm); touched(); renderDm(); }
+    if (sr) { state.clim.sites = state.clim.sites.filter((_, i) => i !== +sr.dataset.siteRm); touched(); renderDm(); }
+  });
+  $('dmBody').addEventListener('change', e => {
+    if (state.isExample) return;
+    const k = e.target.dataset.dmSet, c = e.target.dataset.clim;
+    if (k) { state.dm = Object.assign({ items: [] }, state.dm, { [k]: e.target.value }); touched(); updateTotals(); }
+    if (c) { state.clim = Object.assign({ sites: [] }, state.clim, { [c]: e.target.value }); touched(); updateTotals(); }
+  });
+  $('dmBody').addEventListener('submit', e => {
+    e.preventDefault(); if (state.isExample) return;
+    const f = e.target, d = Object.fromEntries(new FormData(f));
+    if (f.matches('[data-dm-form]')) {
+      if (!String(d.desc || '').trim()) { toast(L('Describe the impact, risk or opportunity', 'Describe el impacto, riesgo u oportunidad')); return; }
+      state.dm = Object.assign({ items: [] }, state.dm);
+      state.dm.items = [...(state.dm.items || []), { topic: d.topic, kind: d.kind, desc: d.desc.trim(), actual: d.actual, hz: d.hz, scale: d.scale, scope: d.scope, irrem: d.irrem, lik: d.lik, fin: d.fin, flik: d.flik, hr: !!d.hr, src: (d.src || '').trim() }];
+    } else if (f.matches('[data-site-form]')) {
+      if (!String(d.name || '').trim()) { toast(L('Name the site', 'Escribe el nombre del sitio')); return; }
+      const h = Object.fromEntries(HZ().map(([k]) => [k, [+d[k + '0'] || 0, +d[k + '1'] || 0]]));
+      state.clim = Object.assign({ sites: [] }, state.clim); state.clim.sites = [...(state.clim.sites || []), { name: d.name.trim(), h }];
+    } else return;
+    f.reset(); touched(); updateTotals();
+  });
+
   // chart tooltips: follow the pointer over any element with data-tip
   const tipEl = $('tip');
   let tipTarget = null;
@@ -6461,7 +7038,7 @@ ${REP_CSS}  .gs td:first-child{width:42%}
   }));
   $('methodSel').addEventListener('change', e => { state.method = e.target.value; renderMeta(); renderStages(); touched(); });
   // goal fields the dashboard reads (SB 253 card and the Checks list)
-  const GOAL_CHECKED = new Set(['ca', 'rev1b', 'reason', 'commissioner', 'practitioner', 'refFlow', 'comparative', 'review', 'reviewer', 'exclusions', 'assurance', 'materiality', 'baseYear', 'baseTotal', 'priorTotal', 'recalc', 'recalcPolicy', 'tgtType', 'tgtScope', 'tgtYear', 'tgtPct', 'baseS12', 'growth', 'nzYear', 'revenue', 'consol']);
+  const GOAL_CHECKED = new Set(['ca', 'rev1b', 'reason', 'commissioner', 'practitioner', 'refFlow', 'comparative', 'review', 'reviewer', 'exclusions', 'assurance', 'materiality', 'baseYear', 'baseTotal', 'priorTotal', 'recalc', 'recalcPolicy', 'tgtType', 'tgtScope', 'tgtYear', 'tgtPct', 'baseS12', 'growth', 'nzYear', 'revenue', 'consol', 'bldg', 'bProto', 'bArea', 'bUnits', 'bRsp', 'bModD']);
   const onGoal = e => {
     const pk = e.target.dataset.price;
     if (pk) { state.goal.prices = Object.assign({}, state.goal.prices, { [pk]: e.target.value }); touched(); updateTotals(); return; }
@@ -6648,6 +7225,26 @@ ${REP_CSS}  .gs td:first-child{width:42%}
       alloc: ['What is allocation?', '¿Qué es la asignación?'], cut: ['What are cut-off criteria?', '¿Qué son los criterios de corte?'], units: ['What is a t·km?', '¿Qué es una t·km?'], save: ['How are savings estimated?', '¿Cómo se estima el ahorro?'],
     };
     const KB = [
+      { p: ['en 15978', 'building life cycle', 'ciclo de vida del edificio', 'embodied carbon', 'carbono incorporado', 'upfront carbon', 'carbono incorporado inicial', 'whole life carbon', 'modules a1', 'modulos a1'], k: 'building buildings edificio edificios vivienda viviendas housing embodied incorporado upfront module modules modulo modulos a1 a4 a5 b6 c1 m2 prototype prototipo construction construccion',
+        en: `<p>For a building, <b>EN 15978</b> splits the life cycle into modules: <b>A1–A3</b> materials, <b>A4</b> transport to site, <b>A5</b> construction, <b>B1–B5</b> maintenance and replacement, <b>B6</b> operational energy, <b>B7</b> water, <b>C1–C4</b> end of life, and <b>D</b>, benefits beyond the system, reported apart. <b>Upfront carbon</b> is A1–A5. Turn on <b>Building project footprint</b> under Goal and scope, enter the floor area and the homes, and the Building life cycle card gives kg CO₂e/m², t CO₂e per home, hotspots and how each module reconciles with Scope 3 (A1–A3 → category 1, A4 → 4, B6 → 11, C → 12).</p>`,
+        es: `<p>Para un edificio, la <b>EN 15978</b> divide el ciclo de vida en módulos: <b>A1–A3</b> materiales, <b>A4</b> transporte a obra, <b>A5</b> construcción, <b>B1–B5</b> mantenimiento y sustitución, <b>B6</b> energía en operación, <b>B7</b> agua, <b>C1–C4</b> fin de vida, y <b>D</b>, beneficios fuera del sistema, que se reporta aparte. El <b>carbono incorporado inicial</b> es A1–A5. Activa <b>Huella por proyecto de edificación</b> en Objetivo y alcance, captura la superficie y las viviendas, y la tarjeta Ciclo de vida del edificio da kg CO₂e/m², t CO₂e por vivienda, puntos críticos y cómo concilia cada módulo con el alcance 3 (A1–A3 → categoría 1, A4 → 4, B6 → 11, C → 12).</p>`,
+        acts: [['Building life cycle', 'Ciclo de vida del edificio', 'c-bldg']] },
+      { p: ['double materiality', 'doble materialidad', 'materiality assessment', 'evaluacion de materialidad', 'impacts risks and opportunities', 'impactos riesgos y oportunidades', 'material topics', 'temas materiales'], k: 'double materiality doble materialidad impact financial impacto financiera iro topics temas esrs gri stakeholders partes interesadas matrix matriz threshold umbral',
+        en: `<p><b>Double materiality</b> asks two questions about each sustainability topic: how the company affects people and the environment (<b>impact materiality</b>: scale, scope, irremediable character and likelihood), and how the topic affects the company’s finances (<b>financial materiality</b>: magnitude and likelihood). A topic is material when either crosses a threshold set and approved beforehand (ESRS 1, GRI 3). In Reports, the Double materiality panel scores each impact, risk and opportunity, draws the matrix, records stakeholder evidence and climate scenarios, and uses the footprint to size the climate impact.</p>`,
+        es: `<p>La <b>doble materialidad</b> hace dos preguntas sobre cada tema de sostenibilidad: cómo afecta la empresa a las personas y al ambiente (<b>materialidad de impacto</b>: escala, alcance, carácter irremediable y probabilidad) y cómo afecta el tema a las finanzas de la empresa (<b>materialidad financiera</b>: magnitud y probabilidad). Un tema es material cuando cualquiera rebasa un umbral fijado y aprobado antes (ESRS 1, GRI 3). En Reportes, el panel de Doble materialidad califica cada impacto, riesgo y oportunidad, dibuja la matriz, registra la evidencia de partes interesadas y los escenarios climáticos, y usa la huella para dimensionar el impacto climático.</p>`,
+        acts: [['Double materiality', 'Doble materialidad', 'dm']] },
+      { p: ['climate scenario', 'escenario climatico', 'escenarios climaticos', 'physical risk', 'riesgo fisico', 'transition risk', 'riesgo de transicion', 'carbon price', 'precio al carbono', 'impuesto al carbono', 'carbon tax'], k: 'scenario scenarios escenario escenarios physical fisico transition transicion carbon price precio impuesto hurricane huracan flood inundacion heat calor water hidrico ngfs',
+        en: `<p><b>Climate scenarios</b> test the company against at least two futures: a <b>1.5 °C</b> world (high carbon prices, transition risk) and a <b>high-emissions</b> world (stronger physical hazards). CO2Trace multiplies the carbon price you enter for each scenario by Scopes 1 + 2 to show the cost and its share of revenue, and keeps a per-site rating of cyclones, floods, heat and water stress (IFRS S2, paragraph 22). Prices and ratings are your own inputs.</p>`,
+        es: `<p>Los <b>escenarios climáticos</b> ponen a prueba a la empresa en al menos dos futuros: un mundo de <b>1.5 °C</b> (precios al carbono altos, riesgo de transición) y uno de <b>altas emisiones</b> (amenazas físicas más fuertes). CO2Trace multiplica el precio al carbono que captures para cada escenario por los alcances 1 + 2 para mostrar el costo y su parte de los ingresos, y guarda una calificación por sitio de ciclones, inundación, calor y estrés hídrico (NIIF S2, párrafo 22). Los precios y las calificaciones son datos tuyos.</p>`,
+        acts: [['Climate scenarios', 'Escenarios climáticos', 'dm']] },
+      { p: ['macc', 'abatement cost', 'costo de abatimiento', 'marginal abatement', 'curva de costo', 'cost per tonne', 'costo por tonelada'], k: 'macc abatement abatimiento cost costo curve curva marginal tonne tonelada investment inversion payback',
+        en: `<p>The <b>abatement cost curve</b> ranks reduction measures by what each tonne cut costs: the investment spread over its life, minus the money it saves a year, divided by the tonnes it cuts a year. Bars below zero pay for themselves; the width of each bar is how much it cuts. It uses the savings plan, and for buildings adds lower-clinker cement, recycled steel and efficient design. Enter each investment in the card.</p>`,
+        es: `<p>La <b>curva de costo de abatimiento</b> ordena las medidas de reducción por lo que cuesta cada tonelada reducida: la inversión repartida en su vida útil, menos el dinero que ahorra al año, entre las toneladas que reduce al año. Las barras bajo cero se pagan solas; el ancho de cada barra es cuánto reduce. Usa el plan de ahorro y, para edificaciones, agrega cemento con menos clínker, acero reciclado y diseño eficiente. Captura cada inversión en la tarjeta.</p>`,
+        acts: [['Abatement cost curve', 'Curva de costo de abatimiento', 'c-macc']] },
+      { p: ['nis b-1', 'nis a-1', 'cinif', 'normas de informacion de sostenibilidad', 'bid invest', 'idb invest', 'performance standards', 'normas de desempeno', 'ps3', 'nd-3'], k: 'nis cinif ibso sostenibilidad bid idb invest ifc performance standards normas desempeno ps1 ps3 lender financiador',
+        en: `<p>In México, the CINIF <b>NIS A-1 and B-1</b> set the sustainability disclosure framework and the basic indicators, including gross Scope 1, 2 and 3 emissions. Lenders such as <b>IDB Invest</b> apply the IFC <b>Performance Standards</b>: PS1 asks to identify and manage risks and impacts with stakeholders; PS3 asks to quantify direct and indirect emissions every year when they exceed 25,000 t CO₂e, and to look at feasible ways to cut them. Both are framework exports in Reports. General information, not legal advice.</p>`,
+        es: `<p>En México, las <b>NIS A-1 y B-1</b> del CINIF fijan el marco de revelación de sostenibilidad y los indicadores básicos, incluidas las emisiones brutas de los alcances 1, 2 y 3. Financiadores como <b>BID Invest</b> aplican las <b>Normas de Desempeño</b> de la IFC: la ND-1 pide identificar y gestionar riesgos e impactos con las partes interesadas; la ND-3 pide cuantificar cada año las emisiones directas e indirectas cuando rebasan 25,000 t CO₂e y analizar opciones viables para reducirlas. Ambas son exportaciones por marco en Reportes. Información general, no asesoría legal.</p>`,
+        acts: [['Framework exports', 'Exportaciones por marco', 'fw']] },
       { p: ['teach me', 'ensename', 'from scratch', 'desde cero', 'the basics', 'lo basico', 'learn', 'aprender'], k: 'learn teach basics basic beginner course understand guide everything aprender ensenar basico basicos principiante curso entender guia todo',
         en: `<p>Here is the short course. Ask them in order, or tap any of them:</p><ol><li>What a carbon footprint is and what CO₂e means</li><li>How it is calculated: activity × emission factor × GWP</li><li>Scopes 1, 2 and 3, and the 15 Scope 3 categories</li><li>The life cycle: stages, functional unit and boundary</li><li>The four LCA phases (ISO 14040/14044)</li><li>What information to collect and what evidence proves it</li><li>Data quality, verification and reporting rules</li><li>How to reduce, and what offsets can and can’t do</li></ol>`,
         es: `<p>Este es el curso corto. Pregunta en orden o toca cualquiera:</p><ol><li>Qué es una huella de carbono y qué significa CO₂e</li><li>Cómo se calcula: actividad × factor de emisión × PCG</li><li>Alcances 1, 2 y 3, y las 15 categorías del alcance 3</li><li>El ciclo de vida: etapas, unidad funcional y límite</li><li>Las cuatro fases del ACV (ISO 14040/14044)</li><li>Qué información reunir y qué evidencia la comprueba</li><li>Calidad de datos, verificación y reglas de reporte</li><li>Cómo reducir y qué pueden y no pueden hacer las compensaciones</li></ol>`,
@@ -6816,8 +7413,8 @@ ${REP_CSS}  .gs td:first-child{width:42%}
         es: `<p>Para qué medir: los <b>clientes</b> y grandes compradores piden huellas a sus proveedores; la <b>regulación</b> (RENE, CBAM, SB 253) lo exige a muchos; los <b>costos</b> bajan porque las emisiones siguen a la energía y los residuos; <b>inversionistas</b> y bancos lo piden; y las <b>afirmaciones</b> sobre tu producto necesitan números detrás. Lo que no se mide no se puede gestionar.</p>`,
         rel: ['fp', 'regs', 'reduce'] },
       { p: ['land use change', 'cambio de uso de suelo', 'luc', 'deforestation', 'deforestacion', 'removals', 'remociones', 'carbon removal', 'captura de carbono', 'sequestration', 'secuestro'], k: 'land use change deforestation removal removals sequestration forest soil cambio uso suelo deforestacion remocion secuestro bosque',
-        en: `<p><b>Land-use change</b> (for example clearing forest for crops) releases carbon; ISO 14067 asks for it to be reported separately when relevant, for farm and forest products. <b>Removals</b> take CO₂ out of the air (trees, soil carbon, direct capture) and are reported apart from emissions, never netted. CO2Trace does not assess either yet; the report lists them as limitations.</p>`,
-        es: `<p>El <b>cambio de uso de suelo</b> (por ejemplo, desmontar bosque para cultivos) libera carbono; la ISO 14067 pide reportarlo por separado cuando sea relevante, en productos agrícolas y forestales. Las <b>remociones</b> sacan CO₂ del aire (árboles, carbono del suelo, captura directa) y se reportan aparte de las emisiones, nunca se restan. CO2Trace aún no evalúa ninguno; el reporte los lista como limitaciones.</p>`,
+        en: `<p><b>Land-use change</b> (for example clearing forest for crops) releases carbon; ISO 14067 asks for it to be reported separately when relevant, for farm and forest products. <b>Removals</b> take CO₂ out of the air (trees, soil carbon, direct capture) and are reported apart from emissions, never netted. CO2Trace calculates land-use change from the hectares cleared and the carbon stock before and after (Land-use change card); removals are shown as a memo item.</p>`,
+        es: `<p>El <b>cambio de uso de suelo</b> (por ejemplo, desmontar bosque para cultivos) libera carbono; la ISO 14067 pide reportarlo por separado cuando sea relevante, en productos agrícolas y forestales. Las <b>remociones</b> sacan CO₂ del aire (árboles, carbono del suelo, captura directa) y se reportan aparte de las emisiones, nunca se restan. CO2Trace calcula el cambio de uso de suelo con las hectáreas desmontadas y las existencias de carbono antes y después (tarjeta Cambio de uso de suelo); las remociones se muestran como partida de memoria.</p>`,
         rel: ['offs', 'fp'] },
     ];
     const toTopic = t => ({
