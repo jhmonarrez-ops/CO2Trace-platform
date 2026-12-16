@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-OdPucTi1D3SwvsF3idnzKHv9kkOJR0UZfg+7ssQTQHk=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js 'sha256-ovpxBqiVQ3bur4j7zTV9b2mcJzwcufK/yRSpdO1ln/Y=' 'sha256-eVX7HatREvjsd7Mmdk2rnsVv3idzyiLFtOPvwRnhRj4=' 'sha256-E22bAIXvQ5UAy/Zkg7qYcYo1VW1g3KB37JZQXB/C99Q=' 'sha256-mSbeciAJpQUU5HSLTW/qFz81LR5vAHL0vhH2XqxbENU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; frame-src blob:; connect-src 'self' https://*.execute-api.us-east-2.amazonaws.com https://*.auth.us-east-2.amazoncognito.com https://s3.us-east-2.amazonaws.com https://*.s3.us-east-2.amazonaws.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#072AC8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -3876,10 +3876,18 @@ ${body}
     const rene = mx ? (() => {
       const dl = lines.filter(r => +r.scope < 3), ar5 = r => emisWith(r, 'AR5');
       const direct = dl.filter(r => +r.scope === 1).reduce((a, r) => a + ar5(r), 0), indirect = dl.filter(r => +r.scope === 2).reduce((a, r) => a + ar5(r), 0);
+      const R = reneRollups(), t3 = v => (v || 0).toLocaleString('es-MX', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      const gasCols = GASES.map(k => `t ${k === 'CO2e' ? 'CO₂e' : k}`);
       return `<h2>4. Registro Nacional de Emisiones (RENE) <small>LGCC art. 87 · Reglamento del RENE arts. 3–14</small></h2>
   ${kv([['RFC', g.rfc], ['Código SCIAN', g.scian], ['Ubicación del establecimiento', g.site], ['Potenciales de calentamiento', 'IPCC AR5 (Acuerdo DOF 14/08/2015)'], ['Factor eléctrico', 'FESEN 2024: 0.444 t CO₂e/MWh (aplicado en el ciclo COA 2026)']])}
   ${tbl(['Tipo de emisión', 't CO₂e (AR5)', '% del umbral'], [['Directas (fuentes fijas y móviles propias o arrendadas)', direct, pct(direct, RENE_T)], ['Indirectas (consumo de electricidad y energía térmica)', indirect, pct(indirect, RENE_T)]], ['Directas + indirectas', direct + indirect, pct(direct + indirect, RENE_T)])}
   <p>${direct + indirect >= RENE_T ? '<b>Supera el umbral de 25,000 t CO₂e:</b> el establecimiento debe reportar en la COA (1 de marzo al 30 de junio) y presentar dictamen de verificación cada 3 años.' : 'Debajo del umbral de 25,000 t CO₂e: no hay obligación de reporte al RENE; pueden aplicar registros estatales (Reglamento, art. 24).'} Los documentos de soporte se conservan 5 años (art. 9, fr. VII).</p>
+  <h3>Volumen anual por combustible</h3>
+  ${R.volumen.length ? tbl(['Combustible / energía', 'Cantidad', 'Unidad'], R.volumen.map(v => [v.name, nf2.format(v.qty), v.unit])) : '<p class="note">Sin líneas de combustible o electricidad en alcances 1–2.</p>'}
+  <h3>Fuentes móviles — unidades</h3>
+  ${R.moviles.length ? tbl(['Número y tipo de unidades', 'Actividad', 'Líneas'], R.moviles.map(m => [m.note, m.actividad, String(m.lineas)])) : '<p class="note">Sin fuentes móviles propias o arrendadas.</p>'}
+  <h3>t por gas por agrupación de actividad (AR5)</h3>
+  ${tbl(['Tipo de fuente', 'Actividad', ...gasCols, 't CO₂e'], R.porGas.map(p => [p.tipo, p.name, ...GASES.map(k => t3(p.gas[k])), t3(p.e)]), ['Total', '', ...GASES.map(k => t3(R.sum[k])), t3(R.total)])}
   <h3>Emisiones directas e indirectas por gas (AR5)</h3>${gasTable(t, [1, 2], 'AR5')}
   <p class="note">El alcance 3 queda fuera del RENE; aparece en este reporte como inventario voluntario del GHG Protocol y de la ISO 14064-1.</p>`;
     })() : '';
@@ -3926,16 +3934,23 @@ ${body}
     if (mx) {
       const ar5 = r => emisWith(r, 'AR5'), gt = r => gasT(r);
       const t3 = v => (v || 0).toLocaleString('es-MX', { minimumFractionDigits: 3, maximumFractionDigits: 3 });   // the COA asks for tonnes of each gas
+      const R = reneRollups();
+      const gasCols = GASES.map(k => `t ${k === 'CO2e' ? 'CO₂e' : k}`);
       const grp = (f, name) => { const ls = lines.filter(f); return ls.map(r => [name, lineName(r) + (r.note ? ' · ' + r.note : ''), `${nf2.format(qtyOf(r))} ${r.unit}`, t3(gt(r).CO2), t3(gt(r).CH4), t3(gt(r).N2O), ar5(r)]); };
       const fixed = grp(r => +r.scope === 1 && !F[r.key].mobile && F[r.key].kind !== 'refrig', 'Fuente fija'), mob = grp(r => +r.scope === 1 && F[r.key].mobile, 'Fuente móvil'), fug = grp(r => +r.scope === 1 && F[r.key].kind === 'refrig', 'Emisiones fugitivas'), ind = grp(r => +r.scope === 2, 'Indirecta (electricidad)');
-      const tot = lines.reduce((a, r) => a + ar5(r), 0);
+      const tot = R.total;
       const body = `<h2>1. Datos del establecimiento <small>Reglamento del RENE, art. 13</small></h2>
   ${kv([['Razón social', bare(state.company || '')], ['RFC', g.rfc], ['Código SCIAN', g.scian], ['Ubicación', g.site], ['Responsable del reporte', g.practitioner], ['Periodo', periodTxt()]])}
-  <h2>2. Emisiones por fuente y gas <small>arts. 13–14 · AR5 · FESEN 0.444</small></h2>
+  <h2>2. Volumen anual por combustible <small>arts. 13–14</small></h2>
+  ${R.volumen.length ? tbl(['Combustible / energía', 'Cantidad', 'Unidad'], R.volumen.map(v => [v.name, nf2.format(v.qty), v.unit])) : '<p class="note">Sin líneas de combustible o electricidad en alcances 1–2.</p>'}
+  <h2>3. Fuentes móviles — unidades <small>arts. 13–14</small></h2>
+  ${R.moviles.length ? tbl(['Número y tipo de unidades', 'Actividad', 'Líneas'], R.moviles.map(m => [m.note, m.actividad, String(m.lineas)])) : '<p class="note">Sin fuentes móviles propias o arrendadas. Captura el número y tipo en la descripción de cada línea móvil.</p>'}
+  <h2>4. t por gas por agrupación de actividad <small>arts. 13–14 · AR5 · FESEN 0.444</small></h2>
+  ${tbl(['Tipo de fuente', 'Actividad', ...gasCols, 't CO₂e'], R.porGas.map(p => [p.tipo, p.name, ...GASES.map(k => t3(p.gas[k])), t3(p.e)]), ['Total', '', ...GASES.map(k => t3(R.sum[k])), t3(tot)])}
+  <h2>5. Detalle por línea <small>arts. 13–14</small></h2>
   ${tbl(['Tipo de fuente', 'Actividad', 'Volumen anual', 't CO₂', 't CH₄', 't N₂O', 't CO₂e'], [...fixed, ...mob, ...fug, ...ind], ['Total', '', '', '', '', '', tot])}
-  ${mob.length ? '<p class="note">Fuentes móviles: la COA pide además el número y tipo de unidades; captúralos en la descripción de cada línea.</p>' : ''}
-  ${(b => (b > 0 ? `<p class="note">Memoria: CO₂ biogénico de biomasa (bagazo, leña, otras) ${fmtT(b)} t CO₂, fuera del total de la tabla; las columnas t CO₂ de esas líneas quedan en 0 y solo cuentan CH₄ y N₂O.</p>` : ''))(lines.reduce((a, r) => a + bioT(r), 0))}
-  <h2>3. Umbral y obligaciones <small>arts. 3, 9, 10, 15–17</small></h2>
+  ${(b => (b > 0 ? `<p class="note">Memoria: CO₂ biogénico de biomasa (bagazo, leña, otras) ${fmtT(b)} t CO₂, fuera del total de la tabla; las columnas t CO₂ de esas líneas quedan en 0 y solo cuentan CH₄ y N₂O.</p>` : ''))(R.bio)}
+  <h2>6. Umbral y obligaciones <small>arts. 3, 9, 10, 15–17</small></h2>
   ${kv([['Directas + indirectas (AR5)', `${fmtT(tot)} t CO₂e · ${pct(tot, RENE_T)} del umbral de 25,000`], ['Obligación de reporte', tot >= RENE_T ? 'Sí: reportar en la COA del 1 de marzo al 30 de junio' : 'No: debajo del umbral (pueden aplicar registros estatales)'], ['Dictamen de verificación', tot >= RENE_T ? 'Cada 3 años, por un organismo acreditado por la EMA y aprobado por SEMARNAT, del 1 de julio al 30 de noviembre' : 'No aplica'], ['Conservación de información', '5 años después de presentar la COA'], ['Alcance 3', 'Fuera del RENE; se reporta de forma voluntaria']])}
   <p class="note">Formato de captura: la COA Web de SEMARNAT. Este resumen ordena las cifras como las pide la cédula; revisa el instructivo vigente antes de capturar.</p>`;
       return docPage('Resumen para la Cédula de Operación Anual (RENE)', `${state.company || ''} · ${state.year || ''}`, [['Marco', 'LGCC · Reglamento del RENE'], ['PCG', 'IPCC AR5'], ['Factor eléctrico', 'FESEN 0.444 t CO₂e/MWh']], '', body);
@@ -7156,27 +7171,78 @@ ${co}
     return toCsv([[L('CO2Trace export', 'Exportación CO2Trace'), state.company, state.year, REGIONS[state.region].name, METHODS[state.method]], ...meta, [], head, ...body]);
   }
 
-  // Summary for the Cédula de Operación Anual: direct and indirect sources, mass per gas and t CO2e with AR5
-  function coaCsv() {
+  // RENE COA roll-ups (Reglamento arts. 13–14): fuel volume, mobile units, t per gas by activity — shared by coaCsv / discHtml / invHtml
+  function reneRollups() {
     setGases();
-    const g = state.goal, yr = state.year || '';
     const lines = state.rows.filter(r => included(r.stage) && +r.scope < 3 && qtyOf(r) > 0);
     const tipo = r => (+r.scope === 2 ? 'Emisión indirecta (energía eléctrica)' : F[r.key].mobile ? 'Fuente móvil' : F[r.key].kind === 'refrig' ? 'Fuente fija (emisiones fugitivas)' : 'Fuente fija');
+    const actName = key => FACTOR_ES[key] || (F[key] && F[key].name) || key;
+    const volMap = {};
+    lines.filter(r => F[r.key] && (F[r.key].kind === 'fuel' || F[r.key].kind === 'elec')).forEach(r => {
+      const k = r.key;
+      if (!volMap[k]) volMap[k] = { key: k, name: actName(k), qty: 0, unit: r.unit || (F[k] && F[k].unit) || '' };
+      volMap[k].qty += qtyOf(r);
+      if (!volMap[k].unit && r.unit) volMap[k].unit = r.unit;
+    });
+    const volumen = Object.values(volMap).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    const noteMap = {};
+    lines.filter(r => +r.scope === 1 && F[r.key] && F[r.key].mobile).forEach(r => {
+      const note = String(r.note || '').trim() || 'Sin dato';
+      if (!noteMap[note]) noteMap[note] = { note, acts: new Set(), n: 0 };
+      noteMap[note].n += 1;
+      noteMap[note].acts.add(actName(r.key));
+    });
+    const moviles = Object.values(noteMap).map(x => ({ note: x.note, actividad: [...x.acts].join('; '), lineas: x.n }))
+      .sort((a, b) => a.note.localeCompare(b.note, 'es'));
+    const gasMap = {};
     const sum = {}; let total = 0, bio = 0;
-    const body = lines.map(r => {
-      const gt = gasT(r), e = emisWith(r, 'AR5'); bio += bioT(r);
-      GASES.forEach(k => (sum[k] = (sum[k] || 0) + (gt[k] || 0))); total += e;
-      return [tipo(r), F[r.key].name, r.note, r.qty, r.unit, ...GASES.map(k => tNum(gt[k], 6)), e.toFixed(4)];
+    lines.forEach(r => {
+      const id = tipo(r) + '\0' + r.key;
+      if (!gasMap[id]) gasMap[id] = { tipo: tipo(r), key: r.key, name: actName(r.key), gas: {}, e: 0 };
+      const gt = gasT(r), e = emisWith(r, 'AR5');
+      GASES.forEach(g => {
+        gasMap[id].gas[g] = (gasMap[id].gas[g] || 0) + (gt[g] || 0);
+        sum[g] = (sum[g] || 0) + (gt[g] || 0);
+      });
+      gasMap[id].e += e; total += e; bio += bioT(r);
+    });
+    const porGas = Object.values(gasMap).sort((a, b) => a.tipo.localeCompare(b.tipo, 'es') || a.name.localeCompare(b.name, 'es'));
+    return { lines, tipo, actName, volumen, moviles, porGas, sum, total, bio };
+  }
+
+  // Summary for the Cédula de Operación Anual: roll-ups (arts. 13–14) then per-line detail; mass per gas and t CO2e with AR5
+  function coaCsv() {
+    const g = state.goal, yr = state.year || '', R = reneRollups();
+    const gasHead = GASES.map(k => `t ${k === 'CO2e' ? 'CO2e precaracterizado' : k}`);
+    const body = R.lines.map(r => {
+      const gt = gasT(r), e = emisWith(r, 'AR5');
+      return [R.tipo(r), F[r.key].name, r.note, r.qty, r.unit, ...GASES.map(k => tNum(gt[k], 6)), e.toFixed(4)];
     });
     return toCsv([
       ['Registro Nacional de Emisiones (RENE): resumen para la Cédula de Operación Anual'],
       ['Empresa', state.company], ['RFC', g.rfc], ['SCIAN', g.scian], ['Ubicación del establecimiento', g.site], ['Periodo', yr ? `1 de enero al 31 de diciembre de ${yr}` : ''],
       ['Potenciales de calentamiento', 'IPCC AR5 (Acuerdo DOF 14/08/2015)'], ['Factor eléctrico', 'FESEN 2024: 0.444 t CO2e/MWh'], [],
-      ['Tipo de fuente', 'Actividad', 'Descripción (no. y tipo de unidades en fuentes móviles)', 'Cantidad', 'Unidad', ...GASES.map(k => `t ${k === 'CO2e' ? 'CO2e precaracterizado' : k}`), 't CO2e (AR5)'],
+      ['Volumen anual por combustible'],
+      ['Combustible / energía', 'Cantidad', 'Unidad'],
+      ...R.volumen.map(v => [v.name, tNum(v.qty, 3), v.unit]),
+      ...(R.volumen.length ? [] : [['(sin líneas de combustible o electricidad en alcances 1–2)', '', '']]),
+      [],
+      ['Fuentes móviles — unidades'],
+      ['Número y tipo de unidades (descripción de la línea)', 'Actividad', 'Líneas'],
+      ...R.moviles.map(m => [m.note, m.actividad, m.lineas]),
+      ...(R.moviles.length ? [] : [['(sin fuentes móviles propias o arrendadas)', '', '']]),
+      [],
+      ['t por gas por agrupación de actividad (AR5)'],
+      ['Tipo de fuente', 'Actividad', ...gasHead, 't CO2e (AR5)'],
+      ...R.porGas.map(p => [p.tipo, p.name, ...GASES.map(k => tNum(p.gas[k], 6)), p.e.toFixed(4)]),
+      ['Total', '', ...GASES.map(k => tNum(R.sum[k], 6)), R.total.toFixed(4)],
+      [],
+      ['Detalle por línea'],
+      ['Tipo de fuente', 'Actividad', 'Descripción (no. y tipo de unidades en fuentes móviles)', 'Cantidad', 'Unidad', ...gasHead, 't CO2e (AR5)'],
       ...body,
-      ['Total', '', '', '', '', ...GASES.map(k => tNum(sum[k], 6)), total.toFixed(4)],
-      [], ['Umbral RENE', '25,000 t CO2e', total >= RENE_T ? 'Supera el umbral: reporte obligatorio' : 'Debajo del umbral'],
-      ...(bio > 0 ? [['Memoria: CO2 biogénico (t, biomasa; fuera del total y de las columnas t CO2)', tNum(bio, 3)]] : []),
+      ['Total', '', '', '', '', ...GASES.map(k => tNum(R.sum[k], 6)), R.total.toFixed(4)],
+      [], ['Umbral RENE', '25,000 t CO2e', R.total >= RENE_T ? 'Supera el umbral: reporte obligatorio' : 'Debajo del umbral'],
+      ...(R.bio > 0 ? [['Memoria: CO2 biogénico (t, biomasa; fuera del total y de las columnas t CO2)', tNum(R.bio, 3)]] : []),
     ]);
   }
 
