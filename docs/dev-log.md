@@ -1,5 +1,9 @@
 # Dev log
 
+## 2026-12-16
+- RENE methodology checks part 2: `reneRollups()` feeds `coaCsv()` plus MX `discHtml` / `invHtml` RENE annex — volumen anual por combustible, fuentes móviles — unidades, t por gas por agrupación; per-line detail kept; AR5 threshold + biogenic memo unchanged.
+- Verify: CSP OK; 4 scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — totals 25,067 / 24,463, MX COA CSV + disc/inv roll-up sections, US `#copyCoa` hidden / US disc unchanged, examples locked, no H-scroll, no console errors. No FACTORS / GWP / example / state changes.
+
 ## 2026-12-14
 - RENE methodology checks part 1: MX `complianceCard` always shows **Conservar hasta** (year+6) and **Próximo ciclo de Dictamen** (1 Jul–30 Nov, 3-year cadence); MX `checks()` warns blank RFC/SCIAN/site when AR5 S1+S2 ≥ 1% of 25,000 t, empty notes on `mobile` Scope 1 lines, and `kind: 'transport'` Scope 1 (RENE owned/leased only).
 - Verify: CSP OK; 4 scripts `node --check` OK; Playwright `/?demo` 1280+390 US/MX — totals 25,067 / 24,463, `#c-comp` dates, identity/mobile/transport probes on `#c-checks`, examples locked, no H-scroll, no console errors. No FACTORS / example / state changes.
